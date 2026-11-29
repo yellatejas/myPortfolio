@@ -1,1 +1,17 @@
 # myPortfolio
+
+Open `index.html` in a browser to view the portfolio.
+
+## Add a project
+
+1. Under `projects/`, find the category for your project. For example, put a new game in `projects/mini-games/memory-game/` with its own `index.html` and any assets it uses.
+2. Open the category's `index.html` and add a card to its project grid. If the category is empty, replace the “No projects added yet” paragraph with the grid below. Update the link, title, and description for each project.
+
+```html
+<div class="project-grid">
+  <a class="project-card" href="memory-game/index.html">
+    <h2>Memory Game</h2>
+    <p>Match pairs of cards.</p>
+  </a>
+</div>
+```

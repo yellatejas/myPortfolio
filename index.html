@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A student portfolio featuring web development, robotics, programming, and science projects.">
+  <title>My Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="portfolio" id="home">
+    <header class="site-header">
+      <a class="brand" href="#home">My Portfolio</a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <span aria-hidden="true">·</span>
+        <a href="#about">About</a>
+        <span aria-hidden="true">·</span>
+        <a href="#projects">Projects</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="intro-title">
+        <div>
+          <p class="eyebrow">Welcome to my website</p>
+          <h1 id="intro-title">Student. Creator. Innovator.</h1>
+          <p>I enjoy learning about technology, building creative projects and exploring new ideas.</p>
+          <a class="button" href="#projects">Explore my projects</a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="laptop">
+            <div class="laptop-screen"><span></span><span></span><span></span></div>
+            <div class="laptop-base"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="content">
+        <section class="about" id="about" aria-labelledby="about-title">
+          <h2 id="about-title">About Me</h2>
+          <p>I am a student passionate about science, programming, robotics and problem-solving.</p>
+        </section>
+
+        <section class="projects" id="projects" aria-labelledby="projects-title">
+          <h2 id="projects-title">My Projects</h2>
+          <div class="project-grid">
+            <a class="project-card" href="projects/web-development/index.html">
+              <div class="icon" aria-hidden="true"><span class="globe"></span></div>
+              <h3>My First Website</h3>
+              <p>Learning web development</p>
+            </a>
+            <a class="project-card" href="projects/robotics/index.html">
+              <div class="icon" aria-hidden="true"><span class="robot"></span></div>
+              <h3>Robotics Project</h3>
+              <p>Exploring engineering</p>
+            </a>
+            <a class="project-card" href="projects/mini-games/index.html">
+              <div class="icon" aria-hidden="true"><span class="controller"></span></div>
+              <h3>Mini Game</h3>
+              <p>Learning programming</p>
+            </a>
+            <a class="project-card" href="projects/science/index.html">
+              <div class="icon" aria-hidden="true"><span class="flask"></span></div>
+              <h3>Science Project</h3>
+              <p>Experimenting with new ideas</p>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>My Portfolio | Built with HTML &amp; CSS</footer>
+  </div>
+</body>
+</html>
