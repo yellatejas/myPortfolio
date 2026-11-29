@@ -172,6 +172,31 @@ a.project-card:hover { border-color: var(--blue); }
 a.project-card:hover :is(h2, h3) { text-decoration: underline; text-underline-offset: .15em; }
 .project-card p { margin-top: .75rem; color: var(--muted); }
 
+.project-guide {
+  max-width: 54rem;
+  margin-inline: auto;
+  padding: 2rem clamp(1.25rem, 5vw, 3rem);
+}
+
+.project-guide h1 { margin-top: 0; }
+.project-guide h2 { margin-bottom: .25rem; font-size: 1.2rem; }
+.project-guide p { font-size: 1.05rem; }
+.project-guide a { color: var(--blue); }
+.guide-steps { margin: 1.5rem 0 0; padding-inline-start: 1.6rem; }
+.guide-steps li + li { margin-top: 1rem; }
+.guide-steps li::marker { color: var(--blue); font-weight: 700; }
+
+@media print {
+  body:has(.project-guide) { padding: 0; }
+  .portfolio:has(.project-guide) { border: 0; }
+  .portfolio:has(.project-guide) > :is(header, footer) { display: none; }
+  .project-guide { max-width: none; padding: 0; }
+  .project-guide h1 { font-size: 22pt; }
+  .project-guide h2 { font-size: 12pt; }
+  .project-guide p, .guide-steps { font-size: 10pt; }
+  .guide-steps li { break-inside: avoid; }
+}
+
 .icon {
   display: grid;
   place-items: center;
