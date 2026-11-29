@@ -129,6 +129,26 @@ p { color: var(--text); font-size: 1.75rem; }
 .content { padding-inline: 2rem; }
 .about { padding-block: 2.4rem 2.6rem; border-bottom: 1px solid var(--line); }
 .about h2 { margin-bottom: 2rem; }
+.about p + p { margin-top: 1rem; }
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(30%, 22rem);
+  grid-template-areas: "copy photo";
+  align-items: start;
+  gap: 1.5rem 2rem;
+}
+
+.about-copy { grid-area: copy; }
+.about-photo {
+  grid-area: photo;
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  border-radius: 1rem;
+}
+
 .projects { padding-block: 2.8rem 2rem; }
 .projects > h2 { margin-bottom: 2rem; }
 
@@ -216,6 +236,10 @@ footer {
   h2 { font-size: 2rem; }
   h3, .project-card h2 { font-size: 1.65rem; }
   p, .button { font-size: 1.35rem; }
+  .about-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "photo" "copy";
+  }
   .hero-art { width: 10rem; }
   .laptop { transform: scale(.8); }
 }
