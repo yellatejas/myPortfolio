@@ -186,6 +186,101 @@ a.project-card:hover :is(h2, h3) { text-decoration: underline; text-underline-of
 .guide-steps li + li { margin-top: 1rem; }
 .guide-steps li::marker { color: var(--blue); font-weight: 700; }
 
+.archery-game { margin-top: 1.5rem; }
+.archery-arena { position: relative; }
+.archery-fullscreen {
+  position: absolute;
+  right: .5rem;
+  bottom: .5rem;
+  padding: .4rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--navy);
+  color: var(--paper);
+  font: inherit;
+  font-size: clamp(.8rem, 2vw, 1rem);
+  cursor: pointer;
+}
+
+.archery-fullscreen:hover { background: var(--blue); }
+
+.archery-game:fullscreen,
+.archery-game.is-expanded {
+  margin: 0;
+  padding: .5rem;
+  overflow: auto;
+  background: #eef3fa;
+}
+
+.archery-game.is-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+
+body:has(.archery-game.is-expanded) { overflow: hidden; }
+
+.archery-game:fullscreen .archery-arena,
+.archery-game.is-expanded .archery-arena {
+  width: min(100%, max(12rem, calc((100dvh - 8rem) * 4 / 3)));
+  margin-inline: auto;
+}
+
+.archery-game:fullscreen .archery-toolbar,
+.archery-game.is-expanded .archery-toolbar {
+  justify-content: center;
+}
+
+.archery-score {
+  position: absolute;
+  top: .5rem;
+  right: .5rem;
+  padding: .25rem .55rem;
+  border-radius: .4rem;
+  background: var(--navy);
+  color: var(--paper);
+  font-size: clamp(.8rem, 2vw, 1rem);
+  pointer-events: none;
+}
+
+.archery-game canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: #eef3fa;
+}
+
+.archery-game canvas:focus-visible,
+.archery-fullscreen:focus-visible,
+.archery-toolbar button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.archery-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-block: .75rem;
+}
+
+.archery-toolbar button {
+  padding: .45rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: #eef3fa;
+  color: var(--navy);
+  font: inherit;
+  touch-action: manipulation;
+}
+
+.archery-toolbar button:enabled { cursor: pointer; }
+.archery-toolbar button:enabled:hover { border-color: var(--blue); }
+.archery-toolbar button:disabled { opacity: .55; }
+
 @media print {
   body:has(.project-guide) { padding: 0; }
   .portfolio:has(.project-guide) { border: 0; }

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stickman Bow | Tejas Yella</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="stickman-bow.js" defer></script>
+</head>
+<body>
+  <div class="portfolio">
+    <header class="site-header">
+      <a class="brand" href="../../index.html">Tejas Yella</a>
+      <nav aria-label="Main navigation"><a href="index.html">Mini Games</a></nav>
+    </header>
+    <main class="project-guide">
+      <h1>Stickman Bow</h1>
+      <p>You control the black stick figure on the left. Your goal is to score as many points as you can before you run out of health.</p>
+      <ol class="guide-steps">
+        <li>Click or tap <strong>Start game</strong>. You begin with 5 health and 0 points.</li>
+        <li>Hold <strong>W</strong> to aim higher or <strong>S</strong> to aim lower. You can also use <strong>Aim up</strong> and <strong>Aim down</strong> below the arena.</li>
+        <li>Line up your bow with the enemy’s round head, then press the <strong>space bar</strong> or tap <strong>Shoot</strong>. Wait for your arrow to hit or leave the arena before shooting again. A red enemy is worth 1 point, and the larger orange boss is worth 5.</li>
+        <li>After at least 10 shots, defeat a red archer to bring out the boss. The boss fires three arrows at once and has three hearts. Each hit to its head removes one heart. Each boss you beat makes enemy arrows 10% faster until they match yours. After that, both sides speed up by 10% with each boss you beat.</li>
+        <li>The red archers and orange boss patrol from the top of the arena toward the bottom and back. Aim where they’re headed. A yellow ring means they’re about to fire. Shoot an incoming arrow to destroy it and earn 1 point.</li>
+        <li>When the boss is down to one heart, it moves faster and fires a wider spread. Beating it starts the next round, where enemies move and shoot faster. After every two boss defeats, one more archer joins the arena for the rest of the game.</li>
+        <li>Shoot a green apple to gain 1 health. Each enemy arrow that hits you takes away 1 health. At 0 health, the game ends and shows your final score. Choose <strong>Restart game</strong> to try again.</li>
+        <li>Choose <strong>Stop game</strong> to freeze the action, then <strong>Resume game</strong> to pick up where you left off.</li>
+      </ol>
+      <div class="archery-game">
+        <div class="archery-toolbar">
+          <button type="button" id="start-game" disabled>Start game</button>
+          <button type="button" id="stop-game" disabled>Stop game</button>
+          <p id="game-status" role="status">Loading arena…</p>
+        </div>
+        <div class="archery-arena">
+          <canvas id="arena" width="800" height="600" tabindex="0" aria-label="Stickman Bow arena. Press W or S to aim and Space to shoot.">Your browser needs canvas support to play Stickman Bow.</canvas>
+          <output class="archery-score" id="game-score">Round: 1 · Score: 0 · Health: 5</output>
+          <button type="button" class="archery-fullscreen" id="fullscreen-game">Full screen</button>
+        </div>
+        <div class="archery-toolbar">
+          <button type="button" data-key="KeyW">Aim up</button>
+          <button type="button" data-key="KeyS">Aim down</button>
+          <button type="button" data-key="Space">Shoot</button>
+        </div>
+      </div>
+    </main>
+    <footer>My Portfolio | Built with HTML &amp; CSS</footer>
+  </div>
+</body>
+</html>
