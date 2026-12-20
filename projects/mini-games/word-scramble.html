@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Unscramble a mystery word, ask for hints, and track your guesses.">
+  <title>Word Scramble | Tejas Yella</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="word-scramble.js" defer></script>
+</head>
+<body>
+  <div class="portfolio">
+    <header class="site-header">
+      <a class="brand" href="../../index.html">Tejas Yella</a>
+      <nav aria-label="Main navigation"><a href="index.html">Mini Games</a></nav>
+    </header>
+    <main class="project-guide word-page">
+      <a class="word-back" href="index.html">&larr; Mini Games</a>
+      <p class="word-eyebrow">A little word puzzle</p>
+      <h1>Word Scramble</h1>
+      <p class="word-intro">Put the letters back in order. The bot has a clue if you need one.</p>
+      <ol class="guide-steps">
+        <li>A new round starts with a 10–12-letter word scrambled into mixed-up letters. Read the bot’s clue to help figure out the answer.</li>
+        <li>Type your answer in the <strong>Your guess</strong> box, then press <strong>Guess</strong> or hit <strong>Enter</strong>.</li>
+        <li>If your guess is wrong, the bot adds it to your guess list and reveals one letter in its correct position. Each new wrong guess counts as an attempt and reveals another letter.</li>
+        <li>Repeating a guess does not count as another attempt and does not reveal another letter. Use the revealed letters and clue to work out the word.</li>
+        <li>When you solve the word, the bot shows how many guesses it took. Your attempts for that word, total attempts, and number of solved words are shown below the game.</li>
+        <li>Choose <strong>Next word</strong> after solving, or <strong>New word</strong> to skip ahead at any time. A new word resets the current word’s attempts and guess list, while your totals stay.</li>
+      </ol>
+
+      <section class="scramble-game" aria-labelledby="scramble-title">
+        <div class="scramble-topline">
+          <span id="scramble-title">Mystery word</span>
+          <span class="word-round">Round <output id="round-count">1</output></span>
+        </div>
+        <div class="scramble-letters" id="scrambled-word" aria-label="Scrambled letters"></div>
+        <div class="word-clue">
+          <span class="clue-label">BOT CLUE</span>
+          <p id="word-clue"></p>
+        </div>
+        <div class="revealed-word" id="revealed-word" aria-label="Revealed letters"></div>
+
+        <form class="guess-form" id="guess-form">
+          <label for="guess-input">Your guess</label>
+          <div class="guess-controls">
+            <input id="guess-input" name="guess" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Type the word" required>
+            <button type="submit">Guess <span aria-hidden="true">&rarr;</span></button>
+          </div>
+        </form>
+
+        <p class="bot-message" id="bot-message" role="status" aria-live="polite"></p>
+        <div class="scramble-actions">
+          <button class="next-button" id="next-button" type="button">New word <span aria-hidden="true">&nearr;</span></button>
+        </div>
+
+        <div class="word-stats" aria-label="Game statistics">
+          <div><span>Attempts this word</span><output id="attempt-count">0</output></div>
+          <div><span>Total attempts</span><output id="total-count">0</output></div>
+          <div><span>Solved</span><output id="solved-count">0</output></div>
+        </div>
+        <div class="guess-history" id="guess-history" aria-label="Previous guesses"></div>
+      </section>
+    </main>
+    <footer>My Portfolio | Built with HTML &amp; CSS</footer>
+  </div>
+</body>
+</html>
