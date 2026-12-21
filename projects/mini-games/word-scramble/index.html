@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word Scramble</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>
+        <img src="star.svg" alt="">
+        Word <span>Scramble</span>
+      </h1>
+      <p>Rearrange the letters to find the hidden word!</p>
+    </header>
+
+    <section class="game" aria-label="Word puzzle">
+      <div class="toolbar">
+        <fieldset>
+          <legend class="visually-hidden">Difficulty</legend>
+          <label>
+            <input type="radio" name="difficulty" value="easy" checked>
+            <span>Easy</span>
+          </label>
+          <label>
+            <input type="radio" name="difficulty" value="hard">
+            <span>Hard</span>
+          </label>
+        </fieldset>
+        <p>Attempts <strong id="attempts">0</strong></p>
+      </div>
+
+      <div class="countdown" role="timer" aria-label="Time remaining">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="13" r="9"/>
+          <path d="M10 2h4m-2 6v5l3 2"/>
+        </svg>
+        <span id="time-left"></span>
+        <div class="track" aria-hidden="true"><div id="time-bar"></div></div>
+      </div>
+
+      <div class="puzzle">
+        <div id="confetti" aria-hidden="true"></div>
+        <div id="letters" aria-hidden="true"></div>
+        <p id="spoken-letters" class="visually-hidden" aria-live="polite"></p>
+        <div class="actions">
+          <button id="shuffle" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h2c5 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3-1 4.5-3.5M14 9c1-2 2-3 4-3h3m-3-3 3 3-3 3"/>
+            </svg>
+            Shuffle
+          </button>
+          <button id="hint-button" type="button" aria-expanded="false" aria-controls="hint">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#ffe074" d="M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9z"/>
+              <path d="M10 21h4M12 17v-6m-2-2 2 2 2-2"/>
+            </svg>
+            <span>Show hint</span>
+          </button>
+        </div>
+        <p id="hint" hidden></p>
+      </div>
+
+      <form>
+        <label for="guess" class="visually-hidden">Your guess</label>
+        <input id="guess" placeholder="Type your guess..." autocomplete="off" spellcheck="false">
+        <button type="submit" id="check">
+          Check
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12h16m-7-7 7 7-7 7"/>
+          </svg>
+        </button>
+      </form>
+      <p id="feedback" role="status"></p>
+
+      <footer>
+        <p>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 5H2q0 8 7 8m8-8h5q0 8-7 8M12 16v5m-4 0h8"/>
+            <path fill="#ffcf46" d="M6 3h12v5q0 7-6 8-6-1-6-8z"/>
+          </svg>
+          Solved <strong id="solved">0</strong>
+        </p>
+        <button type="button" id="new-word">
+          New word
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m5 6 6 6-6 6m8-12 6 6-6 6"/>
+          </svg>
+        </button>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
