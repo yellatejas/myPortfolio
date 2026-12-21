@@ -1,6 +1,8 @@
 # myPortfolio
 
-Open `index.html` in a browser to view the portfolio.
+[View my portfolio](https://yellatejas.github.io/myPortfolio/) · **[Play Word Scramble](https://yellatejas.github.io/myPortfolio/projects/mini-games/word-scramble/)**
+
+Race the clock to unscramble a word. The game opens directly in your browser with no download or installation.
 
 ## Add a project
 

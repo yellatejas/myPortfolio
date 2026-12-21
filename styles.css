@@ -75,6 +75,25 @@ p { color: var(--text); font-size: 1.75rem; }
 .button:hover { background: #184bc8; }
 .button:focus-visible { outline-color: var(--navy); }
 
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1rem;
+}
+
+.hero-actions .button { margin-top: 0; }
+.play-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: white;
+  color: var(--navy);
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+
+.play-link:hover { background: #fff5cc; }
+
 .hero-art {
   display: grid;
   flex: none;

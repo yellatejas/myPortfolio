@@ -1,5 +1,7 @@
 # Word Scramble
 
+**[Play Word Scramble in your browser](https://yellatejas.github.io/myPortfolio/projects/mini-games/word-scramble/)** · No download or installation needed.
+
 Can you turn **M O E L N** into a word in 15 seconds? Use every letter once and type your guess before the timer runs out.
 
 ## Screenshots
@@ -9,14 +11,11 @@ Can you turn **M O E L N** into a word in 15 seconds? Use every letter once and 
 | [![Easy round with the letters M O E L N, 12 seconds left, and the hint “A sour yellow citrus fruit.”](screenshots/show-hint.png)](screenshots/show-hint.png) | [![Green tiles spell LEMON under confetti. The first guess was correct and the solved count is now one.](screenshots/correct-guess.png)](screenshots/correct-guess.png) |
 | **Show hint** gives you a clue without using an attempt. | Press **Enter** to submit. A correct guess stops the clock. |
 
-## Play locally
+## How to play
 
-1. [Download the portfolio ZIP](https://github.com/yellatejas/myPortfolio/archive/refs/heads/main.zip) and extract it, or clone the repository.
-2. Open `projects/mini-games/word-scramble/index.html` in a browser.
-3. Choose **Easy** for five letters in 15 seconds or **Hard** for seven or eight letters in 25 seconds.
-4. Type a guess and press **Enter** or click **Check**.
-
-The game works offline. It needs no installation, build step, or web server.
+1. [Open the game](https://yellatejas.github.io/myPortfolio/projects/mini-games/word-scramble/). The first round starts right away.
+2. Choose **Easy** for five letters in 15 seconds or **Hard** for seven or eight letters in 25 seconds.
+3. Type a guess and press **Enter** or click **Check**.
 
 - **Shuffle** rearranges the same letters. **Show hint** reveals a clue. Both are free.
 - **Attempts** counts nonblank guesses for the current word, including the correct guess. Capitalization and extra spaces at either end are ignored.
@@ -26,6 +25,8 @@ The game works offline. It needs no installation, build step, or web server.
 - **Solved** counts wins across both levels until you reload the page.
 
 ## Where to start in the code
+
+To run your own copy offline, clone or [download the portfolio](https://github.com/yellatejas/myPortfolio/archive/refs/heads/main.zip), extract the ZIP if needed, and open `projects/mini-games/word-scramble/index.html` in a browser.
 
 | File | What to look for |
 | --- | --- |
