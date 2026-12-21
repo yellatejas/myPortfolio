@@ -1,10 +1,17 @@
 # Word Scramble
 
-A browser game built with HTML, CSS, and plain JavaScript. Rearrange the yellow letter tiles in your head, then type the hidden word. For example, **N M O E L** becomes **LEMON**.
+Can you turn **M O E L N** into a word in 15 seconds? Use every letter once and type your guess before the timer runs out.
+
+## Screenshots
+
+| 1. Get a clue | 2. Check your guess |
+| :---: | :---: |
+| [![Easy round with the letters M O E L N, 12 seconds left, and the hint “A sour yellow citrus fruit.”](screenshots/show-hint.png)](screenshots/show-hint.png) | [![Green tiles spell LEMON under confetti. The first guess was correct and the solved count is now one.](screenshots/correct-guess.png)](screenshots/correct-guess.png) |
+| **Show hint** gives you a clue without using an attempt. | Press **Enter** to submit. A correct guess stops the clock. |
 
 ## Play locally
 
-1. Download or clone the portfolio repository.
+1. [Download the portfolio ZIP](https://github.com/yellatejas/myPortfolio/archive/refs/heads/main.zip) and extract it, or clone the repository.
 2. Open `projects/mini-games/word-scramble/index.html` in a browser.
 3. Choose **Easy** for five letters in 15 seconds or **Hard** for seven or eight letters in 25 seconds.
 4. Type a guess and press **Enter** or click **Check**.
@@ -26,6 +33,7 @@ The game works offline. It needs no installation, build step, or web server.
 | [styles.css](styles.css) | The page layout, colors, tilted tiles, keyboard focus styles, and rules for narrow screens. |
 | [game.js](game.js) | The word lists, round data, game rules, and button actions. |
 | [star.svg](star.svg) | The star illustration beside the title. |
+| [screenshots/](screenshots/) | The two gameplay images shown above. |
 | [fonts/](fonts/) | A local copy of Fredoka and its [SIL Open Font License](fonts/OFL.txt). |
 
 ## How the game was built
