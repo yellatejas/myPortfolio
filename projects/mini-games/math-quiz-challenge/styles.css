@@ -1,0 +1,346 @@
+@font-face {
+  font-family: "Russo One";
+  src: url("fonts/RussoOne.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --aqua: #4af2df;
+  --gold: #ffda56;
+  --pink: #ff759c;
+  --muted: #b1b9db;
+  --line: #323a65;
+  --display: "Russo One", system-ui, sans-serif;
+  font-family: system-ui, sans-serif;
+  color: #f7f8ff;
+  background: #080a21;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 2rem 1rem;
+  display: grid;
+  place-items: center;
+  background:
+    url("skyline.svg") center bottom / 100% min(56vh, 540px) no-repeat,
+    radial-gradient(circle, #bde8ff 1px, transparent 1.5px) 13px 52px / 167px 171px,
+    radial-gradient(circle, #8e8edd 1px, transparent 1.5px) 24px 5px / 213px 117px,
+    radial-gradient(circle, #95bfff80 .7px, transparent 1px) 0 0 / 83px 73px,
+    linear-gradient(to top, #ff579d 0, #742780 min(30vh, 289px), #241855 min(45vh, 434px), transparent min(75vh, 724px)),
+    radial-gradient(ellipse at top, #1b2055, #090b23 68%);
+}
+
+main {
+  width: min(100%, 680px);
+  min-width: 0;
+  --accent: var(--aqua);
+}
+
+main:has([value="hard"]:checked) { --accent: var(--gold); }
+main:has([value="insane"]:checked) { --accent: var(--pink); }
+
+h1 {
+  font: 400 clamp(1.85rem, 7.3vw, 3.9rem)/1 var(--display);
+  text-transform: uppercase;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .12em;
+  margin: 0 auto .6em;
+  letter-spacing: -.03em;
+  text-shadow: 0 .07em #5757ad, 0 .14em #080d2c;
+}
+
+h1 img {
+  width: 1.8em;
+  filter: drop-shadow(0 5px #0a0f32);
+}
+
+h1 span { transform: skewX(-10deg); }
+
+h1 small {
+  display: flex;
+  align-items: center;
+  gap: .35em;
+  color: var(--aqua);
+  font-size: .47em;
+  letter-spacing: .2em;
+  margin-top: .27em;
+  text-shadow: 0 .11em #146687;
+}
+
+h1 small::before, h1 small::after {
+  content: "";
+  flex: 1;
+  height: .33em;
+  border-block: .1em solid;
+}
+
+.game {
+  padding: clamp(1rem, 4vw, 2.2rem);
+  padding-bottom: 1rem;
+  background: linear-gradient(150deg,#1b2046,#10132e 65%);
+  border: 1px solid #696fb2;
+  border-radius: 24px;
+  box-shadow: inset 0 2px #ffffff16, 0 7px #080a20, 0 26px 60px #03041b99;
+}
+
+p, fieldset { margin: 0; }
+
+.toolbar, fieldset, label span, .score, button, .countdown, form, footer {
+  display: flex;
+  gap: .55rem;
+  align-items: center;
+}
+
+.toolbar, footer { justify-content: space-between; }
+
+fieldset {
+  padding: 5px;
+  background: #0b0e26;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  gap: 2px;
+}
+
+.visually-hidden, input[type="radio"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+label span {
+  padding: .65rem 1rem;
+  justify-content: center;
+  font: 400 1rem var(--display);
+  color: var(--muted);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+label span:hover, footer button:hover { background: #292e53; color: white; }
+input:checked + span { background: var(--accent); color: #0a102a; }
+
+label i {
+  height: 14px;
+  width: 14px;
+  background: linear-gradient(currentColor 0 0) left bottom / 3px 6px no-repeat,
+              linear-gradient(currentColor 0 0) center bottom / 3px 10px no-repeat,
+              linear-gradient(currentColor 0 0) right bottom / 3px 14px no-repeat;
+}
+
+[value="easy"] + span i { clip-path: inset(0 10px 0 0); width: 14px; margin-right: -9px; }
+[value="hard"] + span i { clip-path: inset(0 4px 0 0); margin-right: -4px; }
+
+.score, footer p {
+  font-size: .95rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+strong {
+  font: 400 1.15em var(--display);
+  color: white;
+  margin-left: .15em;
+}
+
+.score strong { font-size: 1.5rem; }
+.score svg, #hint-button svg { color: var(--gold); }
+
+svg {
+  width: 1.35em;
+  height: 1.35em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.countdown {
+  margin-top: 1.55rem;
+  color: var(--accent);
+  font: 400 1.15rem var(--display);
+}
+
+.countdown.urgent { color: #ff8383; }
+#time-left { min-width: 2.1em; }
+
+.track {
+  flex: 1;
+  height: 11px;
+  border-radius: 3px;
+  background: #353959;
+  overflow: hidden;
+  mask-image: repeating-linear-gradient(90deg, black 0 calc(4% - 3px), transparent calc(4% - 3px) 4%);
+}
+
+#time-bar {
+  height: 100%;
+  background: currentColor;
+  transform-origin: left;
+}
+
+.puzzle {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 210px;
+  padding: 1.6rem 0;
+  gap: 1rem;
+}
+
+#prompt {
+  text-align: center;
+  font: 400 .875rem var(--display);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#prompt span { text-transform: none; color: var(--accent); font-size: 1.25em; }
+
+#equation {
+  font: 400 clamp(2.1rem, 9vw, 5rem)/1.2 var(--display);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 4px #090b24;
+}
+
+#equation span { color: var(--accent); }
+#equation b { font-weight: 400; color: var(--gold); }
+#equation.system { font-size: clamp(1.5rem, 6vw, 2.65rem); line-height: 1.4; }
+#equation.solved b, #feedback.success { color: var(--aqua); }
+
+form { gap: .8rem; }
+
+button, #guess {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  border-radius: 9px;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+#guess, #check {
+  border-radius: 12px;
+  height: 3.65rem;
+}
+
+#guess {
+  min-width: 0;
+  flex: 1;
+  padding-inline: 1.2rem;
+  font-size: 1.2rem;
+  background: #090c23;
+  border: 2px solid #434a76;
+}
+
+#guess::placeholder { color: #9da5ca; }
+
+#check {
+  font: 400 1.15rem var(--display);
+  text-transform: uppercase;
+  padding-inline: 1.8rem;
+  color: #10122b;
+  background: var(--gold);
+  box-shadow: 0 4px #bb7627;
+}
+
+#check:hover:enabled { background: #ffea90; }
+#check:active:enabled { transform: translateY(3px); box-shadow: none; }
+:disabled { opacity: .6; cursor: default; }
+:focus-visible, input:focus-visible + span { outline: 3px solid white; outline-offset: 3px; }
+
+#feedback, #hint {
+  text-align: center;
+  line-height: 1.5;
+  margin-top: 1.15rem;
+}
+
+#feedback { color: #ffa4b6; }
+#feedback:empty { display: none; }
+#hint { color: #ffe8ab; background: #ffcc4910; padding: .8em; border-radius: 10px; }
+
+footer {
+  margin-top: 1.55rem;
+  padding-top: .85rem;
+  border-top: 1px solid var(--line);
+}
+
+footer button { padding: .7em .4em; }
+#new-question svg { color: var(--aqua); }
+
+#confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#confetti span {
+  position: absolute;
+  top: 36%;
+  left: 50%;
+  width: 7px;
+  height: 12px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #equation.solved { animation: fade-out .65s ease-in 1.85s forwards; }
+  #equation:not(.solved) { animation: fade-in .35s ease-out; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; translate: 0 8px; }
+}
+
+@keyframes fade-out {
+  to { opacity: 0; translate: 0 -8px; }
+}
+
+@media (max-width: 580px) {
+  .toolbar { flex-wrap: wrap; justify-content: center; }
+  fieldset { width: 100%; }
+  label { flex: 1; }
+  label span { padding-inline: .3rem; font-size: .9rem; }
+  .score { position: absolute; right: 0; top: 4rem; font-size: .8rem; }
+  .score strong { font-size: 1.05rem; }
+  .toolbar { position: relative; }
+  .countdown { margin: .85rem 7rem 0 0; font-size: .95rem; }
+  .track { mask-image: none; height: 8px; }
+  .puzzle { min-height: 170px; }
+  #check { padding: 0 .85rem; font-size: 1rem; }
+  #guess { font-size: 1rem; padding: 0 .65rem; }
+  footer { flex-wrap: wrap; font-size: .85rem; }
+  footer p { font-size: .85rem; }
+  footer button { padding-inline: 0; gap: .25rem; }
+}
+
+@media (max-width: 420px) {
+  footer p { order: 1; width: 100%; text-align: center; }
+  #check svg { display: none; }
+  label span { font-size: .8rem; gap: .32rem; }
+}
+
+#hint ol {
+  margin: 0;
+  text-align: left;
+  padding-left: 1.6rem;
+}
+
+#hint li + li { margin-top: .4rem; }

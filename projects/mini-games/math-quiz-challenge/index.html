@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math Quiz Challenge</title>
+  <link rel="icon" href="bolt.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>
+      <img src="bolt.svg" alt="">
+      <span>Math Quiz <small>Challenge</small></span>
+    </h1>
+
+    <section class="game" aria-label="Math quiz">
+      <div class="toolbar">
+        <fieldset>
+          <legend class="visually-hidden">Difficulty</legend>
+          <label>
+            <input type="radio" name="difficulty" value="easy" checked>
+            <span><i></i>Easy</span>
+          </label>
+          <label>
+            <input type="radio" name="difficulty" value="hard">
+            <span><i></i>Hard</span>
+          </label>
+          <label>
+            <input type="radio" name="difficulty" value="insane">
+            <span><i></i>Insane</span>
+          </label>
+        </fieldset>
+        <p class="score">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 5H2q0 8 7 8m9-8h4q0 8-7 8M12 16v5m-4 0h8M6 3h12v5q0 7-6 8-6-1-6-8z"/>
+          </svg>
+          Solved <strong id="solved">0</strong>
+        </p>
+      </div>
+
+      <div class="countdown" role="timer" aria-label="Time remaining">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="14" r="8"/>
+          <path d="M10 2h4m-2 4V2m6 6 2-2m-8 8 3-4"/>
+        </svg>
+        <span id="time-left"></span>
+        <div class="track" aria-hidden="true"><div id="time-bar"></div></div>
+      </div>
+
+      <div class="puzzle">
+        <div id="confetti" aria-hidden="true"></div>
+        <p id="prompt"></p>
+        <div id="equation" aria-hidden="true"></div>
+        <p id="spoken-equation" class="visually-hidden" aria-live="polite"></p>
+      </div>
+
+      <form>
+        <label for="guess" class="visually-hidden">Your answer</label>
+        <input id="guess" inputmode="numeric" placeholder="Your answer" autocomplete="off" spellcheck="false">
+        <button type="submit" id="check">
+          Check
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12h16m-7-7 7 7-7 7"/>
+          </svg>
+        </button>
+      </form>
+      <p id="feedback" role="status"></p>
+      <div id="hint" hidden></div>
+      <footer>
+        <button id="hint-button" type="button" aria-expanded="false" aria-controls="hint">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 21h4M12 17v-6m-2-2 2 2 2-2"/>
+          </svg>
+          <span>Show hint</span>
+        </button>
+        <p>Attempts <strong id="attempts">0</strong></p>
+        <button type="button" id="new-question">
+          New question
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m5 6 6 6-6 6m8-12 6 6-6 6"/>
+          </svg>
+        </button>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>

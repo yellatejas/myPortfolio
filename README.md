@@ -1,8 +1,11 @@
 # myPortfolio
 
-[View my portfolio](https://yellatejas.github.io/myPortfolio/) · **[Play Word Scramble](https://yellatejas.github.io/myPortfolio/projects/mini-games/word-scramble/)**
+[View my portfolio](https://yellatejas.github.io/myPortfolio/) · [Browse all mini games](https://yellatejas.github.io/myPortfolio/projects/mini-games/)
 
-Race the clock to unscramble a word. The game opens directly in your browser with no download or installation.
+Play directly in your browser without a download or installation.
+
+- **[Math Quiz Challenge](https://yellatejas.github.io/myPortfolio/projects/mini-games/math-quiz-challenge/)** — Solve timed arithmetic problems or take on a pair of linear equations in Insane mode.
+- **[Word Scramble](https://yellatejas.github.io/myPortfolio/projects/mini-games/word-scramble/)** — Race the clock to unscramble a word.
 
 ## Add a project
 

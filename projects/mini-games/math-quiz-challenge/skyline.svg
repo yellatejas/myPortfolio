@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 500" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ffb467"/><stop offset="1" stop-color="#ff3996"/>
+    </linearGradient>
+    <linearGradient id="floor" x2="0" y2="1">
+      <stop stop-color="#302162"/><stop offset=".35" stop-color="#18123e"/><stop offset="1" stop-color="#090b22"/>
+    </linearGradient>
+    <linearGradient id="lines" x2="0" y2="1">
+      <stop stop-color="#ff80ec"/><stop offset=".16" stop-color="#b34bfe"/><stop offset="1" stop-color="#4c3895"/>
+    </linearGradient>
+    <clipPath id="stripes">
+      <path d="M0 0h1440v125H0zM0 129h1440v14H0zM0 149h1440v12H0zM0 169h1440v10H0zM0 188h1440v8H0zM0 208h1440v6H0z"/>
+    </clipPath>
+    <g id="mountains">
+      <path fill="#362564" d="M0 190l58 15 57-39 57 46 77-83 70 69 43-16 85 86H0z"/>
+      <path fill="#714194" d="M249 129l-27 60 25-21 6 25 14-14 52 19zM115 166l-9 30-48 9z"/>
+      <path fill="#171539" stroke="#9851bd" d="M-5 143l57 30 83 62 26-10 38 13 85-38 66 23 82 56H-5z"/>
+      <path fill="#392572" d="M0 146l52 28 83 62-69-34-12 17zM284 201l-31 38 35-24 52 5z"/>
+      <path fill="#0c0d27" d="M0 201l59 22 66 29 119 5 110-23 63 45H0z"/>
+    </g>
+  </defs>
+  <circle cx="1228" cy="143" r="94" fill="url(#sun)" clip-path="url(#stripes)"/>
+  <use href="#mountains"/><use href="#mountains" transform="translate(1440 0) scale(-1 1)"/>
+  <path fill="url(#floor)" d="M0 275h1440v225H0z"/>
+  <path stroke="url(#lines)" stroke-width="1.4" fill="none" opacity=".67"
+        d="M0 276h1440M0 281h1440M0 289h1440M0 302h1440M0 322h1440M0 352h1440M0 396h1440M0 459h1440
+           M720 229L-2800 500M720 229L-2000 500M720 229L-1420 500M720 229L-980 500M720 229L-620 500M720 229L-320 500M720 229L-80 500M720 229L135 500M720 229L335 500M720 229L530 500M720 229V500
+           M720 229L4240 500M720 229L3440 500M720 229L2860 500M720 229L2420 500M720 229L2060 500M720 229L1760 500M720 229L1520 500M720 229L1305 500M720 229L1105 500M720 229L910 500"/>
+</svg>
