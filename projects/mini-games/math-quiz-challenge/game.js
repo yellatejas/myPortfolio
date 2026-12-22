@@ -15,7 +15,7 @@ const timeLeft = document.querySelector("#time-left");
 const timeBar = document.querySelector("#time-bar");
 const confetti = document.querySelector("#confetti");
 
-const roundSeconds = { easy: 15, hard: 25, insane: 30 };
+const roundSeconds = { easy: 15, hard: 25, insane: 60 };
 const nextRoundDelay = 2500;
 let timerId;
 let nextRoundId;

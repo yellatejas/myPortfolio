@@ -4,13 +4,13 @@
 
 Pick a difficulty and race the clock. Open [index.html](index.html) in a browser to play locally. All game files, artwork, and fonts work offline.
 
-![Insane mode with a 30-second timer and two linear equations to solve for x.](screenshots/insane.png)
+![Insane mode with a 60-second timer and two linear equations to solve for x.](screenshots/insane.png)
 
 | Mode | Time per question | Challenge |
 | --- | --- | --- |
 | Easy | 15 seconds | Add or subtract whole numbers. |
 | Hard | 25 seconds | Multiply or divide using factors from 2 to 12. |
-| Insane | 30 seconds | Solve two simultaneous linear equations for the requested variable. |
+| Insane | 60 seconds | Solve two simultaneous linear equations for the requested variable. |
 
 ## How to play
 
