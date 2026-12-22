@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 56">
+  <g fill="#12382f">
+    <path d="M1 23h19l-3 4H0zm6-8h19l-4 4H5zm-4 16h12l-2 4H1z"/>
+    <g transform="rotate(42 36 23)">
+      <ellipse cx="36" cy="21" rx="17" ry="19"/>
+      <path d="M28 35q6 3 3 19h10q-3-16 3-19z"/>
+      <path fill="#fbf8ee" d="M23 32h26v3H23z"/>
+    </g>
+  </g>
+  <circle cx="54" cy="37" r="7" fill="#ff552c"/>
+</svg>

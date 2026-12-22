@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 760" fill="none">
+  <defs>
+    <pattern id="dots" patternUnits="userSpaceOnUse" width="6" height="6">
+      <circle cx="3" cy="3" r="1.1" fill="#0b302a" opacity=".21"/>
+    </pattern>
+    <pattern id="net" width="11" height="10" patternUnits="userSpaceOnUse" patternTransform="skewY(14)">
+      <path d="M0 10V0h11" stroke="#112d2b" stroke-width="3"/>
+    </pattern>
+    <linearGradient id="felt" x1="0" y1="0" x2=".4" y2="1">
+      <stop stop-color="#00846e"/><stop offset="1" stop-color="#04a584"/>
+    </linearGradient>
+    <linearGradient id="rubber" x2="1" y2=".85">
+      <stop stop-color="#ff7040"/><stop offset=".55" stop-color="#ff4d27"/><stop offset="1" stop-color="#dc2d18"/>
+    </linearGradient>
+    <radialGradient id="ivory" cx=".3" cy=".2" r=".85">
+      <stop stop-color="#fff"/><stop offset=".62" stop-color="#fffbea"/><stop offset="1" stop-color="#d7dcc4"/>
+    </radialGradient>
+    <path id="blade" d="M-30 123C-65 107-122 74-122-10C-122-91-69-143 0-143S122-91 122-10C122 74 65 107 30 123L26 149H-26Z"/>
+    <g id="bat">
+      <use href="#blade" transform="translate(-8 14)" fill="#112f2b"/>
+      <use href="#blade" transform="translate(-5 8)" fill="#f1b667"/>
+      <use href="#blade" transform="translate(-2 4)" fill="#ffdf9e"/>
+      <use href="#blade" fill="currentColor"/>
+      <use href="#blade" fill="url(#dots)"/>
+      <path d="M-50 110h100l-17 29h-66z" fill="#ffd68d"/>
+      <path d="M-32 114h64c-4 61 1 119 6 172q0 12-38 12t-38-12c5-53 10-111 6-172" fill="#10382e" transform="translate(-7 10)"/>
+      <path d="M-32 111h64c-4 61 1 119 6 172q0 12-38 12t-38-12c5-53 10-111 6-172" fill="#f8c37e"/>
+      <path d="M-26 111h8l-4 182-8-2zm42 0h9l4 181-9 1z" fill="#cc854d"/>
+      <path d="M-11 111h22l3 183h-28z" fill="#193d34"/>
+      <path d="M-3 111h6v183h-6z" fill="#ed9f53"/>
+      <path d="M-14 246h28v29h-28z" fill="#12382f"/>
+      <path d="M-7 261h14m-14 5h14m-14-10h14" stroke="#ffda87" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <!-- Sun, motion marks and the far player's paddle -->
+  <circle cx="576" cy="361" r="311" fill="#d4f453"/>
+  <path d="M382 248 152 285l272-74m-45 74-279 41 222-53" fill="#d4f453"/>
+  <path d="M227 356l160-60M143 374l51-11M680 135l141-52m-96 73 117-25" stroke="#12382f" stroke-width="5"/>
+  <g transform="translate(571 155) rotate(-122) scale(.65)" color="#12382f">
+    <use href="#bat"/>
+    <path d="M-103-33Q-81-126 14-126" stroke="#3c6558" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <path d="M470 128l-34-14m45-7-23-36m47 23-5-20" stroke="#ff552c" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Table apron, surface, painted boundary, and center line -->
+  <path d="M60 479 647 691l500-358v41L647 739 60 521z" fill="#0a342e"/>
+  <path d="M60 495 647 710v29L60 521z" fill="#105448"/>
+  <path d="M60 479 527 219l620 114-500 358z" fill="url(#felt)" stroke="#113931" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M83 478 528 228l593 108-476 343Z" stroke="#f8f8da" stroke-width="9"/>
+  <path d="M344 577 812 279" stroke="#f8f8da" stroke-width="5"/>
+  <path d="M279 358 934 517 816 551 243 385z" fill="#043f3d" opacity=".32"/>
+  <path d="M60 483 647 695" stroke="#0b332e" stroke-width="7"/>
+  <path d="M297 567l-14 4m27 1-15 4m28 1-15 4" stroke="#cde753" stroke-width="3"/>
+
+  <!-- The mesh and its white tape follow the table's perspective. -->
+  <path d="M244 229Q578 328 965 406V533L244 354z" fill="url(#net)"/>
+  <path d="M244 229Q578 328 965 406" stroke="#16392f" stroke-width="19"/>
+  <path d="M244 229Q578 328 965 406" stroke="#fffde6" stroke-width="12"/>
+  <path d="M244 354l721 179" stroke="#12382f" stroke-width="6"/>
+  <path d="M231 220h23v137l29 7v53l-42-13v-21l-10-4z" fill="#102e2b"/>
+  <path d="M237 229v121m10 17 27 7" stroke="#508b75" stroke-width="5"/>
+
+  <!-- A dashed flight path and ball shadow make the direction clear. -->
+  <path d="M476 155Q218 4 317 348" stroke="#ff572f" stroke-width="6" stroke-dasharray="15 15" stroke-linecap="round"/>
+  <ellipse cx="345" cy="484" rx="55" ry="15" fill="#075448" opacity=".56" transform="rotate(6 345 484)"/>
+  <circle cx="332" cy="394" r="41" fill="url(#ivory)" stroke="#153b32" stroke-width="3"/>
+  <path d="M305 388q6-20 25-23" stroke="white" stroke-width="6" stroke-linecap="round"/>
+  <path d="M371 346l21-27m-3 51 44-16m-34 40 20 4" stroke="#fffcde" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- The near paddle -->
+  <ellipse cx="612" cy="559" rx="167" ry="39" transform="rotate(14 612 559)" fill="#00362f" opacity=".44"/>
+  <g transform="translate(593 416) rotate(-42) scale(1.16 1.05)">
+    <use href="#bat" color="#fc4925"/>
+    <use href="#blade" fill="url(#rubber)" clip-path="inset(0 0 38px 0) fill-box"/>
+    <use href="#blade" fill="url(#dots)" opacity=".68" clip-path="inset(0 0 38px 0) fill-box"/>
+    <path d="M-103-43Q-82-126 18-128" stroke="#ff9460" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-50 110h100l-15 21-3-20h-64l-3 20z" fill="#ffd68d"/>
+  </g>
+  <path d="M476 552l-153 59m179-45-98 52m148-34-42 28" stroke="#fbf8ee" stroke-width="6"/>
+</svg>
