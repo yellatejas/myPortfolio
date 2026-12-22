@@ -2,6 +2,8 @@ const byId = id => document.getElementById(id);
 const menu = byId("menu");
 const match = byId("match");
 const serve = byId("serve");
+const message = byId("message");
+const views = [byId("first-view"), byId("second-view")];
 const overlay = byId("overlay");
 const help = document.querySelector("dialog");
 const keys = new Set();
@@ -85,8 +87,11 @@ function prepareServe() {
   const name = game.names[game.server];
   game.ball = readyBall(game.server, game.paddles[game.server].x);
   game.wait = 1.6;
+  // Put the controls on the server's table. Solo games only have one view.
+  const servingView = views[game.cpu ? 0 : game.server];
+  servingView.append(message, serve);
   serve.hidden = Boolean(computerServe);
-  byId("message").textContent = name === "You" ? "Your serve" : name + " to serve";
+  message.textContent = name === "You" ? "Your serve" : name + " to serve";
 }
 
 function startRally() {
@@ -95,7 +100,9 @@ function startRally() {
   game.reaction = game.cpu?.reaction;
   game.prediction = null;
   serve.hidden = true;
-  byId("message").textContent = "";
+  message.textContent = "";
+  // Point announcements are shared by both players.
+  overlay.before(message);
   serveBall(game.ball, game.paddles[game.server], game.server === 1 && game.cpu);
   sound("hit");
 }
@@ -113,7 +120,7 @@ function handleEvent(event) {
   game.phase = "point";
   game.wait = 1.4;
   if (event.let) {
-    byId("message").textContent = "Let · Serve again";
+    message.textContent = "Let · Serve again";
     return;
   }
 
@@ -122,10 +129,10 @@ function handleEvent(event) {
   sound("point");
   const name = game.names[event.point];
   const winner = name === "You" ? "You win" : name + " wins";
-  byId("message").textContent = event.reason + " · " + winner + " the point";
+  message.textContent = event.reason + " · " + winner + " the point";
   if (hasWon(game.scores)) {
     game.phase = "over";
-    byId("message").textContent = "";
+    message.textContent = "";
     showOverlay(winner + "!");
   }
 }

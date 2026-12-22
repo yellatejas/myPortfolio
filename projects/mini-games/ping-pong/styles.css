@@ -336,6 +336,5 @@ canvas { display: block; width: 100%; aspect-ratio: 960 / 660; touch-action: non
 @media (max-width: 730px) and (orientation: portrait) {
   #match.split { width: min(96vw, max(320px, calc((100dvh - 225px) * .727))); }
   .split .arena { grid-template-columns: 1fr; }
-  .split #message { top: 46%; }
-  .split #serve { top: 55%; }
+  .split .arena > #message { top: 50%; }
 }
