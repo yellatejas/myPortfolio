@@ -140,6 +140,15 @@ p { color: var(--text); font-size: 1.75rem; }
 }
 
 .about-copy { grid-area: copy; }
+.ai-adventures { margin-top: 1.6rem; }
+.ai-adventures h3 { font-size: 1.65rem; font-weight: 650; text-wrap: balance; }
+.ai-adventures p, .ai-adventures ul { font-size: clamp(1.15rem, 1.45vw, 1.35rem); color: var(--text); }
+.ai-adventures p { margin-top: .4rem; }
+.ai-adventures ul { margin: .7rem 0 0; padding-left: 1.25em; }
+.ai-adventures li + li { margin-top: .45rem; }
+.ai-adventures li::marker { color: var(--blue); }
+.ai-adventures a { color: var(--blue); font-weight: 600; text-underline-offset: .15em; }
+.ai-adventures a:hover { color: var(--navy); }
 .about-photo {
   grid-area: photo;
   display: block;
