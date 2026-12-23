@@ -4,6 +4,7 @@
 
 Play directly in your browser without a download or installation.
 
+- **[Mini-Football](https://yellatejas.github.io/myPortfolio/projects/mini-games/mini-soccer/)** — Play a two-minute soccer match against the computer or a friend, or lead your country to the World Cup.
 - **[The 1% Challenge](https://yellatejas.github.io/myPortfolio/projects/mini-games/one-percent-challenge/)** — Solve 15 puzzles against 99 computer contestants for a share of the virtual $1 million jackpot.
 - **[Mystery Reveal](https://yellatejas.github.io/myPortfolio/projects/mini-games/mystery-reveal/)** — Solve puzzles to uncover one of 81 portraits and guess the name in two minutes.
 - **[Word Rush](https://yellatejas.github.io/myPortfolio/projects/mini-games/word-rush/)** — Match synonyms and antonyms in a three-minute vocabulary challenge.

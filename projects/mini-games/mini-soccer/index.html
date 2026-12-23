@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf8ee">
+  <meta name="description" content="Play two-minute soccer matches from 1v1 to 4v4 with goalkeepers. Challenge the computer, play a friend or win the World Cup.">
+  <title>Mini-Football</title>
+  <link rel="icon" href="art/crest.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="football.js" defer></script>
+  <script src="stadium.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2Z"/></symbol>
+    <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.6"/><path d="M2 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2Zm14-16a3.5 3.5 0 0 1 0 7m3 2q3 1 3 5v2"/></symbol>
+    <symbol id="trophy" viewBox="0 0 24 24"><path d="M6 3h12v5q0 7-6 7T6 8Zm0 2H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v4m-5 2h10l-2-2H9Z"/></symbol>
+    <symbol id="cone" viewBox="0 0 24 24"><path d="m5 19 5.7-16h2.6L19 19ZM2 21h20M9 9h6M7 14h10"/></symbol>
+    <symbol id="keyboard" viewBox="0 0 24 24"><rect x="1.5" y="4.5" width="21" height="15" rx="2.6"/><path d="M6 9h.1M10 9h.1m4 0h.1M18 9h.1M6 12h.1M10 12h.1m4 0h.1m4 0h.1M8 15.5h8"/></symbol>
+    <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 0q3 3 0 6m3-9q6 6 0 12"/></symbol>
+    <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 0 6 6m0-6-6 6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="13" r="9"/><path d="M12 9v5l3 2M9 1h6"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="restart" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 2 8M4 4v6h6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="m14 2-11 12h8l-1 8 11-13h-8z" fill="currentColor"/></symbol>
+  </svg>
+
+  <header id="top">
+    <button class="brand" id="brand" aria-label="Mini-Football main menu"><img src="art/crest.svg" alt="">Mini-Football</button>
+    <nav aria-label="Game options">
+      <button class="plain" id="controls"><svg><use href="#keyboard"/></svg><span>Controls</span></button>
+      <button class="round" id="audio" aria-label="Game sounds" aria-pressed="true" title="Toggle sound"><svg><use href="#speaker"/></svg></button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="menu" class="screen">
+      <div class="menu-copy">
+        <h1 aria-label="Mini-Football"><span>Mini<span class="dash">-</span><i aria-hidden="true"></i></span>Football</h1>
+        <div class="details"><span><svg><use href="#people"/></svg>1v1 to 4v4</span><b></b><span><svg><use href="#time"/></svg>2-minute matches</span></div>
+        <div class="modes">
+          <button data-mode="single" class="mode primary"><svg><use href="#person"/></svg>Single Player<svg><use href="#arrow"/></svg></button>
+          <button data-mode="versus" class="mode"><svg><use href="#people"/></svg>Two Player<svg><use href="#arrow"/></svg></button>
+          <button data-mode="cup" class="mode"><svg><use href="#trophy"/></svg>World Cup<svg><use href="#arrow"/></svg></button>
+          <button data-mode="tutorial" class="mode"><svg><use href="#cone"/></svg>Tutorial<small id="new">Start here</small><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <img class="volley" src="art/kickoff.png" alt="" fetchpriority="high">
+    </section>
+
+    <section class="screen setup" id="setup" hidden>
+      <button class="plain back" data-home><svg><use href="#arrow"/></svg>Main Menu</button>
+      <p class="eyebrow" id="format"></p>
+      <h2 id="selection">Choose teams</h2>
+      <div id="team-cards"></div>
+      <div class="match-options">
+        <fieldset id="sizes">
+          <legend>Team size <small>+ 1 goalkeeper per team</small></legend>
+          <div class="selector">
+            <button data-size="1">1v1</button><button data-size="2">2v2</button>
+            <button data-size="3">3v3</button><button data-size="4">4v4</button>
+          </div>
+        </fieldset>
+        <fieldset id="levels">
+          <legend>AI difficulty</legend>
+          <div class="selector">
+            <button data-level="0">Easy</button><button data-level="1">Medium</button><button data-level="2">Hard</button>
+          </div>
+        </fieldset>
+      </div>
+      <p class="fine" id="setup-hint"></p>
+      <button class="primary large" id="start">Start Match<svg><use href="#arrow"/></svg></button>
+    </section>
+
+    <section class="screen setup" id="bracket" hidden>
+      <button class="plain back" data-home><svg><use href="#arrow"/></svg>Main Menu</button>
+      <p class="eyebrow"><svg><use href="#trophy"/></svg>World Cup</p>
+      <h2 id="cup-stage"></h2>
+      <div id="tree"></div>
+      <p class="fine" id="pairing"></p>
+      <button class="primary large" id="cup-start">Start Match<svg><use href="#arrow"/></svg></button>
+    </section>
+
+    <section class="screen" id="match" hidden>
+      <div id="toolbar">
+        <button id="pause-btn" class="round" aria-label="Pause" title="Pause (P)"><svg><use href="#pause"/></svg></button>
+        <button id="restart-btn" class="round optional" aria-label="Restart" title="Restart"><svg><use href="#restart"/></svg></button>
+        <div id="scoreboard">
+          <span id="home-team" class="team-label"></span>
+          <strong id="score-left">0</strong>
+          <div id="clock"><span id="period">1st half</span><time id="timer">2:00</time></div>
+          <strong id="score-right">0</strong>
+          <span id="away-team" class="team-label"></span>
+        </div>
+        <button id="match-controls" class="round" title="Controls (C)" aria-label="Controls"><svg><use href="#keyboard"/></svg></button>
+        <button id="match-audio" class="round optional" aria-label="Game sounds" aria-pressed="true" title="Toggle sound"><svg><use href="#speaker"/></svg></button>
+      </div>
+      <div id="lesson" hidden>
+        <div class="lesson-copy"><b id="lesson-title"></b><p id="assignment"></p></div>
+        <div class="lesson-actions"><button id="replay">Replay</button><button id="skip">Skip<svg><use href="#chevron"/></svg></button><button id="exit">Exit</button></div>
+      </div>
+      <div id="arena">
+        <canvas id="pitch" width="1144" height="724" aria-label="Soccer pitch. Your selected player has a bright triangle above their head."></canvas>
+        <div id="banner" hidden role="status"><b id="call"></b><span id="subcall"></span></div>
+      </div>
+      <div id="footer">
+        <div id="status-0" class="status"></div>
+        <span id="hint"></span>
+        <div id="status-1" class="status"></div>
+      </div>
+      <div id="touch" hidden>
+        <div id="stick" aria-label="Drag to run"><i></i></div>
+        <div id="pad">
+          <button data-action="switch">Switch</button><button data-action="sprint">Sprint</button>
+          <button data-action="tackle">Tackle</button><button data-action="pass">Pass</button>
+          <button data-action="shoot">Shoot</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen setup" id="results" hidden>
+      <p id="final-label" class="eyebrow"></p>
+      <svg id="cup-icon" hidden><use href="#trophy"/></svg>
+      <h2 id="result-title"></h2>
+      <div id="report"></div>
+      <div class="actions">
+        <button class="primary large" id="again"></button>
+        <button class="secondary" data-home>Main Menu</button>
+      </div>
+    </section>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="dialog-title"><h2 id="modal-title"></h2><button class="round" id="close-btn" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+    <div id="modal-content"></div>
+  </dialog>
+</body>
+</html>
