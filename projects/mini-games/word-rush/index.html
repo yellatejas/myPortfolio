@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word Rush</title>
+  <link rel="icon" href="book.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="words.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <span>W</span><span>A</span><span>R</span><span>Z</span>
+  </div>
+  <main>
+    <header>
+      <h1><img src="book.svg" alt="">Word <span>Rush</span></h1>
+      <p id="tagline">How many words can you match before time runs out?</p>
+      <div id="controls" hidden>
+        <button id="restart" title="Restart" aria-label="Restart">
+          <svg viewBox="0 0 24 24"><path d="M4 4v6h6m-6 0a8.5 8.5 0 1 1 1 7"/></svg>
+        </button>
+        <button id="pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>Pause</button>
+      </div>
+    </header>
+
+    <section class="card" id="setup" aria-label="Game settings">
+      <fieldset>
+        <legend>Game mode</legend>
+        <div class="options">
+          <label>
+            <input type="radio" name="mode" value="synonym" checked>
+            <span class="choice">
+              <svg viewBox="0 0 32 32"><path d="M4 10h24l-5-5m5 5-5 5M4 22h24l-5-5m5 5-5 5"/></svg>
+              <span>Synonym<small>Similar meaning</small></span>
+            </span>
+          </label>
+          <label>
+            <input type="radio" name="mode" value="antonym">
+            <span class="choice">
+              <svg viewBox="0 0 32 32"><path d="M4 10h24l-5-5m5 5-5 5M28 22H4l5-5m-5 5 5 5"/></svg>
+              <span>Antonym<small>Opposite meaning</small></span>
+            </span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Difficulty</legend>
+        <div class="options" id="levels">
+          <label><input type="radio" name="level" value="easy" checked><span class="choice">Easy<small>Everyday</small></span></label>
+          <label><input type="radio" name="level" value="medium"><span class="choice">Medium<small>Intermediate</small></span></label>
+          <label><input type="radio" name="level" value="hard"><span class="choice">Hard<small>SAT level</small></span></label>
+        </div>
+      </fieldset>
+
+      <div class="timing">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="9"/><path d="M10 1h4m-2 7v5l4 2"/></svg>
+        <span>3 minutes</span><b>·</b><span>1 point per correct answer</span>
+      </div>
+      <button id="start" class="primary">
+        Start game
+        <svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+      </button>
+      <p class="best">
+        <svg viewBox="0 0 24 24"><path d="M7 5H2q0 8 7 8m8-8h5q0 8-7 8M12 16v5m-4 0h8"/><path fill="#ffd558" d="M6 3h12v5q0 7-6 8-6-1-6-8z"/></svg>
+        <span id="best-label"></span> <strong id="best"></strong>
+      </p>
+    </section>
+
+    <section class="card" id="game" aria-label="Word challenge" hidden>
+      <div class="stats">
+        <div class="clock" role="timer" aria-label="Game time left">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="9"/><path d="M10 1h4m-2 7v5l4 2"/></svg>
+          <span id="game-time"></span>
+        </div>
+        <span>Score <strong id="score"></strong></span>
+        <span class="right">✓ Correct <strong id="correct"></strong></span>
+        <span class="wrong">✕ Incorrect <strong id="incorrect"></strong></span>
+      </div>
+      <div class="track"><div id="progress"></div></div>
+      <div class="toolbar">
+        <div class="switch" role="group" aria-label="Question mode">
+          <button data-mode="synonym" aria-pressed="true">Synonym</button>
+          <button data-mode="antonym" aria-pressed="false">Antonym</button>
+        </div>
+        <span id="level-name"></span>
+      </div>
+      <div id="question">
+        <div id="confetti" aria-hidden="true"></div>
+        <h2 id="prompt" aria-live="polite"><span id="instruction"></span><strong id="word"></strong></h2>
+        <div id="answers" role="group" aria-labelledby="prompt"></div>
+      </div>
+      <div id="clues" aria-live="polite">
+        <p id="feedback"></p>
+        <p id="example"></p>
+        <p id="definition"></p>
+      </div>
+      <div class="game-foot">
+        <p id="shortcuts">Press 1–4 or click an answer</p>
+        <p id="wait" role="timer" hidden></p>
+      </div>
+    </section>
+
+    <section class="card" id="results" aria-labelledby="result-title" hidden>
+      <h2 id="result-title" tabindex="-1">Time’s up!</h2>
+      <p id="final-score"></p>
+      <p id="record"></p>
+      <dl id="summary"></dl>
+      <button class="primary" id="again">Play again</button>
+      <button class="text-button" id="change">Change settings</button>
+      <details>
+        <summary>Review answers</summary>
+        <ol id="review"></ol>
+      </details>
+    </section>
+  </main>
+  <dialog aria-labelledby="pause-title">
+    <h2 id="pause-title">Paused</h2>
+    <p>Your game clock is stopped.</p>
+    <button class="primary" id="resume">Resume</button>
+    <button class="text-button" id="reset">Restart game</button>
+    <button class="text-button" id="menu">Main menu</button>
+  </dialog>
+</body>
+</html>
