@@ -4,6 +4,7 @@
 
 Play directly in your browser without a download or installation.
 
+- **[Mystery Reveal](https://yellatejas.github.io/myPortfolio/projects/mini-games/mystery-reveal/)** — Solve puzzles to uncover one of 81 portraits and guess the name in two minutes.
 - **[Word Rush](https://yellatejas.github.io/myPortfolio/projects/mini-games/word-rush/)** — Match synonyms and antonyms in a three-minute vocabulary challenge.
 - **[Ping Pong](https://yellatejas.github.io/myPortfolio/projects/mini-games/ping-pong/)** — Challenge the computer or play split-screen table tennis with a friend.
 - **[Math Quiz Challenge](https://yellatejas.github.io/myPortfolio/projects/mini-games/math-quiz-challenge/)** — Solve timed arithmetic problems or take on a pair of linear equations in Insane mode.
