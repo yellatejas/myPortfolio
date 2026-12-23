@@ -89,8 +89,16 @@
       </div>
       <div id="question">
         <div id="confetti" aria-hidden="true"></div>
-        <h2 id="prompt" aria-live="polite"><span id="instruction"></span><strong id="word"></strong></h2>
-        <div id="answers" role="group" aria-labelledby="prompt"></div>
+        <div id="prompt">
+          <h2 aria-live="polite"><span id="instruction"></span> <strong id="word"></strong></h2>
+          <button type="button" id="pronounce" title="Hear the word" aria-label="Hear the word">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+            </svg>
+          </button>
+          <p id="speech-status" role="status"></p>
+        </div>
+        <div id="answers" role="group" aria-labelledby="instruction word"></div>
       </div>
       <div id="clues" aria-live="polite">
         <p id="feedback"></p>

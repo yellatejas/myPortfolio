@@ -13,7 +13,7 @@ Open [index.html](index.html) in a browser to play offline. No installation or b
 ## How to play
 
 1. Choose **Synonym** for a similar meaning or **Antonym** for the opposite. Choose a difficulty and select **Start game**.
-2. Click one of the four answers or press **1–4**. You can switch modes before you answer. The word and choices stay the same.
+2. Click the speaker beside the word to hear it using your device’s English voice. Click again to replay. Choose an answer by clicking it or pressing **1–4**. You can switch modes before you answer.
 3. If you need a clue, wait five seconds for an example sentence or ten seconds for the definition. The game clock keeps running.
 4. A correct answer earns one point and a burst of confetti. The next word appears automatically after one second. A wrong answer turns red, the correct answer turns green, and the next word appears automatically after five seconds. The three-minute clock runs during both kinds of feedback.
 5. Select **Pause** or press **P** for a break. Switching tabs also pauses the game. The circular arrow restarts the game and clears the current score.

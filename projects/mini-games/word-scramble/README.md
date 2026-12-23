@@ -4,6 +4,13 @@
 
 Can you turn **M O E L N** into a word in 15 seconds? Use every letter once and type your guess before the timer runs out.
 
+There are **420 puzzles**, each with its own hint.
+
+| Level | Puzzles | Letters | Time per word |
+| --- | ---: | ---: | ---: |
+| Easy | 210 | 5 | 15 seconds |
+| Hard | 210 | 7 or 8 | 25 seconds |
+
 ## Screenshots
 
 | 1. Get a clue | 2. Check your guess |
@@ -32,7 +39,8 @@ To run your own copy offline, clone or [download the portfolio](https://github.c
 | --- | --- |
 | [index.html](index.html) | The difficulty controls, tile container, guess form, and counters. |
 | [styles.css](styles.css) | The page layout, colors, tilted tiles, keyboard focus styles, and rules for narrow screens. |
-| [game.js](game.js) | The word lists, round data, game rules, and button actions. |
+| [words.js](words.js) | The answers and hints, sorted alphabetically within each difficulty. |
+| [game.js](game.js) | The round data, game rules, and button actions. |
 | [star.svg](star.svg) | The star illustration beside the title. |
 | [screenshots/](screenshots/) | The two gameplay images shown above. |
 | [fonts/](fonts/) | A local copy of Fredoka and its [SIL Open Font License](fonts/OFL.txt). |
@@ -52,13 +60,13 @@ To follow one round, start at the last line of [game.js](game.js) and trace thes
 
 ## Try a small change
 
-At the top of `game.js`, add this entry just after `easy: [` and reload the page:
+In [words.js](words.js), add this entry to the `easy` list and reload the page:
 
 ```js
 { answer: "clock", hint: "It tells you the time." },
 ```
 
-Use lowercase words with a matching clue. Keep at least two different words per level so the next round can avoid the previous answer. Choose words with at least three possible letter arrangements so Shuffle can avoid both the answer and the current arrangement.
+Use five lowercase letters for Easy or seven to eight for Hard. Write a matching clue and check that another answer doesn’t already use the same set of letters. For example, “melon” would use the same tiles as “lemon.”
 
 ## Quick manual test
 

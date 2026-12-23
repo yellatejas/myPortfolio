@@ -1,31 +1,4 @@
-// Each answer travels with its clue, so one random choice gives us both.
-const words = {
-  easy: [
-    { answer: "apple", hint: "A fruit that grows in an orchard and can be baked in a pie." },
-    { answer: "beach", hint: "A sandy place where waves meet the shore." },
-    { answer: "cloud", hint: "It floats in the sky and may bring rain." },
-    { answer: "grape", hint: "A fruit that grows in bunches and dries into a raisin." },
-    { answer: "honey", hint: "Bees make this sweet, sticky food." },
-    { answer: "lemon", hint: "A sour yellow citrus fruit." },
-    { answer: "piano", hint: "A musical instrument with black and white keys." },
-    { answer: "robot", hint: "A machine programmed to carry out tasks." },
-    { answer: "tiger", hint: "A big orange cat with black stripes." },
-    { answer: "zebra", hint: "A striped relative of the horse." }
-  ],
-  hard: [
-    { answer: "balloon", hint: "Fill it with helium and it floats." },
-    { answer: "compass", hint: "Its magnetic needle points north." },
-    { answer: "dolphin", hint: "A marine mammal that communicates with clicks and whistles." },
-    { answer: "elephant", hint: "The largest land animal has a trunk." },
-    { answer: "keyboard", hint: "It has a space bar and an Enter key." },
-    { answer: "mountain", hint: "Climbers try to reach its summit." },
-    { answer: "octopus", hint: "This sea creature has eight arms and can release ink." },
-    { answer: "penguin", hint: "A flightless bird that swims and waddles." },
-    { answer: "rainbow", hint: "A colorful arc you might see after a storm." },
-    { answer: "volcano", hint: "Lava flows from it during an eruption." }
-  ]
-};
-
+// words.js loads first and provides the puzzles for both levels.
 const difficulty = document.querySelector("fieldset");
 const letters = document.querySelector("#letters");
 const spokenLetters = document.querySelector("#spoken-letters");

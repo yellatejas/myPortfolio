@@ -13,6 +13,9 @@ const pauseDialog = document.querySelector("dialog");
 const switches = document.querySelectorAll("[data-mode]");
 const sessionBests = {};
 const waitMessage = get("wait");
+const speaker = get("pronounce");
+const speechStatus = get("speech-status");
+let pronunciation;
 
 let level;
 let mode;
@@ -105,7 +108,42 @@ function startGame() {
   timer = setInterval(tick, 50);
 }
 
+function stopPronunciation() {
+  if (pronunciation) {
+    pronunciation = null;
+    window.speechSynthesis.cancel();
+  }
+  speaker.classList.remove("speaking");
+  speechStatus.textContent = "";
+}
+
+function pronounceWord() {
+  if (game.hidden || pausedAt !== null) return;
+  stopPronunciation();
+  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
+    speechStatus.textContent = "This browser doesn’t support pronunciation.";
+    return;
+  }
+
+  const speech = new SpeechSynthesisUtterance(current.word);
+  speech.lang = "en-US";
+  speech.rate = 0.85;
+  pronunciation = speech;
+  speaker.classList.add("speaking");
+  speech.onend = speech.onerror = event => {
+    // A replay or a new question may have already replaced this utterance.
+    if (pronunciation !== speech) return;
+    pronunciation = null;
+    speaker.classList.remove("speaking");
+    if (event.type === "error") {
+      speechStatus.textContent = "Couldn’t play this word. Check your device’s English voice settings.";
+    }
+  };
+  window.speechSynthesis.speak(speech);
+}
+
 function askQuestion(now) {
+  stopPronunciation();
   phase = "question";
   questionStart = now;
   get("confetti").replaceChildren();
@@ -113,6 +151,7 @@ function askQuestion(now) {
   get("shortcuts").hidden = false;
   current = deck.pop();
   get("word").textContent = current.word;
+  speaker.setAttribute("aria-label", "Pronounce " + current.word);
   get("feedback").textContent = "";
   get("example").textContent = "Need a hint? An example will appear after 5 seconds.";
   get("definition").textContent = "";
@@ -235,6 +274,7 @@ function tick() {
 
 function pauseGame() {
   if (game.hidden || pausedAt !== null) return;
+  stopPronunciation();
   pausedAt = performance.now();
   if (pausedAt >= deadline) return finishGame();
   pauseDialog.showModal();
@@ -272,6 +312,7 @@ function renderReview() {
 }
 
 function finishGame(completedDeck = false) {
+  stopPronunciation();
   get("result-title").textContent = completedDeck ? "Every word answered!" : "Time’s up!";
   clearInterval(timer);
   phase = "results";
@@ -312,6 +353,7 @@ for (const button of switches) {
   button.onclick = () => setMode(button.dataset.mode);
 }
 for (const id of ["start", "restart", "reset", "again"]) get(id).onclick = startGame;
+speaker.onclick = pronounceWord;
 get("pause").onclick = pauseGame;
 get("resume").onclick = resumeGame;
 get("menu").onclick = showMenu;
