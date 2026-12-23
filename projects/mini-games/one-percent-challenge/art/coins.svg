@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 255" fill="none" stroke-linecap="round">
+ <defs>
+  <linearGradient id="rim" x2=".4" y2="1"><stop stop-color="#fff486"/><stop offset=".55" stop-color="#ffdd42"/><stop offset="1" stop-color="#ff9326"/></linearGradient>
+  <g id="coin" stroke="#502062" stroke-width="2.5">
+   <circle cx="1" cy="5" r="23" fill="#ec811f"/><circle r="23" fill="url(#rim)"/>
+   <circle r="16.5" fill="#ffbf21" stroke="#db711d" stroke-width="2.4"/>
+   <path d="M-17-10q4-7 13-9" stroke="#fffac9" stroke-width="3"/>
+   <path d="M5-7c-12-5-16 6-5 7s7 12-6 7M0-11v22" stroke="#d97915" stroke-width="3.5"/>
+  </g>
+  <path id="glint" d="M0-13Q2-1 10 0Q2 1 0 13Q-2 1-10 0Q-2-1 0-13" fill="#fff292"/>
+ </defs>
+ <use href="#coin" transform="translate(50 45) rotate(-28) scale(.83)"/>
+ <use href="#coin" transform="translate(256 32) rotate(28) scale(.72)"/>
+ <use href="#coin" transform="translate(569 50) rotate(26) scale(.9)"/>
+ <use href="#coin" transform="translate(541 224) rotate(-32) scale(1.09)"/>
+ <use href="#coin" transform="translate(327 224) rotate(22) scale(.68)"/>
+ <use href="#glint" x="62" y="97"/><use href="#glint" x="218" y="55"/>
+ <use href="#glint" x="280" y="184"/><use href="#glint" x="391" y="28"/>
+ <use href="#glint" x="482" y="207"/><use href="#glint" x="591" y="175"/>
+ <path d="M94 21l4 8m182 67 8-7m294 143 4-9m-186-14 6 9" stroke="#6ffada" stroke-width="6"/>
+ <path d="M28 144l10 6M328 48l6-8m153 2-6-10m105 61-5 8M258 221l5-10" stroke="#ff8ac3" stroke-width="6"/>
+</svg>

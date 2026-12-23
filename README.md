@@ -4,6 +4,7 @@
 
 Play directly in your browser without a download or installation.
 
+- **[The 1% Challenge](https://yellatejas.github.io/myPortfolio/projects/mini-games/one-percent-challenge/)** — Solve 15 puzzles against 99 computer contestants for a share of the virtual $1 million jackpot.
 - **[Mystery Reveal](https://yellatejas.github.io/myPortfolio/projects/mini-games/mystery-reveal/)** — Solve puzzles to uncover one of 81 portraits and guess the name in two minutes.
 - **[Word Rush](https://yellatejas.github.io/myPortfolio/projects/mini-games/word-rush/)** — Match synonyms and antonyms in a three-minute vocabulary challenge.
 - **[Ping Pong](https://yellatejas.github.io/myPortfolio/projects/mini-games/ping-pong/)** — Challenge the computer or play split-screen table tennis with a friend.

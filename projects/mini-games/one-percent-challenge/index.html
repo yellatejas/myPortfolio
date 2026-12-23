@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#201647">
+  <title>The 1% Challenge</title>
+  <link rel="icon" href="art/nova.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="questions.js" defer></script>
+  <script src="simulation.js" defer></script>
+  <script src="host.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="trophy" viewBox="0 0 24 24"><path d="M6 5H2q0 8 6 8m10-8h4q0 8-6 8M12 16v5m-5 0h10"/><path d="M6 3h12v5q0 7-6 8-6-1-6-8z" fill="currentColor"/></symbol>
+    <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 0 6 6m0-6-6 6"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2q-2 1-2 3m0 3v.1"/></symbol>
+    <symbol id="pause-icon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 2 8M4 4v6h6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 4q0-2 2-1l13 8q2 1 0 2L7 21q-2 1-2-1Z" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="person" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="12" cy="7" r="5"/><path d="M3 20q0-7 9-7t9 7q0 2-2 2H5q-2 0-2-2Z"/></g></symbol>
+    <symbol id="group" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 20q0-6 7-6t7 6M16 4q6 3.5 0 7.5m2 3q4 1 4 5"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8.5"/><path d="M12 10v4l3 1.5M10 2h4m-2 0v3m6 2 2-2"/></symbol>
+    <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  </svg>
+
+  <main>
+    <header>
+      <div class="record"><svg><use href="#trophy"/></svg><div><small id="record-label">Personal best</small><b id="record-value">0 / 15</b></div></div>
+      <h1><span class="the">The</span> <span class="percent">1%</span> Challenge</h1>
+      <nav aria-label="Game controls">
+        <button id="sound" title="Host voice, music and sound effects" aria-label="Host voice, music and sound effects" aria-pressed="true"><svg><use href="#volume"/></svg></button>
+        <button id="help-button" title="How to play" aria-label="How to play"><svg><use href="#help"/></svg></button>
+        <button id="restart" title="Restart" aria-label="Restart" hidden><svg><use href="#reset-icon"/></svg></button>
+        <button id="pause" title="Pause" aria-label="Pause" hidden><svg><use href="#pause-icon"/></svg></button>
+      </nav>
+    </header>
+    <div class="stage">
+      <section class="audience" aria-label="Contestants">
+        <div class="count"><h2><svg><use href="#group"/></svg>Contestants</h2><b id="remaining" aria-live="polite">100 left</b></div>
+        <div id="grid" role="img" aria-label="100 contestants, including you"></div>
+        <div class="legend">
+          <span><svg class="gold"><use href="#person"/></svg>You</span>
+          <span><svg class="green"><use href="#person"/></svg>Playing</span>
+          <span><svg class="gray"><use href="#person"/></svg>Out</span>
+        </div>
+      </section>
+      <div class="card">
+        <section id="intro">
+          <div class="poster">
+            <img src="art/nova.svg" alt="Nova, your robot game show host">
+            <div class="jackpot"><span>Virtual jackpot</span><strong>$1,000,000</strong></div>
+          </div>
+          <div class="welcome">
+            <h2>Can you reach the 1%?</h2>
+            <p>Take on 99 contestants. Solve every puzzle to win your share of the jackpot!</p>
+            <div class="features"><span><svg><use href="#stack"/></svg>15 rounds</span><i></i><span><svg><use href="#clock"/></svg>30s per question</span></div>
+            <button id="start" class="primary"><svg><use href="#play"/></svg>Start Game</button>
+          </div>
+        </section>
+
+        <section id="round" hidden>
+          <div class="round-top">
+            <strong id="difficulty"></strong><span id="number"></span>
+            <strong class="time" role="timer"><svg><use href="#clock"/></svg><span id="seconds">30s</span></strong>
+          </div>
+          <div class="track"><div id="bar"></div></div>
+          <div id="task">
+            <h2 id="question" tabindex="-1"></h2>
+            <div id="diagram"></div>
+          </div>
+          <div id="choices" role="group" aria-labelledby="question"></div>
+          <div class="host">
+            <img src="art/nova.svg" alt="">
+            <div aria-live="polite">
+              <b id="host-label">Nova</b>
+              <span class="voice-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <p id="message"></p>
+              <button id="play-music" hidden><svg><use href="#volume"/></svg>Play music</button>
+            </div>
+          </div>
+          <button class="primary" id="next" hidden><span></span><svg><use href="#right"/></svg></button>
+        </section>
+
+        <section id="results" hidden>
+          <img src="art/nova.svg" alt="Nova">
+          <h2 id="outcome" tabindex="-1"></h2>
+          <p id="recap"></p>
+          <div class="review"><b id="last-answer"></b><p id="last-why"></p></div>
+          <dl>
+            <div><dt>Level reached</dt><dd id="reached"></dd></div>
+            <div><dt>Correct answers</dt><dd id="correct"></dd></div>
+            <div><dt>Final rank</dt><dd id="rank"></dd></div>
+            <div><dt>Contestants left</dt><dd id="survivors"></dd></div>
+            <div><dt>Personal best</dt><dd id="personal"></dd></div>
+            <div class="payout"><dt>Virtual prize</dt><dd id="prize"></dd></div>
+          </dl>
+          <button id="again" class="primary"><svg><use href="#reset-icon"/></svg>Play Again</button>
+          <button id="menu" class="plain">Main menu</button>
+        </section>
+      </div>
+    </div>
+    <ol id="path" aria-label="Round progression"></ol>
+  </main>
+  <dialog id="instructions" aria-labelledby="how-title">
+    <h2 id="how-title">How to play</h2>
+    <p>I’m Nova, your host! You’re the gold player among 99 computer contestants.</p>
+    <ol>
+      <li>Listen while I read the question. The choices stay locked until I finish.</li>
+      <li>When the music starts, you have 30 seconds. Click, tap, or use A–D or 1–4. Your first choice counts.</li>
+      <li>A miss or timeout ends your run. After each answer, check my explanation and see who’s still in.</li>
+      <li>Clear all 15 rounds, even if you’re alone. Everyone who solves the final 1% puzzle shares the virtual $1,000,000.</li>
+    </ol>
+    <p>Percentages mark difficulty. Players eliminated together share a rank. Press P to pause.</p>
+    <button id="close" class="primary">Got it</button>
+  </dialog>
+  <dialog id="break" aria-labelledby="paused-title">
+    <h2 id="paused-title">Game paused</h2>
+    <p id="pause-note"></p>
+    <button class="primary" id="resume"><svg><use href="#play"/></svg>Resume</button>
+    <button class="secondary" id="reset"><svg><use href="#reset-icon"/></svg>Restart</button>
+    <button class="plain" id="quit">Main menu</button>
+  </dialog>
+  <div id="confetti" aria-hidden="true"></div>
+  <audio id="thinking-music" src="audio/Thinking-Time.mp3" preload="auto"></audio>
+</body>
+</html>

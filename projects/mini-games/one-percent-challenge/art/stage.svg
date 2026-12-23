@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 950" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#b898ff" stop-opacity=".48"/><stop offset=".42" stop-color="#947aff" stop-opacity=".07"/><stop offset="1" stop-color="#47398a" stop-opacity="0"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="white"/><stop offset=".08" stop-color="#f3eeff"/><stop offset=".24" stop-color="#9373ff" stop-opacity=".7"/><stop offset="1" stop-color="#9857ff" stop-opacity="0"/></radialGradient>
+  <g id="bank">
+   <path d="M-35 207Q131 22 340-22" stroke="#977cff" stroke-width="49" stroke-opacity=".11" fill="none"/>
+   <path d="M-35 207Q131 22 340-22" stroke="#9283ff" stroke-width="3" fill="none" opacity=".35"/>
+   <path d="M24 149 710 693 350 880Z M87 94 810 575 596 754Z M155 51 930 441 725 630Z M230 15 980 310 880 490Z" fill="url(#beam)"/>
+   <g id="lamp"><circle r="65" fill="url(#halo)"/><circle r="11" fill="#fff"/><circle r="16" fill="none" stroke="#e8daff" stroke-width="2"/></g>
+   <use href="#lamp" x="24" y="149"/><use href="#lamp" x="87" y="94"/><use href="#lamp" x="155" y="51"/><use href="#lamp" x="230" y="15"/>
+  </g>
+  <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#9866ff" stop-opacity=".3"/><stop offset="1" stop-color="#271449" stop-opacity="0"/></linearGradient>
+ </defs>
+ <use href="#bank"/><use href="#bank" transform="translate(1500) scale(-1 1)"/>
+ <ellipse cx="750" cy="998" rx="1000" ry="254" fill="url(#floor)" stroke="#a076ff" stroke-opacity=".23" stroke-width="6"/>
+ <ellipse cx="750" cy="1012" rx="855" ry="241" fill="none" stroke="#998bff" stroke-opacity=".23" stroke-width="2"/>
+ <ellipse cx="750" cy="978" rx="755" ry="175" fill="none" stroke="#ba88ff" stroke-opacity=".18" stroke-width="8"/>
+</svg>
