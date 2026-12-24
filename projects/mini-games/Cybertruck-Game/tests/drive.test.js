@@ -8,7 +8,7 @@ function drive(g, seconds, keys = {}) {
 }
 function road(mode='adventure',stage=0) {
   const g=R.create(mode,stage);
-  g.cars=[];g.objects=[];g.nextCell=g.nextTraffic=1e8;
+  g.cars=[];g.rivals=[];g.objects=[];g.nextCell=g.nextTraffic=1e8;
   return g;
 }
 function car(g,ds=0,x=0,v=10){
@@ -140,19 +140,17 @@ test('nitro depletes, energy pickups and charging stations work once',()=>{
   }
 });
 
-test('all five stages require a completed challenge and finish gate',()=>{
-  let carry=null;
-  for(const [i,stage] of R.stages.entries()){
-    const g=R.create('adventure',i,carry);
-    g.nextTraffic=g.nextCell=1e8;g.cars=[];g.objects=[];
-    g.p.s=R.MILE;drive(g,step);
-    assert.equal(g.end,'');assert.equal(g.finish,R.MILE+400);
-    g.local[stage[2]]=stage[3];g.p.s=g.finish;drive(g,step);
-    assert.equal(g.end,i===4?'Adventure complete':'Stage complete');
-    assert.ok(g.clear);assert.ok(g.score>(carry?.score||0));
-    carry={distance:R.distance(g),stats:g.stats,score:g.score};
+test('the finish gate evaluates this race only and never extends the road',()=>{
+  for(const [passes,success] of [[11,false],[12,true]]){
+    const g=road('adventure',2);
+    g.stats.passes=55;g.local.passes=passes;
+    const finish=g.finish;
+    g.p.s=finish-.1;g.p.v=30;drive(g,step,up);
+    assert.equal(g.end,success?'Race complete':'Goal missed');
+    assert.equal(g.clear,success);
+    assert.equal(g.finish,finish);
+    assert.equal(!!(g.medals&1),success);
   }
-  assert.ok(carry.distance>=5*R.MILE);
 });
 
 test('mile boundaries change Rush levels, keeping level ten after nine miles',()=>{
@@ -228,44 +226,6 @@ test('same controls give the same travel and battery use across frame rates',()=
     return [g.p.v,g.p.s,g.p.charge,g.score];
   }
   assert.deepEqual(run(24),run(60));assert.deepEqual(run(30),run(144));
-});
-
-test('drive five full routes with steering, pedals and spins on a repeatable course',t=>{
-  let seed=124,carry=null;
-  t.mock.method(Math,'random',()=>((seed=Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
-  for(let stage=0;stage<5;stage++){
-    const g=R.create('adventure',stage,carry);
-    let drift=0;
-    // The test driver only reads the live road and supplies inputs. It never
-    // edits the player, generated objects, progress, or challenge counters.
-    for(let tick=0;tick<2400&&!g.end;tick++){
-      const p=g.p,highway=stage===0||stage===4;
-      const inRange=(o,m)=>o.s>p.s-2&&o.s<p.s+m;
-      let keys={up:p.v<(highway?47:stage===3?22:33)};
-      if(stage===4&&g.local.boost<4.1&&p.v>9)keys.boost=true;
-      if(highway){
-        if(g.cars.some(c=>!c.disabled&&inRange(c,Math.max(8,(p.v-c.v)*.49+6))&&Math.abs(c.x-p.x)<c.w+1.03))
-          R.spin(g);
-      }else{
-        const hazard=g.objects.find(o=>inRange(o,45)&&['tree','log','rock'].includes(o.type)&&Math.abs(o.x)<2.8);
-        const pickup=g.objects.find(o=>inRange(o,44)&&['nitro','battery'].includes(o.type)&&!o.used&&Math.abs(o.x)<3);
-        let x=0;
-        if(hazard)x=hazard.x>0?-4.6:4.6;
-        else if(stage===2&&pickup)x=pickup.x;
-        const correction=x-p.x-p.vx*.35-p.heading*p.v*.115;
-        if(!p.lift&&!p.ramp&&Math.abs(correction)>.31)keys[correction<0?'left':'right']=true;
-        if(stage===3&&drift<22&&(p.v>17||drift>0)){
-          keys=drift===10?{up:true}:{down:true,[drift<10?'left':'right']:true};
-          drift++;
-        }
-      }
-      R.advance(g,keys,.05);
-    }
-    assert.ok(g.clear,R.stages[stage][0]+' was not cleared');
-    assert.equal(R.goal(g),R.stages[stage][3]);
-    carry={score:g.score,stats:g.stats,distance:R.distance(g)};
-  }
-  assert.ok(carry.distance>=5*R.MILE);
 });
 
 test('a short highway turn changes direction promptly and settles on release',()=>{

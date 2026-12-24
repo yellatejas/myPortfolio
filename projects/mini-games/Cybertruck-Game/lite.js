@@ -141,7 +141,16 @@ const Lite = (()=>{
     const truck=load('player'),traffic=load('traffic');
     let garage,angle=0,w=0,h=0,F,camS,camX,camY,horizon,dir,slope,first=true,mode,shake=0,bank=0;
     let course=null,block=null,lastMark=0,turn=0;
-    const rows=[],decor=[],visible=[],marks=[],sparks=[];
+    const rows=[],decor=[],visible=[],marks=[],sparks=[],tags=new Map();
+    function nameplate(name){
+      if(!tags.has(name))tags.set(name,bitmap(136,56,ctx=>{
+        ctx.fillStyle='#09172bef';ctx.fillRect(1,1,134,40);
+        ctx.fillStyle='#ffcf57';ctx.fillRect(1,39,134,3);
+        polygon(ctx,'#ffcf57',55,42,81,42,68,55);
+        ctx.textAlign='center';ctx.font='bold 27px Arial';ctx.fillText(name.toUpperCase(),68,31);
+      }));
+      return tags.get(name);
+    }
     function resize(x,y){
       if(x===w&&y===h)return;
       canvas.width=w=x;canvas.height=h=y;first=true;
@@ -176,7 +185,7 @@ const Lite = (()=>{
         rows.push({x,s,y,road,a,exit:R.exit(g,s),paved:R.offroad(g,s)<.55});
         if(s%12)continue;
         for(const k of [-1,1]){
-          const n=s/12+k*.13,r=rand(n),v=rand(n+33);
+          const n=s/12+k*.13+(g.race?.phase||0),r=rand(n),v=rand(n+33);
           const add=(img,off,width,height)=>decor.push({img,s,x:k*off,width,height});
           if(a===0||a===4){
             if(s%24===0)add(assets.towers[(a===4?2:0)+(r>.5?1:0)],38+r*20,15+v*11,19+v*51);
@@ -324,8 +333,16 @@ const Lite = (()=>{
         if(o.braking&&!o.disabled){
           c.fillStyle='#ff3933';
           for(const d of [-1,1])c.fillRect(k*(d*o.w*.72-.21),k*.71,.42*k,.18*k);
+        }else if(o.burst>0&&!o.disabled&&!o.finished){
+          c.fillStyle='#20baff88';c.fillRect(-k,k*.95,2*k,k*.24);
+          c.fillStyle='#a0faff';c.fillRect(-k*.79,k*.96,1.58*k,k*.11);
         }
-        c.restore();return;
+        c.restore();
+        if(o.rival&&!o.disabled&&!o.finished&&z<100){
+          const scale=clamp(k*3.25,32,62);
+          c.drawImage(nameplate(o.rival),x-scale*.5,y-k*2.1-scale*.42,scale,scale*.412);
+        }
+        return;
       }
       if(t==='tree'){c.drawImage(R.profile(g,o.s).a===3?assets.snow:assets.pine,x-2.5*k,y-9*k,5*k,9*k)}
       else if(t==='rock')c.drawImage(assets.rock,x-k*o.r,y-k*o.r*1.8,k*o.r*2,k*o.r*1.8);
@@ -450,7 +467,7 @@ const Lite = (()=>{
         visible.push(o);
       }
       if(g.mode==='adventure')visible.push({type:'finish',x:0,s:g.finish});
-      for(const car of g.cars)visible.push(car);
+      for(const car of g.cars)if(Math.abs(car.s-p.s)<270)visible.push(car);
       if(!options.reduce&&p.lift===0&&(p.drift||p.braking&&p.v>8)&&Math.abs(p.s-lastMark)>1.4){
         lastMark=p.s;
         for(const sign of [-1,1])marks.push({type:'track',s:p.s-1.8,x:p.x+sign});

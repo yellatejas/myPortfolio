@@ -7,14 +7,19 @@
   <meta name="description" content="Drive an electric pickup from the city to the mountains. Land jumps, chain takedowns and chase your distance record.">
   <title>Cybertruck: Beyond the Road</title>
   <link rel="icon" href="icon.svg">
-  <link rel="stylesheet" href="styles.css?v=2.1">
-  <script defer src="drive.js?v=2.1"></script>
-  <script defer src="performance.js?v=2.1"></script>
-  <script defer src="lite.js?v=2.1"></script>
-  <script defer src="game.js?v=2.1"></script>
+  <link rel="stylesheet" href="styles.css?v=3.1">
+  <script defer src="campaign.js?v=3.1"></script>
+  <script defer src="rivals.js?v=3.1"></script>
+  <script defer src="drive.js?v=3.1"></script>
+  <script defer src="performance.js?v=3.1"></script>
+  <script defer src="lite.js?v=3.1"></script>
+  <script defer src="tour.js?v=3.1"></script>
+  <script defer src="game.js?v=3.1"></script>
 </head>
 <body>
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.4 7.1 1-5.1 5 1.2 7.1-6.3-3.4-6.3 3.4 1.2-7.1-5.1-5 7.1-1z"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
   <symbol id="mountain" viewBox="0 0 24 24"><path d="M1 20 10 4l5 9 3-5 5 12Zm5-9 3 2 2-3 3 2"/></symbol>
   <symbol id="infinity" viewBox="0 0 24 24"><path d="M12 12C8 6 7 6 5.7 6a6 6 0 0 0 0 12C12 18 12 6 18.3 6a6 6 0 0 1 0 12C16 18 14 15 12 12Z"/></symbol>
@@ -34,7 +39,7 @@
 <canvas id="world" hidden aria-label="3D driving course"></canvas>
 <div id="shade"></div>
 <main id="menu">
-  <span id="build">Lite · v2.1</span>
+  <span id="build">Lite · v3.1</span>
   <header>
     <a class="back" href="../index.html"><svg><use href="#arrow"/></svg>Mini Games</a>
     <button id="sound" class="square" aria-label="Toggle game sound"><svg><use id="sound-icon" href="#volume"/></svg></button>
@@ -57,16 +62,18 @@
 <section id="hud" hidden>
   <div id="lines"></div>
   <div class="glass route">
+    <div id="placing" hidden><b id="place"></b><span id="field"></span><small id="cutoff"></small></div>
     <small id="mode"></small><strong id="route"></strong>
     <div class="track"><i id="progress"></i></div>
     <div class="pair"><b id="miles"></b><span id="target"></span></div>
+    <div id="goals" hidden></div>
   </div>
   <div class="glass total"><small>Score</small><b id="score"></b><span id="best"></span></div>
   <div id="hud-buttons">
     <button class="square" id="cam" aria-label="Change camera" title="Camera (C)"><svg><use href="#camera"/></svg></button>
     <button class="square" id="pause-btn" aria-label="Pause" title="Pause (P)"><svg><use href="#pause"/></svg></button>
   </div>
-  <div id="radar" class="glass"><canvas width="300" height="396" id="map" aria-label="Upcoming traffic, ramps and charging stations"></canvas><small>250 m</small></div>
+  <div id="radar" class="glass"><canvas width="300" height="396" id="map" aria-label="Upcoming rivals, traffic, ramps and charging stations"></canvas><small>250 m</small></div>
   <div id="instruction" class="glass" hidden>
     <div class="pair"><small id="step"></small><button data-action="skip">Skip step ›</button></div>
     <strong id="lesson"></strong><p id="task"></p><div id="keyhint"></div>

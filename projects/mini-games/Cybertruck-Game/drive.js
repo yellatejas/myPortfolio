@@ -1,18 +1,13 @@
 // Distances are metres along the route. x is the lateral offset from its centre.
 // Rendering and physics both sample this route, including the off-road exits.
 const Road = (() => {
+  const series=typeof module==='undefined'?Campaign:require('./campaign.js');
+  const racers=typeof module==='undefined'?Rivals:require('./rivals.js');
   const MILE = 1609.344, SPIN = .88, SPIN_SPEED = 4.47, DT = 1/120;
   const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
   const mix = (a,b,t) => a+(b-a)*t;
   const smooth = t => {t=clamp(t,0,1); return t*t*(3-2*t)};
   const rand = n => {const v = Math.sin(n*78.233+27.12)*43758.5453; return v-Math.floor(v)};
-  const stages = [
-    ['City Highway','Overtake 3 vehicles','passes',3,'Harbor Bridge'],
-    ['Arizona Desert','Land 2 jumps','jumps',2,'Red Rock Pass'],
-    ['Forest Adventure','Collect 3 energy pickups','pickups',3,'Pine Ridge'],
-    ['Snowy Banff','Complete 2 drifts','drifts',2,'Glacier Peak'],
-    ['Cyber City','Boost for 4 seconds','boost',4,'Neon Terminal']
-  ];
   const levels = ['Rookie','Cruiser','Explorer','Challenger','Adventurer','Expert','Elite','Master','Legend','Cyber Champion'];
   const lessons = [
     ['First drive','Accelerate past 20 mph, steer, then brake.','W   A / D   S'],
@@ -27,9 +22,16 @@ const Road = (() => {
     ['Chain a combo','Spin and land a jump, or link two drifts within 4 seconds.','Q   /   S + A']
   ];
   const lane = [-6,-2,2,6];
+  const raceLane = [-6.3,-2.38,2.38,6.3];
+  function random(g){
+    if(!g.race)return Math.random();
+    g.randomState=(Math.imul(1664525,g.randomState)+1013904223)>>>0;
+    return g.randomState/4294967296;
+  }
   const edge = n => smooth((n-65)/90)*smooth((345-n)/90);
   function branch(s) {return edge(((s%400)+400)%400)}
   function profile(g,s) {
+    if(g.race)return g.biome;
     if(g.mode==='tutorial') return {a:[2,3,9].includes(g.lesson)?1:0,b:0,t:0};
     const segment=g.mode==='rush'?Math.floor(Math.max(0,s)/MILE):g.stage;
     const a=segment%5;
@@ -44,34 +46,43 @@ const Road = (() => {
   const dirt=[0,1,1,.85,0], hills=[.55,2.9,2.2,5.6,.85], turns=[1,1.2,1.5,1.65,1.4];
   const offroad = (g,s) => attr(g,s,dirt);
   function difficulty(g,s) {
-    return g.mode==='rush'?clamp(s/(MILE*9),0,1):g.mode==='tutorial'?0:.16+g.stage*.1;
+    return g.race?g.race.difficulty:g.mode==='rush'?clamp(s/(MILE*9),0,1):0;
   }
   function center(g,s) {
     const d=difficulty(g,s), v=attr(g,s,turns);
+    if(g.race)s=s*g.race.bend+g.race.phase;
     return v*((7+d*8)*Math.sin(s/83)+(3+d*2)*Math.sin(s/42));
   }
   function tangent(g,s){return (center(g,s+1)-center(g,s-1))*.5}
   function height(g,s,x=0){
     const rough=offroad(g,s), d=difficulty(g,s);
-    const h=attr(g,s,hills)*(1+.38*d)*(Math.sin(s/86)+.44*Math.sin(s/33));
+    const y=g.race?s*g.race.climb+g.race.phase:s;
+    const h=attr(g,s,hills)*(1+.38*d)*(Math.sin(y/86)+.44*Math.sin(y/33));
     return h+rough*(.11*Math.sin(s*.3+x*.3)+(.07+.08*d)*Math.cos(x*1.1+s*.15))
       +smooth((Math.abs(x)-8)/4)*(.19+.28*d)*Math.sin(s*.45+x*.51);
   }
   function width(g,s){return 9.4-offroad(g,s)*(1.3+1.9*difficulty(g,s))}
   function exit(g,s){return g.mode!=='tutorial' ? branch(s)*(1-offroad(g,s)):0}
   function limits(g,s){const w=width(g,s)+4.8; return [-w,w+exit(g,s)*9]}
-  const emptyStats=()=>({passes:0,near:0,drifts:0,spins:0,jumps:0,takedowns:0,pickups:0,boost:0,combo:1,crashes:0});
+  const emptyStats=()=>({passes:0,near:0,drifts:0,spins:0,jumps:0,takedowns:0,pickups:0,boost:0,combo:1,crashes:0,peak:0});
   function truck(s=0){
     return {s,x:0,v:0,vx:0,heading:0,steer:0,roll:0,pitch:0,lift:0,ramp:0,vz:0,bank:0,
       spin:0,cool:0,hits:0,drift:0,slide:0,protection:0,boosting:false,braking:false,
       charge:100,hp:100,nitro:60,suspension:0,spring:0,wheel:0,air:0};
   }
-  function create(mode='adventure',stage=0,previous=null,lesson=0){
-    const g={mode,stage,lesson,level:1,p:truck(),time:0,elapsed:0,objects:[],cars:[],
+  function create(mode='adventure',raceId=0,previous=null,lesson=0){
+    const race=mode==='adventure'?series.races[raceId]:null,stage=race?.world??0;
+    const g={mode,stage,lesson,level:race?.number??1,p:truck(),time:0,elapsed:0,objects:[],cars:[],
+      race,biome:{a:stage,b:stage,t:0},rivals:[],place:1,medals:0,pruneAt:0,
       events:[],furthest:0,checkpoint:0,nextCell:0,nextTraffic:75,score:previous?.score||0,
       baseDistance:previous?.distance||0,stats:{...(previous?.stats||emptyStats())},local:emptyStats(),
-      end:'',clear:false,respawn:0,combo:1,chain:0,slow:0,finish:MILE,task:{},lastSpin:-100,
-      nextGate:400,trafficRows:0,seed:Math.floor(Math.random()*100000),accumulator:0};
+      end:'',clear:false,respawn:0,combo:1,chain:0,slow:0,finish:race?.length??MILE,task:{},lastSpin:-100,
+      nextGate:400,trafficRows:0,seed:race?.seed??Math.floor(Math.random()*100000),accumulator:0};
+    if(race){
+      g.randomState=g.seed;
+      racers.start(g);
+      g.nextTraffic=110+Math.floor(rand(g.seed)*38);
+    }
     if(mode==='tutorial'){
       g.p.v=lesson===0?0:lesson===7?26:21;
       g.p.charge=lesson===3?40:100;
@@ -82,7 +93,6 @@ const Road = (() => {
     return g;
   }
   const distance=g=>g.baseDistance+g.furthest;
-  const goal=g=>Math.min(stages[g.stage][3],Math.floor(g.local[stages[g.stage][2]]));
   const event=(g,kind,data={})=>g.events.push({kind,...data});
   function count(g,key,n=1){g.stats[key]+=n;g.local[key]+=n}
   function resetCombo(g){g.combo=1;g.chain=0}
@@ -110,6 +120,7 @@ const Road = (() => {
   function object(g,type,s,x,r=1){g.objects.push({type,s,x,r})}
   function cell(g,i){
     const s=i*20, n=i+g.seed, a=profile(g,s).a, d=difficulty(g,s);
+    if(g.race&&s>g.finish-48)return;
     if(g.mode==='tutorial'){
       const m=i%7;
       if(m===4&&[2,9].includes(g.lesson))object(g,'ramp',s,0,3.7);
@@ -120,10 +131,14 @@ const Road = (() => {
     }
     const m=i%20;
     if(m===0&&i) object(g,'checkpoint',s,0,30);
-    if(m===18)object(g,'station',s,6,2.7);
+    const focus=g.race?.focus;
+    const stationSide=g.race&&rand(n-m+71)<.5?-1:1;
+    if(m===18)object(g,'station',s,stationSide*(focus==='charge'?4.5:6),2.7);
     if(m===3||m===10||m===15){
       const type=m===10?'battery':'nitro';
-      object(g,type,s,lane[Math.floor(rand(n+14)*4)],1.45);
+      let x=lane[Math.floor(rand(n+14)*4)];
+      if(focus==='pickups'||focus==='charge')x=rand(n+14)<.5?-2:2;
+      object(g,type,s,x,1.45);
     }
     if(exit(g,s)>.9&&m===9)object(g,'ramp',s,16,3.3);
     if(exit(g,s)>.9&&m===13)object(g,'battery',s,16,2.3);
@@ -131,17 +146,23 @@ const Road = (() => {
     if(m<2||m>=17||[3,10,15].includes(m))return;
     if(a>0&&a<4){
       if(m===5||m===13){
-        object(g,'ramp',s,m===5?0:(rand(n)>.5?-4:4),2.65);
+        const rampX=m===5?(g.race&&i>20?Math.round(rand(n+3)*4)-2:0):(rand(n)>.5?-4:4);
+        object(g,'ramp',s,rampX,2.65);
       }else if([2,8,11,16].includes(m)||d>.62&&m===6){
-        const side=rand(n+4)<.5?-1:1;
-        // Stagger obstacles. The approach to a ramp always has an open line.
-        const inside=m===2&&i>=20&&i%40===22||m===11&&d>.48;
+        let side=rand(n+4)<.5?-1:1;
+        // Keep the run-up to energy pickups and charging bays open.
+        if(g.race&&m===16)side=-stationSide;
+        if(m===8&&(focus==='charge'||focus==='pickups'))side=rand(n+16)<.5?1:-1;
+        const inside=m===2&&i>=20&&i%40===22||m===11&&d>.48&&focus!=='charge'&&focus!=='pickups';
         const x=side*(inside?.67:3.6+rand(n+30)*5);
         const type=a===2?['tree','log','mud'][i%3]:(a===3&&i%2?'tree':'rock');
         object(g,type,s,x,type==='mud'?2.7:type==='log'?2.3:type==='tree'?.58:1.15+d*.45);
       }
     }else if(m===7||m===14&&d>.35){
-      object(g,'barrier',s,rand(n)>.5?8.6:-8.6,1.55);
+      // Move an existing barrier inwards on alternate sections. Both outer
+      // lanes stay open and the charging bay and exit remain accessible.
+      const inside=i%40===27&&(g.race||g.level>=3);
+      object(g,'barrier',s,(rand(n)>.5?1:-1)*(inside?1.2:8.6),1.55);
     }
     // Sparse shoulder hazards never obstruct the entire roadway.
     if(m%3===0&&exit(g,s)<.1&&rand(n+42)<.5+d*.4)
@@ -150,7 +171,7 @@ const Road = (() => {
   function traffic(g,s){
     const tutor=g.mode==='tutorial',i=Math.floor(s)+g.seed,r=rand(i);
     const type=tutor?'car':r<.17?'bus':r<.37?'truck':'car';
-    const x=tutor?0:lane[Math.floor(rand(i+7)*4)];
+    const x=tutor?0:(g.race?raceLane:lane)[Math.floor(rand(i+7)*4)];
     const pace=tutor?9:10+rand(i+9)*10+(g.level-1)*1.25;
     return {s,x,target:x,pace,v:pace,type,w:type==='car'?.96:1.21,len:type==='bus'?5:type==='truck'?3.65:2.25,
       color:Math.floor(rand(i+13)*7),timer:1.4+rand(i+11)*4,brake:0,angle:0,disabled:0,passed:false,near:99};
@@ -162,28 +183,38 @@ const Road = (() => {
     if(!tutor||g.lesson===1||g.lesson===7){
       while(g.nextTraffic<s+360){
         const at=g.nextTraffic;
-        const off=offroad(g,at)>.55, lv=g.mode==='rush'?g.level:g.stage+2;
+        if(g.race&&at>g.finish-70)break;
+        const off=offroad(g,at)>.55, lv=g.race?.traffic??g.level;
         if((!off||g.mode==='rush')&&!g.cars.some(c=>Math.abs(c.s-at)<18)){
           const c=traffic(g,at);
           g.cars.push(c);
           // Faster drivers can catch a small convoy in one spin. Both
           // outside lanes stay open when a group is generated.
           if(!tutor&&!off&&++g.trafficRows%Math.max(3,6-Math.floor(lv/3))===0){
-            c.target=c.x=-2;
-            g.cars.push({...traffic(g,at+2),x:2,target:2,pace:c.pace,v:c.v});
-            if(lv>=3)g.cars.push({...traffic(g,at+21),x:-2,target:-2,pace:c.pace,v:c.v});
+            const x=g.race?2.38:2;
+            c.target=c.x=-x;
+            g.cars.push({...traffic(g,at+2),x,target:x,pace:c.pace,v:c.v});
+            if(lv>=3)g.cars.push({...traffic(g,at+21),x:-x,target:-x,pace:c.pace,v:c.v});
+          }else if(g.race&&g.trafficRows%(g.race.focus==='takedowns'?3:5)===2){
+            c.target=c.x=0;
           }
         }
-        g.nextTraffic+=tutor?138:Math.max(35,94-lv*6)+rand(Math.floor(at))*19;
+        g.nextTraffic+=tutor?138:Math.max(g.race?52:35,94-lv*6)+rand(Math.floor(at))*19;
       }
     }
-    const keep=g.mode==='rush'?g.furthest-90:Math.min(g.checkpoint-10,s-90);
-    g.objects=g.objects.filter(o=>o.s>keep);
-    g.cars=g.cars.filter(c=>c.s>s-90&&c.s<s+530&&c.disabled<3.1);
+    // Only trim the rolling window a few times a second. Never cull a
+    // competitor just because it is out of view or recovering from a hit.
+    if(g.time>=g.pruneAt){
+      g.pruneAt=g.time+.2;
+      const keep=g.mode==='rush'?g.furthest-90:Math.min(g.checkpoint-10,s-90);
+      g.objects=g.objects.filter(o=>o.s>keep);
+      g.cars=g.cars.filter(c=>c.rival||c.s>s-90&&c.s<s+530&&c.disabled<3.1);
+    }
   }
   function ai(g,dt){
-    const level=g.mode==='rush'?g.level:g.stage+2;
+    const level=g.race?.traffic??g.level;
     for(const c of g.cars){
+      if(c.rival)continue;
       if(c.disabled){
         c.disabled+=dt;c.x+=dt*c.fly;c.s+=dt*c.v;c.v*=Math.exp(-1.5*dt);
         c.angle+=dt*6*c.sign;continue;
@@ -197,15 +228,15 @@ const Road = (() => {
       const danger=g.objects.find(o=>obstructs(o,c.target));
       c.timer-=dt;c.brake-=dt;
       if(g.mode!=='tutorial'&&((c.timer<=0&&level>=3)||danger)){
-        const dir=danger?(c.target>=danger.x?1:-1):Math.random()<.5?-1:1;
-        const open=x=>Math.abs(x)<=6&&!g.objects.some(o=>obstructs(o,x))&&
+        const dir=danger?(c.target>=danger.x?1:-1):random(g)<.5?-1:1;
+        const open=x=>Math.abs(x)<=(g.race?6.4:6)&&!g.objects.some(o=>obstructs(o,x))&&
           !(Math.abs(c.s-g.p.s)<16&&Math.abs(g.p.x-x)<3)&&
           !g.cars.some(b=>b!==c&&!b.disabled&&Math.abs(b.s-c.s)<24&&(Math.abs(b.target-x)<2.7||Math.abs(b.x-x)<2.7));
         const safe=[c.target+dir*4,c.target-dir*4].find(open);
         if(safe!==undefined&&Math.abs(c.x-c.target)<.15)c.target=safe;
         else if(danger)target=Math.min(target,Math.max(0,(danger.s-c.s-c.len-6)*.55));
-        if(!danger&&level>=7&&Math.random()<.2+.06*(level-7)&&c.s-g.p.s>45)c.brake=1.4;
-        c.timer=1.5+(11-level)*.5+Math.random()*3;
+        if(!danger&&level>=7&&random(g)<.2+.06*(level-7)&&c.s-g.p.s>45)c.brake=1.4;
+        c.timer=1.5+(11-level)*.5+random(g)*3;
       }
       if(c.brake>0)target=5;
       c.braking=target<c.v-1;
@@ -236,19 +267,22 @@ const Road = (() => {
     const old=g.p;
     g.p=truck(g.checkpoint);
     Object.assign(g.p,{charge:old.charge,nitro:old.nitro,protection:2,v:g.mode==='tutorial'?18:0});
-    g.cars=g.cars.filter(c=>Math.abs(c.s-g.checkpoint)>30);
+    g.cars=g.cars.filter(c=>c.rival||Math.abs(c.s-g.checkpoint)>30);
+    if(g.race)g.place=1+g.rivals.filter(c=>c.s>g.p.s).length;
     g.lastSpin=-100;g.flip=false;event(g,'recover');
   }
   function contact(g){
     const p=g.p;
     p.ramp=0;
     for(const c of g.cars){
-      if(c.disabled)continue;
+      if(c.disabled||c.finished)continue;
       const ds=c.s-p.s, dx=Math.abs(c.x-p.x), gap=dx-c.w-1.03;
       if(!c.passed&&Math.abs(ds)<c.len+2.75)c.near=Math.min(c.near,gap);
       const clearance=p.lift+p.ramp;
       if(Math.abs(ds)<c.len+(p.spin?3:2.66)&&gap<(p.spin?1.65:0)&&clearance<(c.type==='car'?1.53:3.17)){
         if(p.spin){
+          if(c.hit)continue;
+          if(c.rival)c.hit=true;
           c.disabled=.01;c.sign=c.x<p.x?-1:1;c.fly=c.sign*(9+Math.abs(p.v)*.18);
           c.v=Math.max(10,c.v);p.hits++;count(g,'takedowns');
           const name=['','TAKEDOWN','DOUBLE TAKEDOWN','TRIPLE TAKEDOWN'][p.hits]||p.hits+'× TAKEDOWN';
@@ -257,6 +291,13 @@ const Road = (() => {
           continue;
         }
         if(p.protection<=0){
+          // A racer diving into the truck from behind must yield. Side
+          // contact costs momentum, while a hard rear-end hit still wrecks.
+          if(c.rival&&(ds<0||Math.abs(p.v-c.v)<9)){
+            c.v=Math.min(c.v,p.v*.94);c.v=Math.max(0,c.v);
+            c.x+=clamp(2.04-dx,0,.3)*(c.x<p.x?-1:1);
+            c.think=0;continue;
+          }
           c.passed=true;
           const minor=Math.abs(p.v-c.v)<10||gap>-.32;
           crash(g,'Traffic collision',minor);
@@ -267,8 +308,11 @@ const Road = (() => {
       if(!c.passed&&ds< -c.len-2.75){
         c.passed=true;
         if(p.v>c.v&&p.protection<=0){
-          count(g,'passes');score(g,'OVERTAKE',150,5,false);
-          if(c.near>=0&&c.near<1.3){count(g,'near');score(g,'NEAR MISS',100,7)}
+          // A line between lanes shouldn't refill a held boost indefinitely.
+          // Energy pickups, tricks and takedowns still pay in full.
+          const boosting=p.boosting&&g.mode!=='tutorial';
+          count(g,'passes');score(g,'OVERTAKE',150,boosting?1:5,false);
+          if(c.near>=0&&c.near<1.3){count(g,'near');score(g,'NEAR MISS',100,boosting?2:7)}
         }
       }
     }
@@ -356,7 +400,7 @@ const Road = (() => {
     p.vx+=clamp((target-p.vx)*(slip?3.6:16)*grip,-lateralLimit,lateralLimit)*dt*(airborne?.09:1);
     p.vx-=curve*speed*speed*dt*(1-grip)*.52;
     p.x+=p.vx*dt;
-    const rearLimit=Math.max(-25,g.furthest-72);
+    const rearLimit=Math.max(-25,Math.min(p.s,g.furthest-72));
     if(p.s<=rearLimit&&p.v<0)p.v=0;
     p.s=Math.max(rearLimit,p.s+p.v*Math.cos(p.heading)*dt);
     p.wheel+=p.v*dt/.46;
@@ -403,6 +447,7 @@ const Road = (() => {
   }
   function progress(g){
     const p=g.p;
+    if(g.race)g.local.peak=Math.max(g.local.peak,p.v*2.23694);
     if(p.s>g.furthest){
       g.score+=Math.floor(p.s)-Math.floor(g.furthest);g.furthest=p.s;
     }
@@ -426,17 +471,19 @@ const Road = (() => {
         g.level=level;g.score+=level*500;event(g,'level',{name:'LEVEL '+level+' · '+levels[level-1]});
       }
     }else if(p.s>=g.finish){
-      if(goal(g)>=stages[g.stage][3]){
-        g.score+=(g.stage+1)*1000;end(g,g.stage===4?'Adventure complete':'Stage complete',true);
-      }else{
-        g.finish+=400;event(g,'notice',{name:'FINISH THE CHALLENGE · NEXT GATE 400 M'});
-      }
+      const r=g.race;
+      if(g.place>r.cutoff){end(g,r.cutoff===1?'Win required':'Outside the top '+r.cutoff);return}
+      g.medals=r.goals.reduce((mask,goal,i)=>goal.met(g)?mask|(1<<i):mask,0);
+      if(!(g.medals&1)){end(g,'Goal missed');return}
+      g.score+=(r.world+1)*1000+series.stars(g.medals)*500;
+      end(g,r.number===10?'World complete':'Race complete',true);
     }
   }
   function step(g,k,dt){
     if(g.end)return;
     g.elapsed+=dt;
     if(g.respawn>0){
+      if(g.race){g.time+=dt;racers.step(g,dt)}
       g.respawn=Math.max(0,g.respawn-dt);
       if(g.respawn<1e-8){g.respawn=0;recover(g)}
       return;
@@ -462,7 +509,9 @@ const Road = (() => {
     }
     integrate(g,k,dt);
     if(g.end||g.respawn)return;
-    populate(g);ai(g,dt);contact(g);
+    populate(g);
+    if(g.race)racers.step(g,dt);
+    ai(g,dt);contact(g);
     if(!g.end&&!g.respawn)progress(g);
   }
   // Draw the instant between consecutive physics ticks. Reuse the same
@@ -509,7 +558,7 @@ const Road = (() => {
       step(g,keys,DT);g.accumulator-=DT;
     }
   }
-  return {MILE,SPIN,stages,levels,lessons,create,advance,presentation,spin,SPIN_SPEED,clamp,mix,rand,profile,
-    center,height,tangent,width,offroad,exit,limits,distance,goal,surface};
+  return {MILE,SPIN,series,levels,lessons,create,advance,presentation,spin,SPIN_SPEED,clamp,mix,rand,profile,
+    center,height,tangent,width,offroad,exit,limits,distance,surface};
 })();
 if(typeof module!=='undefined')module.exports=Road;

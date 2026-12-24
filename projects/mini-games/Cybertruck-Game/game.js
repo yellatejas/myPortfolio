@@ -1,5 +1,5 @@
 const Game = (() => {
-  const $ = id => document.getElementById(id), R=Road;
+  const $ = id => document.getElementById(id), R=Road,C=Campaign;
   const numbers=new Intl.NumberFormat('en-US');
   const fmt=n=>numbers.format(Math.floor(n));
   const mi=n=>(n/R.MILE).toFixed(2)+' mi';
@@ -8,6 +8,8 @@ const Game = (() => {
     sound:true,renderer:'Lite',graphics:'Eco',reduce:matchMedia('(prefers-reduced-motion: reduce)').matches,camera:0};
   let data=defaults;
   try{data={...defaults,...JSON.parse(localStorage.getItem(key))}}catch{}
+  const book=data.campaign=C.load(data);
+  let selected=book.selected;
   function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{}}
   const panel=$('panel');
   // Previous saves keep their scores and controls, and start on the new
@@ -24,7 +26,7 @@ const Game = (() => {
     engine=Promise.all(['vendor/three.min.js','vehicles.js','truck.js','scenery.js'].map(src=>
       new Promise((resolve,reject)=>{
         const script=document.createElement('script');
-        script.async=false;script.src=src;script.onload=resolve;script.onerror=reject;
+        script.async=false;script.src=src+'?v=3.1';script.onload=resolve;script.onerror=reject;
         document.head.append(script);
       }))).then(()=>typeof Landscape!=='undefined').catch(()=>false);
     return engine;
@@ -43,7 +45,7 @@ const Game = (() => {
     canvas.replaceWith(next);canvas.width=canvas.height=1;canvas=next;
     $('poster').hidden=false;
     data.renderer=renderer;budget.set(lite()?'Lite':data.graphics);save();
-    $('build').textContent=lite()?'Lite · v2.1':'Full 3D · v2.1';
+    $('build').textContent=lite()?'Lite · v3.1':'Full 3D · v3.1';
   }
   function graphicsFailure(){
     if(!lite()){
@@ -76,7 +78,8 @@ const Game = (() => {
   const names=['Chase','High chase','Hood'];
   const buttons={adventure:'Adventure Mode',rush:'Infinite Rush',tutorial:'Tutorial',scores:'High Scores',
     settings:'Settings & Controls',startRush:'Start run',startLesson:'Start tutorial',home:'Main menu',
-    restart:'Restart',resume:'Resume',back:'Back',retry:'Play again',next:'Next stage',replay:'Replay tutorial'};
+    restart:'Restart',resume:'Resume',back:'Back',retry:'Play again',next:'Next race',replay:'Replay tutorial',
+    raceMap:'Race map',race:'Start race'};
   const sounds={};
   for(const id of ['motor','road','skid','impact']){
     const a=new Audio('audio/'+id+'.wav');
@@ -120,13 +123,14 @@ const Game = (() => {
   const button=(id,text=buttons[id],cls='')=>'<button class="'+cls+'" data-action="'+id+'">'+text+'</button>';
   function modal(id,label,title,html,actions,close=true){
     dialog=id;clearInput();
+    panel.dataset.screen=id;
     $('eyebrow').textContent=label;$('heading').textContent=title;
     $('content').innerHTML=html;
     $('actions').innerHTML=actions.map((a,i)=>typeof a==='string'?button(a,buttons[a],i===0?'primary':''):button(...a)).join('');
     $('close').hidden=!close;
     if(!panel.open)panel.showModal();
     panel.scrollTop=0;
-    panel.querySelector('.primary, .stage:enabled')?.focus({preventScroll:true});
+    panel.querySelector('.primary:enabled')?.focus({preventScroll:true});
   }
   function hide(){if(panel.open)panel.close();dialog=''}
   function home(){
@@ -136,16 +140,27 @@ const Game = (() => {
     $('menu').hidden=$('shade').hidden=false;$('hud').hidden=true;
     canvas.hidden=true;$('poster').hidden=false;
     $('lines').classList.remove('on');
-    $('build').textContent=lite()?'Lite · v2.1':'Full 3D · v2.1';
+    $('build').textContent=lite()?'Lite · v3.1':'Full 3D · v3.1';
     soundButton();world?.park();
   }
-  function adventure(){
-    const stages=R.stages.map(([name,challenge],i)=>{
-      const status=i>data.unlocked?'Locked':i<data.unlocked||data.won?'Cleared':'Drive →';
-      return '<button class="stage" data-stage="'+i+'" '+(i>data.unlocked?'disabled':'')+'><b>0'+(i+1)+'</b><span>'+name+'<span>'+challenge+'</span></span><em>'+status+'</em></button>';
-    }).join('');
-    modal('adventure','Adventure mode · 5 stages','Choose your route',
-      '<p>Meet the challenge and cross the finish gate. Crashes return you to a checkpoint. Keep your battery charged.</p>'+stages,['back']);
+  function adventure(id=book.selected,focus){
+    selected=id;
+    const open=C.available(book,id);
+    const title=open?(book.records[id]?'Race again':'Start race')+' '+Tour.icon('arrow'):
+      Tour.icon('lock')+' Clear '+C.races[id-1].name+' first';
+    const scroll=dialog==='adventure'?panel.scrollTop:0;
+    modal('adventure','Adventure mode','Choose your race',Tour.html(book,id),
+      [['back','Back'],['race',title,'primary']]);
+    panel.querySelector('[data-action="race"]').disabled=!open;
+    if(focus)panel.querySelector(focus)?.focus({preventScroll:true});
+    panel.scrollTop=scroll;
+    Tour.paint();
+  }
+  function selectWorld(i){
+    const start=i*10;
+    let id=start;
+    while(id<start+9&&book.records[id])id++;
+    adventure(id,'[data-world="'+i+'"]');
   }
   function rush(){
     modal('rush','Infinite Rush · 10 levels','One life. No limits.',
@@ -156,13 +171,14 @@ const Game = (() => {
   function tutorial(){
     modal('tutorial','Driving school · 10 exercises','Learn to drive',
       '<p>Each exercise advances when you complete it. Skip or replay any lesson from the pause menu.</p>'+
-      '<p><strong>Adventure</strong> gives unlimited two-second checkpoint returns after major crashes. You keep your charge and progress. At zero battery, retry the stage.</p>'+
+      '<p><strong>Adventure</strong> gives unlimited two-second checkpoint returns after major crashes. Rivals keep racing. Empty battery means retrying the race.</p>'+
       '<p><strong>Infinite Rush</strong> ends on the first crash, rollover or empty battery. A spinning takedown is safe in both modes.</p>',
       ['startLesson','back']);
   }
   function scores(){
+    const total=C.totals(book);
     modal('scores','Personal records · This browser','High scores',
-      row('Adventure',fmt(data.high.adventure))+row('Campaign',data.won?'All stages cleared':R.stages[data.unlocked][0])+
+      row('Adventure',fmt(data.high.adventure))+row('Campaign',total.count+' / 50 races')+row('Stars',total.earned+' / 150')+
       row('Infinite Rush',fmt(data.high.rush))+row('Longest run',mi(data.miles))+
       row('Highest level',data.level+' · '+R.levels[data.level-1]),['back']);
   }
@@ -189,7 +205,7 @@ const Game = (() => {
       '<div class="keys">'+keys.map(([k,s])=>'<div><kbd>'+k+'</kbd> '+s+'</div>').join('')+'</div>'+
       '<p>Press Q once while driving forward at 10 mph or faster. Each spin has a 3-second cooldown. Hold S and steer above 25 mph, then release to bank a drift.</p>'+
       '<p>On touchscreens use W and S as pedals, H for the handbrake, 360° to spin and the lightning bolt for nitro.</p>'+
-      '<p><strong>Map</strong> · White traffic, red obstacles, yellow ramps, blue nitro, green battery and charging bays. Follow the arrow to the trail.</p>';
+      '<p><strong>Map</strong> · Gold rivals, white traffic, red obstacles, yellow ramps, blue nitro, green battery and charging bays. Follow the arrow to the trail.</p>';
     const scroll=dialog==='settings'?panel.scrollTop:0;
     modal('settings','Garage','Settings & controls',html,['back']);panel.scrollTop=scroll;
   }
@@ -202,7 +218,8 @@ const Game = (() => {
     }
     save();
   }
-  async function begin(mode,stage=0,carry=null,lesson=0){
+  async function begin(mode,raceId=0,carry=null,lesson=0){
+    if(mode==='adventure'&&!C.available(book,raceId))return;
     if(!lite()&&typeof Landscape==='undefined'){
       const before=dialog;
       const ready=await load3D();
@@ -213,10 +230,19 @@ const Game = (() => {
     budget.measured=budget.longest=0;
     stopDrawing();quiet();clearInput();hide();
     prior=carry;
-    g=R.create(mode,stage,carry,lesson);display=R.presentation(g);
+    g=R.create(mode,raceId,carry,lesson);display=R.presentation(g);
     scene='drive';waiting=0;doneStep=started=false;epic=0;popUntil=popRank=0;
     $('menu').hidden=$('shade').hidden=true;$('hud').hidden=false;
     $('hud').classList.toggle('training',mode==='tutorial');
+    $('hud').classList.toggle('racing',!!g.race);
+    $('placing').hidden=$('goals').hidden=!g.race;
+    if(g.race){
+      selected=book.selected=raceId;
+      $('field').textContent=' / '+(1+g.rivals.length);
+      $('cutoff').textContent=g.race.focus==='place'?'':'Top '+g.race.cutoff+' needed';
+      $('goals').innerHTML=g.race.goals.map((goal,i)=>
+        '<div>'+Tour.star(false)+'<span>'+goal.label+'</span><b id="goal-'+i+'"></b></div>').join('');
+    }
     $('instruction').hidden=mode!=='tutorial';$('status').hidden=mode==='tutorial';
     $('pop').textContent='';
     if(mode==='tutorial'){
@@ -237,38 +263,50 @@ const Game = (() => {
   }
   function pauseMenu(){
     const options=['resume','restart','settings','tutorial'];
+    if(g.race)options.splice(3,1,'raceMap');
     if(g.mode==='tutorial')options.splice(3,1,'skip','replay');
     options.push('home');
-    modal('pause',g.mode==='tutorial'?'Lesson '+(g.lesson+1):buttons[g.mode],'Paused',
-      '<p>'+mi(R.distance(g))+' · '+fmt(g.score)+' points</p>',options);
+    modal('pause',g.mode==='tutorial'?'Lesson '+(g.lesson+1):g.race?g.race.name:buttons[g.mode],'Paused',
+      '<p>'+mi(R.distance(g))+' · '+fmt(g.score)+' points</p>'+
+      (g.race?'<small>'+C.ordinal(g.place)+' place · '+C.clock(g.time)+'</small>'+Tour.objectives(g.race,null,g):''),options);
   }
   function resume(){
     if(!prepare())return;
     clearInput();hide();scene='drive';$('lines').hidden=lite();wake();if(started)engage();
   }
   function restart(){
-    begin(g.mode,g.stage,prior,g.lesson);
+    begin(g.mode,g.race?.id,prior,g.lesson);
   }
   function results(){
     scene='result';stopDrawing();clearInput();
     for(const id of ['skid','motor','road'])sounds[id].pause();
-    record();
     if(g.mode==='tutorial'){
       modal('finish','Driving school','Tutorial complete','<p>Ready for the road? You can replay all ten exercises at any time.</p>',['replay','home'],false);
       return;
     }
-    if(g.clear){
-      data.unlocked=Math.max(data.unlocked,Math.min(4,g.stage+1));
-      if(g.stage===4)data.won=true;
-      save();
-    }
-    const s=g.stats,level=g.mode==='rush'?g.level:g.stage+1;
+    const newClear=g.race&&!book.records[g.race.id]&&g.clear;
+    if(g.race)C.finish(book,g);
+    record();
+    const s=g.stats,level=g.level;
     const html='<div class="totals"><div><small>Final score</small><b>'+fmt(g.score)+'</b></div><div><small>Personal best</small><b>'+fmt(data.high[g.mode])+'</b></div></div>'+
-      row('Distance',mi(R.distance(g)))+row(g.mode==='rush'?'Highest level':'Stage reached',level+' · '+(g.mode==='rush'?R.levels[level-1]:R.stages[level-1][0]))+
+      row('Distance',mi(R.distance(g)))+row(g.race?'Race reached':'Highest level',g.race?(g.race.id+1)+' / 50 · '+g.race.name:level+' · '+R.levels[level-1])+
       row('Overtakes / near misses',s.passes+' / '+s.near)+row('Drifts / 360° spins',s.drifts+' / '+s.spins)+
       row('Takedowns',s.takedowns)+row('Highest combo',s.combo+'×');
-    const actions=g.clear&&g.stage<4?['next','retry','home']:['retry','home'];
-    modal('finish',buttons[g.mode]+' · Results',g.end,html,actions,false);
+    if(!g.race){modal('finish','Infinite Rush · Results',g.end,html,['retry','home'],false);return}
+    const r=g.race,totals=C.totals(book),next=C.races[r.id+1],finished=g.p.s>=g.finish;
+    const standings=C.standings(g).map((entry,i)=>row(C.ordinal(i+1)+' · '+entry.name,
+      entry.time?C.clock(entry.time):entry.left+' m to go')).join('');
+    const options=g.clear&&next?[['next',r.number===10?'Next world':'Next race','primary'],'retry']:['retry'];
+    options.push('raceMap','home');
+    const summary='<div class="finish-line"><b>'+(finished?C.ordinal(g.place)+' / '+(1+g.rivals.length):'DNF')+'</b>'+
+      '<span>'+C.clock(g.time)+'</span><span>'+totals.earned+' / 150 '+Tour.star(true)+'</span></div>'+
+      '<p>'+(g.clear?(next?(newClear?'Unlocked · ':'Up next · ')+next.name:'Final race cleared')+' &nbsp;·&nbsp; '+C.stars(g.medals)+' / 3 stars':
+        !finished?'Recharge at green bolts and charging bays.':
+        g.place>r.cutoff?(r.cutoff===1?'Take first place to advance.':'You finished '+C.ordinal(g.place)+'. Finish in the top '+r.cutoff+' to advance.'):
+        'Position secured. Complete the required goal to advance.')+'</p>'+
+      Tour.objectives(r,null,g)+'<details><summary>Standings &amp; stats · '+fmt(g.score)+' points</summary>'+
+      standings+'<br>'+html+'</details>';
+    modal('finish',C.worlds[r.world].name+' · '+r.name,totals.count===50&&newClear?'Adventure complete':g.end,summary,options,false);
   }
   function skip(){
     if(g.lesson<9)begin('tutorial',0,null,g.lesson+1);
@@ -289,8 +327,10 @@ const Game = (() => {
   }
   const actions={adventure,rush,tutorial,scores,settings,home,resume,restart,back,skip,
     startRush:()=>begin('rush'),startLesson:()=>begin('tutorial'),replay:()=>begin('tutorial'),
-    retry:()=>g.clear&&g.stage===4?begin('adventure'):restart(),
-    next:()=>begin('adventure',g.stage+1,{score:g.score,distance:R.distance(g),stats:g.stats}),
+    retry:restart,
+    race:()=>begin('adventure',selected),
+    raceMap:()=>{const id=g.race.id;home();adventure(id)},
+    next:()=>begin('adventure',g.race.id+1,{score:g.score,distance:R.distance(g),stats:g.stats}),
     audio:()=>{toggleSound();settings()},
     motion:()=>{data.reduce=!data.reduce;save();settings()},
     renderer,
@@ -305,7 +345,8 @@ const Game = (() => {
   document.addEventListener('click',e=>{
     const button=e.target.closest('button');
     if(!button||button.disabled)return;
-    if(button.dataset.stage!==undefined)begin('adventure',Number(button.dataset.stage));
+    if(button.dataset.world!==undefined)selectWorld(Number(button.dataset.world));
+    else if(button.dataset.race!==undefined)adventure(Number(button.dataset.race),'[data-race="'+button.dataset.race+'"]');
     else if(button.dataset.action)actions[button.dataset.action]();
   });
   panel.oncancel=e=>{e.preventDefault();back()};
@@ -422,11 +463,12 @@ const Game = (() => {
     }
     map.textAlign='center';map.textBaseline='middle';map.font='bold 26px Arial';
     for(const o of [...g.objects,...g.cars]){
-      if(o.disabled||o.s<s-15||o.s>s+250||o.type==='checkpoint'||o.used&&o.type!=='ramp')continue;
+      if(o.disabled||o.finished||o.s<s-15||o.s>s+250||o.type==='checkpoint'||o.used&&o.type!=='ramp')continue;
       const x=xPos(o.s,o.x),y=yPos(o.s);
       const color={station:'#6aff9c',nitro:'#22ceff',battery:'#53ffa4',ramp:'#ffd55f',exit:'#c2f6ff',mud:'#e8a671'};
-      map.fillStyle=color[o.type]||(o.w?'#fafcff':'#ff6362');
+      map.fillStyle=o.rival?'#ffcb52':color[o.type]||(o.w?'#fafcff':'#ff6362');
       if(o.type==='exit'||o.type==='station'||o.type==='ramp')map.fillText(o.type==='exit'?'↗':o.type==='ramp'?'▲':'+',x,y);
+      else if(o.rival){map.beginPath();map.moveTo(x,y-13);map.lineTo(x+10,y+9);map.lineTo(x-10,y+9);map.fill()}
       else if(o.w)map.fillRect(x-5,y-8,10,16);
       else{map.beginPath();map.arc(x,y,7,0,Math.PI*2);map.fill()}
     }
@@ -454,7 +496,6 @@ const Game = (() => {
         case 'land':if(!data.reduce)world.burst(g,{kind:'land',s:g.p.s-1,x:g.p.x});break;
         case 'recover':world.reset();break;
         case 'end':
-          record();
           if(g.mode==='tutorial'){
             toast('EXERCISE COMPLETE',0,1.2,8);waiting=time+1.24;doneStep=true;
           }else results();
@@ -473,16 +514,22 @@ const Game = (() => {
   }
   function refresh(){
     const p=g.p,rush=g.mode==='rush',tut=g.mode==='tutorial';
-    text('mode',rush?'Infinite Rush · Level '+g.level:tut?'Tutorial':'Adventure · Stage '+(g.stage+1)+' / 5');
-    text('route',rush?R.levels[g.level-1]:tut?R.lessons[g.lesson][0]:R.stages[g.stage][0]);
+    text('mode',rush?'Infinite Rush · Level '+g.level:tut?'Tutorial':'World '+(g.stage+1)+' · Race '+g.level+'/10');
+    text('route',rush?R.levels[g.level-1]:tut?R.lessons[g.lesson][0]:g.race.name);
     const miles=g.furthest/R.MILE;
-    bar('progress',rush?g.level===10?1:miles%1:tut?(g.lesson+1)/10:g.furthest/g.finish);
-    text('miles',mi(R.distance(g)));
+    bar('progress',rush?g.level===10?1:miles%1:tut?(g.lesson+1)/10:g.p.s/g.finish);
+    text('miles',g.race?C.clock(g.time):mi(R.distance(g)));
     if(rush)text('target',g.level<10?(g.level-miles).toFixed(2)+' mi to L'+(g.level+1):'MAX LEVEL');
     else if(tut)text('target','Practice');
     else{
-      const [,name,,need,finish]=R.stages[g.stage],n=R.goal(g);
-      text('target',n===need?finish+' · '+Math.ceil(g.finish-p.s)+' m':name+' · '+n+'/'+need);
+      text('place',C.ordinal(g.place));
+      $('placing').classList.toggle('qualified',g.place<=g.race.cutoff);
+      text('target',Math.max(0,Math.ceil(g.finish-p.s))+' m to go');
+      for(let i=0;i<3;i++){
+        const goal=g.race.goals[i];
+        text('goal-'+i,goal.value(g));
+        $('goals').children[i].classList.toggle('met',goal.met(g)&&(i>0||g.place<=g.race.cutoff));
+      }
     }
     text('score',fmt(g.score));text('best',tut?'Practice':'Best '+fmt(Math.max(g.score,data.high[g.mode])));
     text('speed',started?Math.round(Math.abs(p.v)*2.23694):0);text('gear-label',p.v<0?'R':controls.brake?'H':'D');

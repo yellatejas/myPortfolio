@@ -285,13 +285,17 @@ const Landscape = (() => {
   }
   const prototypes=new Map();
   function model(o){
-    const key=o.type+(o.color??'')+(o.r?.toFixed(1)??'');
+    const key=o.type+(o.color??'')+(o.r?.toFixed(1)??'')+(o.rival||'');
     if(prototypes.has(key))return prototypes.get(key).clone();
     const root=new T.Group(),box=(...v)=>G.box(root,...v);
     const light=G.basic(0x8cfcff),green=G.basic(0x48ff9b),hot=G.basic(0xffb735);
     const type=o.type;
     if(['truck','bus','car'].includes(type)){
       const v=G.traffic(type,o.color);
+      if(o.rival){
+        sign(v,o.rival.toUpperCase(),'#ad6500',2.65,.68,0,2.68,1.4).name='rival';
+        G.box(v,light,0,.38,2.24,1.6,.11,.08).name='boost';
+      }
       prototypes.set(key,v);return v.clone();
     }
     if(type==='tree'){
@@ -473,11 +477,17 @@ const Landscape = (() => {
         if(!node){
           node=model(o);nodes.set(o,node);world.add(node);
           if(o.w)node.brakes=node.getObjectByName('brakes');
+          if(o.rival){node.tag=node.getObjectByName('rival');node.boost=node.getObjectByName('boost')}
         }
         node.position.set(...point(g,o.s,o.x));
         node.rotation.y=-Math.atan(R.tangent(g,o.s))+(o.angle||0);
         node.rotation.x=Math.atan((R.height(g,o.s+2,o.x)-R.height(g,o.s-2,o.x))*.25);
         if(o.w)node.brakes.visible=!!o.braking&&!o.disabled;
+        if(node.tag){
+          node.tag.visible=!o.disabled&&!o.finished;
+          node.boost.visible=node.tag.visible&&o.burst>0&&!o.braking;
+        }
+        node.rotation.z=0;
         if(o.disabled){
           node.position.y+=Math.max(0,Math.sin(Math.min(Math.PI,o.disabled*4)))*1.35;
           node.rotation.z=Math.min(1.5,o.disabled*2)*o.sign;
