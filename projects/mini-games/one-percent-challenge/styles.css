@@ -258,29 +258,6 @@ nav button:hover { background: #5a39be; }
   overflow-wrap: anywhere;
 }
 #choices button:hover:enabled { background: #f3edff; border-color: #865cea; }
-.reading #choices button { background: #f7f6fc; color: #61587e; cursor: not-allowed; }
-.reading .time { color: #6a6086; }
-.reading #bar { background: #b5a3e6; }
-.voice-bars { display: none; }
-.speaking .voice-bars {
-  display: inline-flex;
-  align-items: center;
-  height: 1em;
-  gap: 3px;
-  margin-left: .6em;
-  vertical-align: middle;
-}
-.voice-bars i {
-  background: var(--violet);
-  width: 3px;
-  height: 90%;
-  border-radius: 3px;
-  animation: voice-wave .65s ease-in-out infinite alternate;
-}
-.voice-bars i:nth-child(even) { animation-delay: -.48s; height: 70%; }
-.voice-bars i:nth-child(3) { animation-delay: -.26s; }
-.voice-bars i:first-child, .voice-bars i:last-child { height: 50%; }
-@keyframes voice-wave { from { transform: scaleY(.3); } to { transform: scaleY(1.1); } }
 #choices button b { background: #eee9ff; color: #653ace; font-size: .94rem; border-radius: 9px; display: grid; place-items: center; width: 1.96rem; height: 1.96rem; flex: none; font-weight: 600; }
 #choices button.correct { border-color: #1ead7c; background: #d8fbed; color: #12654b; box-shadow: 0 3px #1b936d; }
 #choices button.wrong { border-color: #e85e79; background: #ffe0e8; color: var(--red); box-shadow: 0 3px #b83855; }

@@ -13,33 +13,29 @@ math.random = () => {
 
 const scripts = ["questions.js", "simulation.js", "host.js"].map(file => readFileSync(new URL("../" + file, import.meta.url), "utf8"));
 const api = runInNewContext(scripts.join("\n") +
-  "\n({ stages, questionBank, thresholds, makeCast, botAnswer, judgeRound, resultFor, playerSeat, shuffled, questionScript, describeDiagram, chooseVoice })",
-  { Math: math, window: {} });
+  "\n({ stages, questionBank, thresholds, makeCast, botAnswer, judgeRound, resultFor, playerSeat, shuffled, describeDiagram })",
+  { Math: math });
 const { stages, questionBank, thresholds, makeCast, botAnswer, judgeRound, resultFor, playerSeat, shuffled } = api;
 
-const daniel = { name: "Daniel (English (United Kingdom))", lang: "en-GB", localService: true };
-const usVoice = { name: "Alex", lang: "en-US", localService: true };
-assert.equal(api.chooseVoice([usVoice, { name: "Martha", lang: "en-GB" }, daniel]), daniel);
-assert.equal(api.chooseVoice([usVoice]), usVoice);
-assert.equal(api.chooseVoice([]), undefined);
+// Diagram descriptions stay available to screen readers.
+assert.equal(api.describeDiagram(""), "");
 assert.equal(api.describeDiagram("● ▲ ?"), "circle, triangle, blank.");
 assert.equal(api.describeDiagram("□▣/□□"), "A 2 by 2 grid. The marked cell is in row 1, column 2.");
 assert.equal(api.describeDiagram("3 × ? = ? + 16"), "3 times blank equals blank plus 16.");
-assert.equal(api.questionScript({ question: "Which shape comes next?", diagram: "◆ ★ ?" }, 2),
-  "Round 2. Which shape comes next? diamond, star, blank.");
 
 assert.equal(stages.join(), "90,80,70,60,50,45,40,35,30,25,20,15,10,5,1");
 assert.equal(thresholds.length, stages.length);
 assert.equal(questionBank.length, stages.length);
 const prompts = new Set();
-for (const [round, bank] of questionBank.entries()) {
+for (const bank of questionBank) {
   assert.equal(bank.length, 20);
   for (const item of bank) {
     assert.ok(item.question && item.answer && item.explanation);
-    const spoken = api.questionScript(item, round + 1);
-    assert.ok(spoken.startsWith("Round " + (round + 1) + ". "));
-    assert.doesNotMatch(spoken, /[●◆▲■★↑↓←→↘↖□▣│×=_/]|undefined/);
-    if (item.diagram) assert.ok(spoken.length > item.question.length + 10);
+    if (item.diagram) {
+      const description = api.describeDiagram(item.diagram);
+      assert.ok(description.trim());
+      assert.doesNotMatch(description, /[●◆▲■★↑↓←→↘↖□▣│×=_/]|undefined/);
+    }
     assert.equal(item.options.length, 4);
     assert.ok(item.options.every(option => option.trim()));
     assert.equal(new Set(item.options).size, 4, item.question);
