@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" data-scene="sunset" data-type="pixel" data-mode="menu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#231b49">
+  <meta name="description" content="Choose from Classic 2048, Dragon Raid, Tile Drop and Bomb Rush. Battle a dragon, build gravity combos or defuse ticking bombs.">
+  <title>Summit 2048</title>
+  <link rel="icon" href="art/summit.svg">
+  <link rel="preload" href="fonts/Jersey10.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="engine.js"></script>
+  <script defer src="puzzle.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <!-- Small, original pixel icons. They share the same grid as the mountain logo. -->
+  <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="star" viewBox="0 0 16 16">
+      <path fill="#ff9646" d="M7 0h2v2h1v2h1v1h5v3h-2v2h-2v2h1v4h-3v-1H9v-1H7v1H6v1H3v-4h1v-2H2V8H0V5h5V4h1V2h1z"/>
+      <path fill="#ffdf5d" d="M7 1h2v3h1v2h5v1h-2v2h-2v2h1v3h-2v-1H9v-1H7v1H5v1H4v-3h1V9H3V7H1V6h5V4h1z"/>
+      <path fill="#fff9c4" d="M7 3h1v3H7v2H4V7h2V6h1z"/>
+    </symbol>
+    <symbol id="cup" viewBox="0 0 18 18">
+      <path fill="#ffac35" d="M3 1h12v1h3v5h-1v2h-2v1h-3v1h-2v3h3v1h1v2H4v-2h1v-1h3v-3H6v-1H3V9H1V7H0V2h3zm0 3H2v3h1v1h2V7H4V4zm12 0h-1v3h-1v1h2V7h1V4z" fill-rule="evenodd"/>
+      <path fill="#ffe15e" d="M3 1h12v2h-2v4h-1v2h-2v1H7V9H6V8H5V6H4V3H3zm5 10h1v4H8zm-3 4h7v1H5z"/>
+      <path fill="#fff6c4" d="M4 1h8v1H4zm2 3h1v3H6z"/>
+    </symbol>
+    <symbol id="tiles-icon" viewBox="0 0 32 32">
+      <path fill="#17122f" d="M3 1h14v2h2v9h10v2h2v15h-2v2H14v-2h-2v-9H3v-2H1V3h2z"/>
+      <path fill="#d6a065" d="M3 3h14v15H3z"/><path fill="#fff0c5" d="M3 3h14v13H3z"/>
+      <path fill="#211939" d="M7 5h6v1h1v4h-2v1H9v1h5v2H6v-4h2V9h3V7H6V6h1z"/>
+      <path fill="#17122f" d="M14 12h5v8h-7v-6h2z"/>
+      <path fill="#cd5e3e" d="M14 14h15v15H14z"/><path fill="#ffb85d" d="M14 14h15v13H14z"/>
+      <path fill="#211939" d="M19 16h3v2h-1v2h-1v1h3v-5h2v5h1v2h-1v2h-3v-2h-5v-3h1v-2h1z"/>
+      <path fill="#fff6a2" d="M25 1h2v3h3v2h-3v3h-2V6h-3V4h3zM5 23h2v2h2v2H7v2H5v-2H3v-2h2z"/>
+    </symbol>
+    <symbol id="dragon-icon" viewBox="0 0 32 32">
+      <path fill="#140f30" d="M1 1h4v2h3v2h2V3h4v2h4V3h4v2h2V3h3V1h4v9h-2v3h3v6h-3v3h-3v5h-3v3H9v-3H6v-5H3v-3H0v-6h3v-3H1z"/>
+      <path fill="#ffbb56" d="M3 3h1v2h3v2h2v5H6v-2H4V8H3zm26 0h-1v2h-3v2h-2v5h3v-2h2V8h1z"/>
+      <path fill="#fff5b6" d="M3 3h1v2h3v2H4v1H3zm26 0h-1v2h-3v2h3v1h1z"/>
+      <path fill="#c43b50" d="M6 10h3V8h3V5h1v2h6V5h1v3h3v2h3v5h4v2h-3v3h-3v5h-3v3H11v-3H8v-5H5v-3H2v-2h4z"/>
+      <path fill="#ff6551" d="M7 11h4V9h10v2h4v7h-3v4H10v-4H7z"/>
+      <path fill="#ffac60" d="M14 10h4v2h-4zm1 3h2v2h-2z"/>
+      <path fill="#251434" d="M6 12h3v2h3v1h2v5H9v-2H7v-3H6zm20 0h-3v2h-3v1h-2v5h5v-2h2v-3h1zM9 22h14v4H9z"/>
+      <path fill="#ffe360" d="M8 15h2v1h2v2H9v-1H8zm16 0h-2v1h-2v2h3v-1h1z"/>
+      <path fill="#ff9652" d="M12 18h8v1h3v4H9v-4h3z"/>
+      <path fill="#703248" d="M12 20h2v2h-2zm6 0h2v2h-2z"/>
+      <path fill="#fff7cb" d="M10 23h3v2h-1v2h-1v-2h-1zm9 0h3v2h-1v2h-1v-2h-1z"/>
+      <path fill="#ff7266" d="M14 25h4v2h-4z"/>
+    </symbol>
+    <symbol id="drop-icon" viewBox="0 0 32 32">
+      <path fill="#16122f" d="M1 1h14v14H1zm0 16h14v14H1zm16 0h14v14H17z"/>
+      <path fill="#92ecff" d="M3 3h10v10H3zm0 16h10v10H3z"/>
+      <path fill="#ffb762" d="M19 19h10v10H19z"/>
+      <path fill="#201638" d="M5 5h6v4H7v1h4v1H5V8h4V7H5zm0 16h6v4H7v1h4v1H5v-3h4v-1H5zm16 0h2v3h2v-3h2v6h-2v-1h-4z"/>
+      <path fill="#68d6ff" d="M22 1h4v6h4v2h-2v2h-2v2h-1v2h-2v-2h-1v-2h-2V9h-2V7h4z"/>
+      <path fill="#f0ffff" d="M22 1h2v7h-6V7h4zM3 3h10v1H3zm0 16h10v1H3zm16 0h10v1H19z"/>
+    </symbol>
+    <symbol id="bomb-icon" viewBox="0 0 32 32">
+      <path fill="#ff9e40" d="M17 12V7h2V5h6v3h-5v4z"/>
+      <path fill="#ff7261" d="M25 0h2v3h3v2h2v3h-3v3h-2v2h-2V9h-3V6h-2V4h5z"/>
+      <path fill="#ffef72" d="M25 3h2v2h2v2h-2v2h-2V7h-2V5h2zM19 0h2v2h-2zm11 10h2v2h-2zm-1-9h2v2h-2z"/>
+      <path fill="#110e29" d="M12 7h9v3h2v3h2v3h2v8h-2v3h-3v2h-3v2H9v-2H6v-2H3v-3H1v-8h2v-3h3v-2h6z"/>
+      <path fill="#665896" d="M14 9h5v2h-5zm-6 4h12v2h3v3h2v5h-2v3h-3v1H8v-1H5v-3H3v-5h2v-3h3z"/>
+      <path fill="#302555" d="M17 13h3v2h3v3h2v5h-2v3h-3v1H8v-1H5v-3h9v-2h3z"/>
+      <path fill="#c4c2ff" d="M8 15h5v2H9v2H7v2H5v-4h3z"/>
+      <path fill="#ff667a" d="M13 16h3v5h-3zm0 7h3v2h-3z"/>
+    </symbol>
+    <symbol id="fire-icon" viewBox="0 0 16 18">
+      <path fill="#ff5035" d="M7 0h2v2h2v3h1v3h2V6h1v4h1v5h-2v2h-3v1H4v-1H2v-2H0v-5h2V6h1V4h1v4h1V5h2z"/>
+      <path fill="#ffb435" d="M8 4h1v4h2v4h1v-2h2v5h-2v2H4v-2H2v-4h2V9h1v3h1V9h2z"/>
+      <path fill="#fff0a1" d="M7 11h2v2h2v4H5v-3h2z"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 14 12">
+      <path d="M2 0h4v2h2V0h4v2h2v4h-2v2h-2v2H8v2H6v-2H4V8H2V6H0V2h2z"/>
+      <path fill="#ffffff88" d="M2 2h3v1H3v1H2z"/>
+    </symbol>
+    <symbol id="grid-icon" viewBox="0 0 16 16">
+      <path d="M1 1h6v6H1zm8 0h6v6H9zM1 9h6v6H1zm8 0h6v6H9z"/>
+    </symbol>
+    <symbol id="undo-icon" viewBox="0 0 20 20">
+      <path d="M7 2h2v5h6v1h2v2h1v6h-2v2h-3v-3h2v-4h-1v-1H9v5H7v-2H5v-2H3V9H1V7h2V6h2V4h2z"/>
+    </symbol>
+    <symbol id="new-icon" viewBox="0 0 20 20">
+      <path d="M6 2h8v2h2V2h2v7h-7V7h3V6h-1V5H7v1H5v2H4v5h2v2h2v1h5v-1h2v-3h3v3h-1v2h-2v1h-2v1H7v-1H5v-1H3v-2H2v-2H1V7h1V5h2V3h2z"/>
+    </symbol>
+    <symbol id="sun" viewBox="0 0 20 20">
+      <path fill="#ffe873" d="M9 0h2v3H9zm0 17h2v3H9zM0 9h3v2H0zm17 0h3v2h-3zM3 3h2v2H3zm12 0h2v2h-2zM3 15h2v2H3zm12 0h2v2h-2z"/>
+      <path fill="#ffab46" d="M8 4h4v1h2v2h1v1h1v4h-1v1h-1v2h-2v1H8v-1H6v-2H5v-1H4V8h1V7h1V5h2z"/>
+      <path fill="#ffdf5c" d="M8 4h4v1h1v2h1v4h-1v2h-2v1H7v-1H6v-1H4V8h1V7h1V5h2z"/>
+      <path fill="#fffcc0" d="M8 6h3v1H8v2H6V8h1V7h1z"/>
+    </symbol>
+    <symbol id="moon" viewBox="0 0 20 20">
+      <path fill="#a9dfff" d="M7 1h4v2H9v2H8v5h1v2h2v1h2v1h4v-1h2v2h-2v2h-3v2H7v-1H5v-2H3v-2H2v-2H1V8h1V6h1V4h2V2h2z"/>
+      <path fill="#fff8cd" d="M15 1h1v3h3v1h-3v3h-1V5h-3V4h3z"/>
+    </symbol>
+    <symbol id="tree" viewBox="0 0 20 20">
+      <path fill="#ffbd70" d="M9 14h3v6H9z"/>
+      <path fill="#3bcf85" d="M9 0h2v3h2v3h2v2h-2v2h2v2h2v2h-2v1h3v2H2v-2h3v-1H3v-2h2v-2h2V8H5V6h2V3h2z"/>
+      <path fill="#c1f994" d="M9 0h2v4H9v2H8v2H5V6h2V3h2zM7 9h3v1H8v2H6v2H3v-2h2v-2h2z"/>
+    </symbol>
+  </svg>
+
+  <div class="landscape" aria-hidden="true"></div>
+  <div id="sky" aria-hidden="true"></div>
+  <header>
+    <a class="panel back" href="../index.html">← Mini Games</a>
+    <h1><img src="art/summit.svg" alt="">Summit <span>2048</span></h1>
+    <nav aria-label="Game options">
+      <button class="panel scene-button" id="styles" aria-label="Change theme and tile font" aria-haspopup="dialog">
+        <svg aria-hidden="true"><use id="scene-icon" href="#sun"/></svg>
+        <span id="scene-name">Sunset</span><i class="chevron"></i>
+      </button>
+      <button class="panel help" id="help" aria-haspopup="dialog" aria-label="How to play">?</button>
+    </nav>
+  </header>
+
+  <main id="menu" aria-labelledby="menu-title">
+    <h2 id="menu-title"><img src="art/summit.svg" alt="">Summit <span>2048</span></h2>
+    <p class="prompt">Choose your mode</p>
+    <div class="choices">
+      <button class="choice panel" data-play="classic">
+        <svg aria-hidden="true"><use href="#tiles-icon"/></svg>
+        <strong>Classic</strong>
+        <span class="rule">Slide matching numbers together to reach 2048.</span>
+        <span class="play-label">Play</span>
+      </button>
+      <button class="choice panel" data-play="dragon">
+        <svg aria-hidden="true"><use href="#dragon-icon"/></svg>
+        <strong>Dragon Raid</strong>
+        <span class="rule">Merge to attack. Clear the red edge to dodge dragon fire.</span>
+        <span class="play-label">Play</span>
+      </button>
+      <button class="choice panel" data-play="drop">
+        <svg aria-hidden="true"><use href="#drop-icon"/></svg>
+        <strong>Tile Drop</strong>
+        <span class="rule">Drop tiles into columns. Stack matching numbers for combos.</span>
+        <span class="play-label">Play</span>
+      </button>
+      <button class="choice panel" data-play="bombs">
+        <svg aria-hidden="true"><use href="#bomb-icon"/></svg>
+        <strong>Bomb Rush</strong>
+        <span class="rule">Match bomb tiles before they explode. How long can you last?</span>
+        <span class="play-label">Play</span>
+      </button>
+    </div>
+  </main>
+  <main id="play" hidden>
+    <button id="raid" class="panel" hidden aria-haspopup="dialog">
+      <svg id="dragon" aria-hidden="true"><use href="#dragon-icon"/></svg>
+      <span class="health">
+        <span class="hp-label">Dragon Raid <b id="hp"></b></span>
+        <span class="bar"><i id="hp-bar"></i></span>
+      </span>
+      <span class="life">
+        <span id="hearts"><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg></span>
+        <b id="fire-in"></b>
+      </span>
+    </button>
+    <section class="stats panel" id="stats" aria-label="Score and mode">
+      <div class="scorebox">
+        <span><svg aria-hidden="true"><use href="#star"/></svg><b id="score-label">Score</b></span>
+        <strong id="score">0</strong>
+        <div id="gains" aria-hidden="true"></div>
+      </div>
+      <div class="scorebox">
+        <span><svg aria-hidden="true"><use href="#cup"/></svg>Best</span>
+        <strong id="best">0</strong>
+      </div>
+      <button id="mode-info">
+        <svg aria-hidden="true"><use id="mode-icon" href="#tiles-icon"/></svg>
+        <span><strong id="mode-name"></strong><span id="detail"></span></span>
+      </button>
+      <button id="hand" hidden aria-label="Swap tiles">
+        <span><b id="incoming"></b><i>⇄</i><b id="reserve"></b></span>
+        Swap tiles
+      </button>
+    </section>
+
+    <div class="board panel" id="board" tabindex="0" role="group" aria-label="Sliding puzzle. Use the arrow keys or swipe to move.">
+      <div class="field" id="field">
+        <div class="grid" id="sockets" aria-hidden="true"></div>
+        <div class="grid" id="stones"></div>
+        <div class="grid" id="guides" aria-hidden="true"></div>
+      </div>
+      <div id="effects" aria-hidden="true"></div>
+      <div class="toast" id="toast" role="status" hidden></div>
+    </div>
+
+    <div class="actions">
+      <button id="modes" class="button lilac" title="Choose mode (M)"><svg aria-hidden="true"><use href="#grid-icon"/></svg>Modes</button>
+      <button id="pause" class="button lilac" hidden>Ⅱ Pause</button>
+      <button id="undo" class="button lilac" disabled><svg aria-hidden="true"><use href="#undo-icon"/></svg>Undo</button>
+      <button id="reset" class="button primary"><svg aria-hidden="true"><use href="#new-icon"/></svg>New game</button>
+    </div>
+    <div id="controls">
+      <div class="keys" aria-label="Move tiles">
+        <button data-move="left" aria-label="Move left">←</button>
+        <button data-move="up" aria-label="Move up">↑</button>
+        <button data-move="down" aria-label="Move down">↓</button>
+        <button data-move="right" aria-label="Move right">→</button>
+      </div>
+      <span id="hint">or swipe to move</span>
+    </div>
+    <span class="sr-only" id="readout" aria-live="polite"></span>
+  </main>
+
+  <dialog class="panel" id="appearance" aria-labelledby="style-title">
+    <button class="close" aria-label="Close" data-close>×</button>
+    <h2 id="style-title">Appearance</h2>
+    <fieldset>
+      <legend>Mountain theme</legend>
+      <div class="options">
+        <button data-theme="sunset"><span class="preview"></span>Sunset</button>
+        <button data-theme="aurora"><span class="preview"></span>Aurora</button>
+        <button data-theme="meadow"><span class="preview"></span>Meadow</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Tile font</legend>
+      <div class="options">
+        <button data-font="pixel"><b>128</b>Pixel</button>
+        <button data-font="bold"><b>128</b>Bold</button>
+        <button data-font="mono"><b>128</b>Mono</button>
+      </div>
+    </fieldset>
+    <button class="button primary" data-close>Done</button>
+  </dialog>
+  <dialog class="panel" id="instructions" aria-labelledby="help-title">
+    <button class="close" aria-label="Close" data-close>×</button>
+    <h2 id="help-title">How to play</h2>
+    <p id="objective"></p>
+    <div class="example" aria-label="Two 4 tiles merge into one 8 tile">
+      <b data-value="4">4</b> + <b data-value="4">4</b> = <b data-value="8">8</b>
+    </div>
+    <p id="basics"></p>
+    <p id="mode-help"></p>
+    <p id="shortcuts"></p>
+    <button class="button primary" data-close>Got it</button>
+  </dialog>
+  <dialog class="panel" id="notice" aria-labelledby="headline" aria-describedby="summary">
+    <span id="result-art"></span>
+    <h2 id="headline"></h2>
+    <p id="summary"></p>
+    <button class="button primary" id="confirm"></button>
+    <button class="button lilac" id="alternate"></button>
+    <button id="other-modes">Choose a different mode</button>
+  </dialog>
+</body>
+</html>
