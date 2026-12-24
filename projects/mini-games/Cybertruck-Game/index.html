@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050c17">
+  <meta name="description" content="Drive an electric pickup from the city to the mountains. Land jumps, chain takedowns and chase your distance record.">
+  <title>Cybertruck: Beyond the Road</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css?v=2.1">
+  <script defer src="drive.js?v=2.1"></script>
+  <script defer src="performance.js?v=2.1"></script>
+  <script defer src="lite.js?v=2.1"></script>
+  <script defer src="game.js?v=2.1"></script>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="mountain" viewBox="0 0 24 24"><path d="M1 20 10 4l5 9 3-5 5 12Zm5-9 3 2 2-3 3 2"/></symbol>
+  <symbol id="infinity" viewBox="0 0 24 24"><path d="M12 12C8 6 7 6 5.7 6a6 6 0 0 0 0 12C12 18 12 6 18.3 6a6 6 0 0 1 0 12C16 18 14 15 12 12Z"/></symbol>
+  <symbol id="training" viewBox="0 0 24 24"><path d="m5 20 5-16h4l5 16M3 20h18M8.5 9h7m-9 6h11"/></symbol>
+  <symbol id="trophy" viewBox="0 0 24 24"><path d="M6 4h12v5q0 7-6 7T6 9Zm0 2H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v4m-5 1h10"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><path d="M9 5 10 2h4l1 3 3 1 3 .5 1 4-2 2 .1 2 1.2 2-2.8 3.2-3-1L14 22h-4l-1-3-2-1-2.7 1.4L1.8 16l1.8-2.6V11L2 9l2-4 3 1z"/><circle cx="12" cy="12" r="3.4"/></symbol>
+  <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13 0 6 6m0-6-6 6"/></symbol>
+  <symbol id="battery" viewBox="0 0 24 24"><rect x="1" y="6" width="19" height="12" rx="2"/><path d="M23 10v4M5 10v4m4-4v4m4-4v4"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 9 4v5q0 7-9 11-9-4-9-11V6Z"/><path d="M8 12h8m-4-4v8"/></symbol>
+  <symbol id="bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M14 2 4 14h7l-1 8 10-12h-7z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="spin" viewBox="0 0 24 24"><path d="M20 12a9 9 0 1 1-3-7l3 3m0-6v6h-6"/></symbol>
+</svg>
+<div id="poster" aria-hidden="true"></div>
+<canvas id="world" hidden aria-label="3D driving course"></canvas>
+<div id="shade"></div>
+<main id="menu">
+  <span id="build">Lite · v2.1</span>
+  <header>
+    <a class="back" href="../index.html"><svg><use href="#arrow"/></svg>Mini Games</a>
+    <button id="sound" class="square" aria-label="Toggle game sound"><svg><use id="sound-icon" href="#volume"/></svg></button>
+  </header>
+  <div class="home">
+    <h1 aria-label="Cybertruck: Beyond the Road">Cybertruck</h1>
+    <div class="subtitle"><i></i>Beyond the Road</div>
+    <nav aria-label="Main menu">
+      <button class="primary" data-action="adventure"><svg><use href="#mountain"/></svg>Adventure Mode<svg><use href="#arrow"/></svg></button>
+      <button data-action="rush"><svg><use href="#infinity"/></svg>Infinite Rush<svg><use href="#arrow"/></svg></button>
+      <button data-action="tutorial"><svg><use href="#training"/></svg>Tutorial<svg><use href="#arrow"/></svg></button>
+      <button data-action="scores"><svg><use href="#trophy"/></svg>High Scores<svg><use href="#arrow"/></svg></button>
+      <button data-action="settings"><svg><use href="#gear"/></svg>Settings &amp; Controls<svg><use href="#arrow"/></svg></button>
+    </nav>
+  </div>
+  <button id="rotate" aria-label="Rotate truck 45 degrees" title="Drag the truck or use the left and right arrow keys">
+    <svg><use href="#spin"/></svg>Drag to rotate
+  </button>
+</main>
+<section id="hud" hidden>
+  <div id="lines"></div>
+  <div class="glass route">
+    <small id="mode"></small><strong id="route"></strong>
+    <div class="track"><i id="progress"></i></div>
+    <div class="pair"><b id="miles"></b><span id="target"></span></div>
+  </div>
+  <div class="glass total"><small>Score</small><b id="score"></b><span id="best"></span></div>
+  <div id="hud-buttons">
+    <button class="square" id="cam" aria-label="Change camera" title="Camera (C)"><svg><use href="#camera"/></svg></button>
+    <button class="square" id="pause-btn" aria-label="Pause" title="Pause (P)"><svg><use href="#pause"/></svg></button>
+  </div>
+  <div id="radar" class="glass"><canvas width="300" height="396" id="map" aria-label="Upcoming traffic, ramps and charging stations"></canvas><small>250 m</small></div>
+  <div id="instruction" class="glass" hidden>
+    <div class="pair"><small id="step"></small><button data-action="skip">Skip step ›</button></div>
+    <strong id="lesson"></strong><p id="task"></p><div id="keyhint"></div>
+    <button data-action="home">Exit tutorial</button>
+  </div>
+  <div id="pop" role="status"></div>
+  <div id="streak"><strong id="multi"></strong><div class="track"><i id="chain"></i></div></div>
+  <div id="warn"></div>
+  <div id="respawn" hidden><small id="impact-type">Crash</small><b id="seconds">2</b><span>Returning to checkpoint</span></div>
+  <div class="glass dash">
+    <div class="speed"><b id="speed">0</b><small>MPH</small><strong id="gear-label">D</strong></div>
+    <div class="meters">
+      <span id="power"><svg><use href="#battery"/></svg><b id="charge"></b></span>
+      <span><svg><use href="#shield"/></svg><b id="hp"></b></span>
+    </div>
+  </div>
+  <div class="glass boost">
+    <div class="pair"><small><svg><use href="#bolt"/></svg>Nitro</small><b id="n2"></b></div>
+    <div class="track"><i id="nitro"></i></div>
+    <div class="pair"><small><svg><use href="#spin"/></svg>360° · Q</small><span id="cool"></span></div>
+  </div>
+  <div id="status"></div>
+  <div id="touch">
+    <div><button data-hold="left" aria-label="Left">◀</button><button data-hold="right" aria-label="Right">▶</button><button data-hold="spin" aria-label="360 degree spin">360°</button></div>
+    <div><button data-hold="brake">H</button><button data-hold="boost"><svg><use href="#bolt"/></svg></button><button data-hold="down">S</button><button data-hold="up">W</button></div>
+  </div>
+</section>
+<dialog id="panel" aria-labelledby="heading">
+  <button id="close" aria-label="Back">×</button>
+  <small id="eyebrow"></small><h2 id="heading"></h2>
+  <div id="content"></div><div id="actions"></div>
+</dialog>
+<div id="failure" hidden role="alert">Graphics could not start. Reload the game to try again.</div>
+</body>
+</html>

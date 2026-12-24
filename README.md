@@ -4,6 +4,7 @@
 
 Play directly in your browser without a download or installation.
 
+- **[Cybertruck: Beyond the Road](https://yellatejas.github.io/myPortfolio/projects/mini-games/Cybertruck-Game/)** — Race from City Highway to Cyber City, hit desert ramps or chase your best score in Infinite Rush.
 - **[Summit 2048](https://yellatejas.github.io/myPortfolio/projects/mini-games/2048/)** — Play Classic, take on a dragon, drop tiles into combos or defuse ticking bombs.
 - **[Mini-Football](https://yellatejas.github.io/myPortfolio/projects/mini-games/mini-soccer/)** — Play a two-minute soccer match against the computer or a friend, or lead your country to the World Cup.
 - **[The 1% Challenge](https://yellatejas.github.io/myPortfolio/projects/mini-games/one-percent-challenge/)** — Solve 15 puzzles against 99 computer contestants for a share of the virtual $1 million jackpot.
