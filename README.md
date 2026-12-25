@@ -20,6 +20,7 @@ Play directly in your browser without a download or installation.
 
 1. Under `projects/`, find the category for your project. For example, put a new game in `projects/mini-games/memory-game/` with its own `index.html` and any assets it uses.
 2. Open the category's `index.html` and add a card to its project grid. If the category is empty, replace the “No projects added yet” paragraph with the grid below. Update the link, title, and description for each project.
+3. For every new game, add a direct link and a short description at the top of the **About Me** game list in the root `index.html`. Before committing, verify that the About Me link and the Mini Games card open the same game.
 
 ```html
 <div class="project-grid">
