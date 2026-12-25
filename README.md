@@ -4,6 +4,7 @@
 
 Play directly in your browser without a download or installation.
 
+- **[Echo Strike](https://yellatejas.github.io/myPortfolio/projects/mini-games/echo-strike/)** — Battle bots in three first-person modes, complete six missions and earn coins to unlock weapons.
 - **[Cybertruck: Beyond the Road](https://yellatejas.github.io/myPortfolio/projects/mini-games/Cybertruck-Game/)** — Race rivals across five worlds, collect 150 stars in 50 races or chase your best score in Infinite Rush.
 - **[Summit 2048](https://yellatejas.github.io/myPortfolio/projects/mini-games/2048/)** — Play Classic, take on a dragon, drop tiles into combos or defuse ticking bombs.
 - **[Mini-Football](https://yellatejas.github.io/myPortfolio/projects/mini-games/mini-soccer/)** — Play a two-minute soccer match against the computer or a friend, or lead your country to the World Cup.

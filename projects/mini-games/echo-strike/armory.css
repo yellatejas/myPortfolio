@@ -1,0 +1,244 @@
+/* Shared currency, navigation and inventory artwork */
+:root{--gold:#ffd067}
+nav{gap:clamp(17px,2.25vw,45px);margin-left:clamp(20px,2.8vw,55px)}
+nav button{font-size:clamp(.74rem,1.02vw,1.1rem)}
+#questDot{position:absolute;right:-10px;top:27%;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px #ff9b00a8}
+#wallet,.coins,#payout{display:inline-flex;align-items:center;gap:.4em;color:var(--gold);white-space:nowrap;font-weight:800;font-variant-numeric:tabular-nums}
+#wallet{margin-right:.62em;font-size:clamp(.85rem,1.1vw,1.15rem)}
+#wallet:hover{color:#fff}#wallet svg{width:1.52em;height:1.52em}
+.mission>span{display:flex;align-items:center;justify-content:space-between;gap:.5em;flex-wrap:wrap}
+.mission .coins{font-size:.88rem}
+footer{right:var(--pad)}footer .quick-gear{margin-left:auto;border:none;letter-spacing:.075em;white-space:pre}
+.quick-gear svg{color:var(--orange);width:2.1em}
+.gear-art{display:block;aspect-ratio:5/3;background-size:200% 500%;background-repeat:no-repeat;width:100%;flex:none;pointer-events:none}
+.sheet-0{background-image:url(art/primary.webp)}
+.sheet-1{background-image:url(art/secondary.webp)}
+.sheet-2{background-image:url(art/melee.webp)}
+#toast{position:fixed;z-index:3;bottom:var(--foot);left:50%;transform:translateX(-50%);padding:11px 21px;font-size:.88rem;font-weight:800;color:#fff;background:#172639;border-left:3px solid var(--orange);box-shadow:0 10px 24px #0006;white-space:nowrap}
+#armory,#quests{
+  --unit:clamp(12px,min(1.16vw,1.95svh),19px);
+  font-size:var(--unit);background:linear-gradient(118deg,#080e16f7 12%,#0d1824e8 48%,#09111ad9);
+  padding:1em var(--pad);justify-items:center;overflow-x:hidden
+}
+.locker{width:min(100%,1500px);min-width:0}
+.locker-top,.locker-grid,#slots,.detail-title,.weapon-stat,.item,.locked-price,.quest,#earnRates,.outline,.objective>div,.marked{display:flex;align-items:center}
+.locker-top{gap:2em;margin-bottom:1.25em}
+.locker h2{font-size:2.8em;transform:skew(-7deg);margin-left:.05em}
+.locker small{letter-spacing:.11em;font-size:.72em}
+#slots{gap:.6em;flex:1;max-width:47em}
+#slots button{flex:1;min-width:0;text-align:left;justify-content:flex-start;padding:.58em 1.1em;gap:1em;color:#b9c9d8;border:1px solid #c3d4ed40;background:#162434b3;border-radius:4px}
+#slots button[aria-pressed=true]{background:linear-gradient(95deg,#71351f,#301d17c9);border-color:var(--orange);color:#ff934f}
+#slots button:hover,.outline:hover{border-color:var(--orange)}
+#slots button svg{width:2.2em;height:1.6em}
+#slots button span{font-size:.72em;line-height:1.15;text-transform:uppercase;letter-spacing:.11em;font-weight:800}
+#slots button b{display:block;color:white;margin-top:.3em;font-size:1.22em;text-transform:none;letter-spacing:.01em}
+#ownedTotal{margin-left:auto;color:#c1ccdc;white-space:nowrap}
+.locker-grid{align-items:stretch;gap:1.35em}
+#preview{flex:1 1 44%;min-width:0;display:grid}
+#shelf{flex:1 1 56%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.68em;min-width:0}
+.item,.detail,.quest,.confirm-art{
+  position:relative;isolation:isolate;border-radius:6px;overflow:hidden;
+  background:linear-gradient(110deg,#1e2c3d,#101925 75%);border:1px solid #c5e0fc36
+}
+.item:before,.detail:before,.confirm-art:before{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:.17;
+  background:radial-gradient(ellipse at 24% 55%,var(--rarity),transparent 56%)
+}
+.item{gap:4%;justify-content:flex-start;text-align:left;height:clamp(85px,12.8svh,158px);padding:.5em .86em .5em .95em;border-left:3px solid var(--rarity)}
+.item[aria-pressed=true]{border-color:var(--orange);box-shadow:inset 0 0 0 1px var(--orange);background:linear-gradient(110deg,#3b2c27,#251b18)}
+.item:hover{border-color:var(--rarity);color:white}
+.item[aria-pressed=true]:after{content:"";position:absolute;top:0;right:0;clip-path:polygon(0 0,100% 0,100% 100%);background:var(--orange);width:13px;height:13px}
+.item .gear-art{width:49%;max-width:clamp(115px,18.8svh,230px);filter:drop-shadow(0 5px 4px #0007)}
+.item .sheet-1{transform:scale(.86)}
+.item-copy{display:flex;flex:1;flex-direction:column;min-width:0;gap:.21em}
+.locker .tier{color:var(--rarity);font-size:.66em;letter-spacing:.14em}
+.item strong,.locker h3,.item-action{margin:0;font:400 1.36em/1.15 Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.item-copy>span{font-size:.84em;font-weight:800}
+.item-copy .coins svg{width:1.17em;height:1.17em}
+.marked{gap:.3em;color:#8becce}.marked svg{width:1em;height:1em}
+.detail{padding:1.7em 1.85em;display:flex;flex-direction:column;justify-content:space-between;border-top:3px solid var(--rarity)}
+.detail:before{opacity:.2;background:radial-gradient(ellipse 75% 44% at 50% 34%,var(--rarity),transparent)}
+.detail-title{justify-content:space-between;gap:.5em}
+.detail-title h3{font-size:2.55em;margin-top:.13em;transform:skew(-6deg);line-height:1.1}
+.detail-title .tier{font-size:.79em}
+.weapon-type{text-align:right;color:#c6d2de;font-size:.85em;font-weight:700}
+.kill-rate{display:flex;align-items:center;justify-content:flex-end;gap:.4em;margin-top:.32em;color:var(--gold);white-space:nowrap}
+.showcase{min-height:8em;flex:1;position:relative;display:grid;place-items:center;margin:.55em 0;isolation:isolate}
+.showcase:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ccdfff22 1px,transparent 1px),linear-gradient(90deg,#ccdfff22 1px,transparent 1px);background-size:2.3em 2.3em;mask-image:radial-gradient(ellipse,black 25%,transparent 74%)}
+.showcase:after{content:"";position:absolute;height:1px;bottom:3%;left:10%;right:10%;background:linear-gradient(90deg,transparent,var(--rarity),transparent);opacity:.36}
+.showcase .gear-art,.confirm-art .gear-art{position:absolute;width:95%;max-height:100%;height:auto;aspect-ratio:5/3;max-width:41svh;transform:rotate(-8deg);filter:drop-shadow(0 1.25em 10px #05080f77)}
+.showcase .sheet-1{width:71%;max-width:31svh}
+.showcase .sheet-2{max-width:43svh}
+.confirm-art{height:145px;display:grid;place-items:center}
+.confirm-art .gear-art{max-width:240px}
+.attributes{display:grid;gap:.64em}
+.weapon-stat{gap:1em}
+.weapon-stat small{width:10em;color:#c5d3e0;font-size:.7em}
+.weapon-stat>i{flex:1;height:.42em;background:#ffffff1a;border-radius:1px;overflow:hidden}
+.weapon-stat em{display:block;height:100%;background:var(--rarity);mask-image:repeating-linear-gradient(to right,#000 0,#000 13px,transparent 13px,transparent 15px)}
+.weapon-stat b{min-width:3.6em;text-align:right;font:400 .9em Russo,DM,sans-serif}
+.gear-info{font-size:.82em;margin:1.05em 0 1.3em;color:#b4c2d0;line-height:1.5}
+.item-action,.locked-price{width:100%;height:3.3em;min-height:42px;border-radius:3px}
+.item-action{font-size:1.4em;letter-spacing:.055em;height:2.33em}
+.item-action.equipped{color:#95efd5;background:#75ffcf13;border:1px solid #75ffcf63;cursor:default}
+.item-action.equipped svg{width:1em;height:1em}
+.item-action .coins{font:800 .73em DM,sans-serif;color:#16181b;letter-spacing:0}
+.locked-price{background:#050b1588;padding:0 1em;gap:.65em}
+.locked-price>svg{width:1em;color:var(--sub)}
+.locked-price>span+span{font-size:.8em;color:#adbcce}
+.locked-price button{margin-left:auto;color:#ff9149;font-weight:850;gap:.25em;font-size:.86em}
+.back-gear{display:none}
+/* Quest list and earn rates */
+#quests .locker{max-width:1250px}
+#questNote{color:#c5d2e1;font-size:.96em}
+.outline{margin-left:auto;border:1px solid var(--line);font-weight:800;gap:.5em;border-radius:4px;background:#172333;padding:.7em 1em}
+#earnRates{align-items:stretch;gap:1px;border:1px solid var(--line);border-radius:5px;margin-bottom:1.3em;background:#101b2a}
+#earnRates>div{padding:1em .5em;display:flex;align-items:center;justify-content:center;gap:.85em;flex:1;color:#d3deea}
+#earnRates>div+div{border-left:1px solid var(--line)}
+#earnRates span+span{font-size:.91em;font-weight:600}
+#questList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85em}
+.quest{min-height:7.2em;padding:1em 1.35em;gap:1.2em}
+.quest-icon{color:#ff9556;width:3.3em;height:3.3em;display:grid;place-items:center;border:1px solid #ff95643d;border-radius:50%;background:#361d18a6;flex:none}
+.quest-icon svg{width:1.85em;height:1.85em}
+.objective{flex:1;min-width:0}
+.objective h3{font-size:1.44em}
+.objective p{font-size:.89em;margin:.3em 0 .65em;color:#c1cfdf}
+.objective>div{gap:.75em}
+.objective .meter{flex:1;height:5px;background:#a1c1ee2b}
+.objective small{color:#c6d5e6;min-width:4.3em;letter-spacing:.05em;font-variant-numeric:tabular-nums}
+.quest.ready{border-color:#ffc15799;background:linear-gradient(100deg,#392a1d,#161e29)}
+.quest.ready .meter i{background:var(--gold)}
+.quest button{background:var(--gold);color:#271c0b;border-radius:4px;padding:.62em .72em;font-weight:850;flex-direction:column;gap:1px;font-size:.92em}
+.quest button .coins{color:#352306;font-size:.95em}.quest button:hover{background:#ffeabb}
+.quest>.coins{font-size:1.11em}
+#panel[data-page=result] .stats>div:last-child strong{color:var(--gold)}
+/* Combat inventory */
+#belt{display:flex;left:50%;bottom:var(--edge);transform:translateX(-50%);gap:.42em;pointer-events:auto}
+#belt button{width:6.4em;height:3.32em;position:relative;touch-action:none;border-radius:4px;border:1px solid #deedff52;background:#08121ee0;color:#bcc6d3;overflow:hidden}
+#belt [aria-pressed=true]{border-color:var(--rarity);color:var(--rarity);box-shadow:inset 0 -3px var(--rarity);background:#162636f2}
+#belt button span{position:absolute;top:3px;left:6px;font-weight:850;font-size:.78em}
+#belt .gear-art{width:74%;margin-left:9%}
+#belt .sheet-1{width:63%}
+#payout{left:var(--edge);bottom:calc(var(--edge) + 7.2em);font-size:1em;gap:.35em;padding:.29em .6em;border-radius:3px;background:#07111ead}
+#hints{bottom:calc(var(--edge) + 5.5em)}
+.touch #payout{left:var(--edge);top:calc(10.3vw + 2.4em);bottom:auto}
+.touch #belt button{width:5.6em;height:3.9em}
+@media(max-width:1100px){
+  :root{--pad:3.5vw}
+  nav{gap:1.9vw;margin-left:2.1vw}
+  .brand{padding-right:2.1vw}
+  .rank>span{display:none}
+  .locker-top{gap:1.28em}
+  #armory,#quests{--unit:clamp(11px,1.36vw,14px)}
+  .detail{padding:1.45em 1.15em}
+  .item{gap:4%;padding-inline:.62em}
+  #slots button{gap:.64em}
+}
+@media(max-width:850px){
+  .rank{display:none}#wallet{margin-right:.25em}
+  #ownedTotal{display:none}
+  #armory,#quests{padding-inline:3.3vw}
+  #armory .item strong{font-size:1.18em}
+  .locker-grid{gap:.86em}
+  .item .gear-art{width:46%}
+  .quest{padding:.9em;gap:.75em}
+  .quest-icon{width:2.8em;height:2.8em}
+  .locked-price>svg{display:none}
+  nav button{font-size:.7rem;letter-spacing:.065em}
+  .tools{gap:7px}
+}
+@media(max-width:710px){
+  :root{--nav:88px;--pad:4.5vw}
+  header{height:var(--nav);flex-wrap:wrap;align-content:start;padding:0 var(--pad)}
+  .brand{height:49px;border-right:0}
+  .brand svg{width:34px;height:27px}
+  header nav{order:3;width:100%;height:39px;margin:0;justify-content:space-between;gap:0}
+  nav button{font-size:clamp(9px,2.68vw,13px);letter-spacing:.055em}
+  .tools{height:49px;gap:8px}
+  .tools .icon{width:31px;height:31px}
+  #wallet{margin-right:.65em}
+  #questDot{right:-6px;top:17%;width:5px;height:5px}
+  footer .quick-gear{display:none}
+  #quests,#armory{--unit:clamp(12px,3.4vw,15px);padding:1.1em var(--pad) 1.6em;align-items:start}
+  .locker-top{flex-wrap:wrap;gap:.92em;margin-bottom:1em}
+  .locker h2{font-size:2.25em}
+  #ownedTotal{display:inline;margin-left:auto}
+  #slots{width:100%;flex:auto;order:3;gap:.45em}
+  #slots button{gap:.48em;padding:.7em .55em}
+  #slots button svg{width:1.7em}
+  #slots button span{font-size:.69em;letter-spacing:.04em}
+  .locker-grid{display:block}
+  #shelf{gap:.6em}
+  .item{height:clamp(91px,12.7svh,123px);flex-direction:column;gap:0;padding:.25em .55em .6em;border-left-width:2px;align-items:stretch;justify-content:flex-end}
+  .item .gear-art{align-self:center;width:auto;height:56%;max-width:100%;margin-bottom:.32em}
+  .item .item-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.2em 0;flex:none}
+  .item-copy .tier{grid-column:1/-1}
+  #armory .item strong{font-size:1.07em}
+  .item-copy>span{font-size:.73em}
+  .marked svg{display:none}
+  #armory:not(.inspecting) #preview,#armory.inspecting #shelf{display:none}
+  .back-gear{display:flex;justify-self:start;margin-bottom:1em;color:#d4e0ef;font-weight:800}
+  .detail{min-height:min(57svh,520px);padding:1.35em}
+  .weapon-stat small{font-size:.73em}
+  #questNote{order:3;width:100%;font-size:.93em}
+  #questList{grid-template-columns:1fr}
+  .quest{padding:1em;min-height:7em}
+  .quest-icon{width:3em;height:3em}
+  #earnRates{display:grid;grid-template-columns:1fr 1fr}
+  #earnRates>div{padding:.72em .5em;gap:.6em}
+  #earnRates>div:nth-child(odd){border:0}
+  #earnRates>div:last-child{grid-column:1/-1}
+  #earnRates span+span{font-size:.82em}
+  #panel[data-page=result] .stats div{flex-basis:40%}
+  #belt{font-size:10px}
+  #belt button,.touch #belt button{width:4.65em;height:3.9em}
+  #belt button span{top:1px;left:4px}
+  #belt .gear-art{width:84%;margin-left:3px}
+  #hints{bottom:28%}
+}
+@media(max-width:480px){
+  #belt,.touch #belt{bottom:calc(7em + 3px)}
+  #belt button,.touch #belt button{width:5.25em}
+  .touch #payout{top:calc(16.2vw + 2.3em);font-size:.89em}
+  .touch #hints{top:22.5%;font-size:.7em}
+  .touch #stick{bottom:11em;left:var(--edge)}
+  .touch #touch [data-hold=dash]{bottom:9.65em;right:calc(var(--edge) + 7em)}
+  .touch #touch [data-hold=fire]{bottom:11.2em}
+}
+@media(max-height:550px) and (min-width:711px){
+  #armory,#quests{--unit:11px}
+  .locker-top{margin-bottom:.78em}
+  .locker h2{font-size:2.2em}
+  .item{height:68px}
+  .detail{padding:1em}
+  #preview{align-self:flex-start;position:sticky;top:0}
+  .showcase{min-height:7em}
+  .detail-title h3{font-size:1.8em}
+  .attributes{gap:.38em}
+  .item .gear-art{max-width:96px}
+  #armory .locker-top{gap:1em}
+  .touch #payout{top:10.4em}
+  .quest{min-height:6.3em}
+}
+@media(max-height:435px) and (min-width:711px){
+  #armory .showcase{min-height:5em;margin:.15em 0}
+  #armory .showcase .gear-art{width:47%}
+  #armory .detail{padding:.75em 1.1em}
+  #armory .gear-info{margin:.6em 0}
+  #armory .item-action,#armory .locked-price{min-height:33px}
+  #armory .attributes{gap:.25em}
+  #armory .detail-title h3{font-size:1.65em}
+  #armory #preview{top:.1em}
+}
+@media(max-width:710px) and (orientation:landscape){
+  :root{--nav:48px}
+  header{flex-wrap:nowrap;padding-inline:3vw}.brand{height:auto}
+  header nav{width:auto;order:0;flex:1;margin:0 3vw;gap:.7em;height:48px}
+  nav button{font-size:clamp(9px,1.6vw,11px)}
+  .tools .icon{width:25px;height:25px}
+  .tools{gap:4px}.tools #wallet{font-size:11px}
+}
+@media(max-width:370px){
+  #slots svg{display:none}
+  .item-copy .marked{font-size:.64em}
+}

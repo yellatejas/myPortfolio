@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0f15">
+  <title>Echo Strike · Arena FPS</title>
+  <link rel="icon" href="art/mark.svg">
+  <link rel="preload" href="art/pilot.png" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="armory.css">
+  <script defer src="arsenal.js"></script>
+  <script defer src="arena.js"></script>
+  <script defer src="view.js"></script>
+  <script defer src="locker.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="mark" viewBox="0 0 60 48"><path fill="currentColor" stroke="none" d="M16 2h43L48 13H12zM10 18h35L34 29H6zM4 34h26L19 45H0z"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
+  <symbol id="go" viewBox="0 0 38 32"><path fill="currentColor" stroke="none" d="M1 3h7l10 13L8 29H1l10-13zm13 0h7l10 13-10 13h-7l10-13z"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+  <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m-6 0 6-6"/></symbol>
+  <symbol id="settings" viewBox="0 0 24 24"><path d="m9 4 1-2h4l1 2 2 1 2-.3 2.1 3.6L20 10v4l1.1 1.7-2.1 3.6-2-.3-2 1-1 2h-4l-1-2-2-1-2 .3-2.1-3.6L4 14v-4L2.9 8.3 5 4.7 7 5z"/><circle cx="12" cy="12" r="3.6"/></symbol>
+  <symbol id="team" viewBox="0 0 40 40"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M20 3 28 6 29 14 25 21 20 23 15 21 11 14 12 6ZM13 11l2 5 5 1 5-1 2-5-7 1ZM9 9l-1 6 3 5-4 1-4-5V11ZM31 9l6 2v5l-4 5-4-1 3-5ZM10 36l1-9 5-3 4 2 4-2 5 3 1 9H10ZM0 32l1-7 6-3 4 2-3 2-1 6ZM33 32l-1-6-3-2 4-2 6 3 1 7Z"/></symbol>
+  <symbol id="flag" viewBox="0 0 40 40"><path fill="currentColor" stroke="none" d="M8 4h3v33H8zM13 6c10-7 14 6 24-1v18c-11 7-14-6-24 1z"/><circle cx="9.5" cy="4.5" r="2" fill="currentColor"/></symbol>
+  <symbol id="skull" viewBox="0 0 40 40"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M20 3 30 6 35 13 34 25 29 28 26 36H14l-3-8-5-3-1-12 5-7zM9 15l1 7 5 1 3-4zm22 0-9 4 3 4 5-1zm-11 7-3 5h6zm-4 8v6h2v-6zm6 0v6h2v-6z"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></symbol>
+  <symbol id="badge" viewBox="0 0 40 44"><path d="M20 2 37 12v20L20 42 3 32V12z"/><path fill="currentColor" stroke="none" d="m10 24 10-7 10 7v5l-10-7-10 7zm0-8 10-7 10 7v5l-10-7-10 7Z"/></symbol>
+  <symbol id="pad" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.2m3.6 0h.2m4 0h.2m3.6 0h.2M6 12h.2m3.6 0h.2m4 0h.2m3.6 0h.2M8 15h8"/></symbol>
+  <symbol id="mapicon" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 14h4v7H2zm7-5h4v12H9zm7-6h4v18h-4z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="3"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M7 5v14M17 5v14" stroke-width="4"/></symbol>
+  <symbol id="reload" viewBox="0 0 24 24"><path d="M21 11a9 9 0 1 1-3-6l3 3m0-6v6h-6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18" stroke-width="5" stroke-linecap="butt"/></symbol>
+  <symbol id="coin" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#b8760e" stroke="#ffe693" stroke-width="2"/><circle cx="16" cy="16" r="11" fill="#ffbf2f" stroke="#eaa21c"/><path d="M10 10h14l-2 3H9zm-1 5h12l-2 3H8zm-1 5h10l-2 3H7z" fill="#794008" stroke="none"/></symbol>
+  <symbol id="rifle" viewBox="0 0 36 24"><path d="M2 9h8V7h19v6H15l-2 6H9l2-6H7v-2H2zm27-1h5v8l-5-3M18 13l3 7h4l-3-7M17 6V4h6v2"/></symbol>
+  <symbol id="pistol" viewBox="0 0 36 24"><path d="M5 4h23v6h-1l4 10h-7l-4-9H7V9H5zm9 7 1 5h6m-3-10h7"/></symbol>
+  <symbol id="knife" viewBox="0 0 36 24"><path d="M3 6h19v6h-9Q7 12 3 6Zm19-3v13m0-9h11v5H22M16 9h3"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
+</svg>
+<main id="lobby">
+  <div class="cover"></div>
+  <header>
+    <button class="brand" data-tab="play" aria-label="Echo Strike home"><svg><use href="#mark"/></svg></button>
+    <nav aria-label="Game menu">
+      <button data-tab="play" aria-current="page">Play</button>
+      <button data-tab="missions">Missions</button>
+      <button data-tab="armory">Armory</button>
+      <button data-tab="quests">Quests<i id="questDot" hidden></i></button>
+      <button data-tab="career">Career</button>
+    </nav>
+    <div class="tools">
+      <button id="wallet" data-tab="quests" title="Earn coins in Quests"><svg><use href="#coin"/></svg><b id="balance">0</b></button>
+      <button id="audio" class="icon" aria-label="Mute audio" title="Toggle sound (M)"><svg><use href="#sound"/></svg></button>
+      <button data-action="settings" class="icon" aria-label="Settings" title="Settings"><svg><use href="#settings"/></svg></button>
+      <button class="rank" data-tab="career" title="Your career"><svg><use href="#badge"/></svg>
+        <span><span id="rankName">Rookie</span><span id="rankLvl">LV. 01</span><i><em id="xpBar"></em></i></span>
+      </button>
+    </div>
+  </header>
+  <div class="page" id="play">
+    <div class="setup">
+      <h1 aria-label="Echo Strike"><span>ECHO</span><span>STRIKE</span></h1>
+      <h2 class="label"><i></i>Game mode</h2>
+      <div id="modes" role="group" aria-label="Game mode"></div>
+      <div id="difficulty">
+        <span><svg><use href="#bars"/></svg> Bot difficulty</span>
+        <button data-delta="-1" class="prev" aria-label="Lower bot difficulty"><svg><use href="#right"/></svg></button>
+        <b id="skill"></b>
+        <button data-delta="1" aria-label="Higher bot difficulty"><svg><use href="#right"/></svg></button>
+      </div>
+      <button id="deploy" class="primary" data-action="deploy">Deploy <svg><use href="#go"/></svg></button>
+    </div>
+    <section class="location" aria-label="Arena selection">
+      <div class="map-image"></div>
+      <div class="location-label"><span><svg><use href="#mapicon"/></svg>Arena</span><b id="mapName"></b></div>
+      <div class="map-change">
+        <button data-arena="-1" class="prev" aria-label="Previous arena"><svg><use href="#right"/></svg></button>
+        <button data-arena="1" aria-label="Next arena"><svg><use href="#right"/></svg></button>
+      </div>
+      <div id="mapDots"><i></i><i></i><i></i></div>
+    </section>
+  </div>
+  <div class="page secondary" id="missions" hidden>
+    <div class="board">
+      <div class="board-heading"><h2>Missions</h2><span id="missionTotal"></span></div>
+      <div id="missionList"></div>
+    </div>
+  </div>
+  <div class="page secondary" id="career" hidden>
+    <div class="board"><h2>Career</h2><div id="record"></div></div>
+  </div>
+  <div class="page secondary" id="armory" hidden>
+    <div class="locker">
+      <div class="locker-top">
+        <h2>Armory</h2>
+        <div id="slots" role="group" aria-label="Weapon slot"></div>
+        <small id="ownedTotal"></small>
+      </div>
+      <div class="locker-grid">
+        <section id="preview" aria-label="Weapon details"></section>
+        <section id="shelf" aria-label="Weapon collection"></section>
+      </div>
+    </div>
+  </div>
+  <div class="page secondary" id="quests" hidden>
+    <div class="locker">
+      <div class="locker-top"><h2>Quests</h2><span id="questNote">Every quest repeats. Extra progress carries over.</span><button class="outline" data-tab="armory">Armory <svg><use href="#right"/></svg></button></div>
+      <div id="earnRates"></div>
+      <div id="questList"></div>
+    </div>
+  </div>
+  <footer>
+    <a href="../index.html"><svg><use href="#back"/></svg>Mini Games</a>
+    <button data-action="controls"><svg><use href="#pad"/></svg>Controls</button>
+    <button class="quick-gear" data-tab="armory"><svg><use href="#rifle"/></svg><span id="equipped"></span></button>
+  </footer>
+</main>
+<section id="match" aria-label="First-person arena" hidden>
+  <canvas id="view" aria-label="Arena" tabindex="0"></canvas>
+  <div id="hud">
+    <div id="damage"></div>
+    <div id="score"><b id="friendly">0</b><div><strong id="clock">4:00</strong><span id="matchLabel"></span></div><b id="enemy">0</b></div>
+    <div id="task"></div>
+    <div id="radar"><canvas id="minimap" width="324" height="228"></canvas></div>
+    <button id="pauseButton" class="icon" aria-label="Pause" data-action="pause"><svg><use href="#pause"/></svg></button>
+    <div id="feed"></div>
+    <div id="reticle"><i></i></div><div id="hitmark"></div>
+    <div id="notice" role="status"></div><div id="status"></div>
+    <div id="vitals"><div><svg><use href="#plus"/></svg><b id="health"></b><span>HP</span></div><div class="meter"><i id="hpBar"></i></div><small id="dash"></small></div>
+    <div id="weapon"><small id="weaponName"></small><div><b id="ammo"></b><span id="reserve"></span></div><div class="meter"><i id="magBar"></i></div></div>
+    <div id="belt" role="group" aria-label="Change weapon"></div>
+    <div id="payout"><svg><use href="#coin"/></svg><span id="earned">+0</span></div>
+    <div id="hints"></div>
+    <div id="respawn" hidden><small id="killedBy"></small><strong id="count"></strong><span>Respawning</span></div>
+    <div id="touch">
+      <div id="stick"><b></b></div>
+      <button data-hold="fire" aria-label="Fire"><svg><use href="#target"/></svg></button>
+      <button data-hold="reload" aria-label="Reload"><svg><use href="#reload"/></svg></button>
+      <button data-hold="dash" aria-label="Dash"><svg><use href="#bolt"/></svg></button>
+      <button data-hold="aim">ADS</button>
+    </div>
+  </div>
+  <div id="scores" hidden></div>
+</section>
+<div id="toast" hidden role="status"></div>
+<dialog id="panel" aria-labelledby="title">
+  <button id="closeButton" class="icon" aria-label="Close" data-action="close"><svg><use href="#close"/></svg></button>
+  <div class="label" id="tag"></div><h2 id="title"></h2>
+  <div id="body"></div><div id="actions"></div>
+</dialog>
+</body>
+</html>
