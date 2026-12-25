@@ -1,0 +1,5487 @@
+[
+  {
+    "id": "medium-scale-1",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Ratios",
+    "type": "choice",
+    "question": "A paint mix uses blue and white in the ratio 2 to 3. A batch contains 20 cups. How many cups are white?",
+    "answer": "12",
+    "hints": [
+      "Think in equal parts.",
+      "Add the two ratio terms to count all parts.",
+      "One part contains 20 ÷ 5 cups."
+    ],
+    "solution": [
+      "The batch has 5 parts, each worth 4 cups.",
+      "White uses 3 parts, or 3 × 4 = 12 cups."
+    ],
+    "visual": {
+      "kind": "ratio",
+      "a": 2,
+      "b": 3
+    },
+    "alternative": "",
+    "choices": [
+      "12",
+      "13",
+      "11",
+      "14"
+    ]
+  },
+  {
+    "id": "medium-scale-2",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Ratios",
+    "type": "choice",
+    "question": "A paint mix uses blue and white in the ratio 3 to 4. A batch contains 35 cups. How many cups are white?",
+    "answer": "20",
+    "hints": [
+      "Think in equal parts.",
+      "Add the two ratio terms to count all parts.",
+      "One part contains 35 ÷ 7 cups."
+    ],
+    "solution": [
+      "The batch has 7 parts, each worth 5 cups.",
+      "White uses 4 parts, or 4 × 5 = 20 cups."
+    ],
+    "visual": {
+      "kind": "ratio",
+      "a": 3,
+      "b": 4
+    },
+    "alternative": "",
+    "choices": [
+      "24",
+      "22",
+      "18",
+      "20"
+    ]
+  },
+  {
+    "id": "medium-scale-3",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Ratios",
+    "type": "choice",
+    "question": "A paint mix uses blue and white in the ratio 4 to 5. A batch contains 54 cups. How many cups are white?",
+    "answer": "30",
+    "hints": [
+      "Think in equal parts.",
+      "Add the two ratio terms to count all parts.",
+      "One part contains 54 ÷ 9 cups."
+    ],
+    "solution": [
+      "The batch has 9 parts, each worth 6 cups.",
+      "White uses 5 parts, or 5 × 6 = 30 cups."
+    ],
+    "visual": {
+      "kind": "ratio",
+      "a": 4,
+      "b": 5
+    },
+    "alternative": "",
+    "choices": [
+      "27",
+      "33",
+      "30",
+      "36"
+    ]
+  },
+  {
+    "id": "medium-scale-4",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Ratios",
+    "type": "choice",
+    "question": "A paint mix uses blue and white in the ratio 5 to 6. A batch contains 77 cups. How many cups are white?",
+    "answer": "42",
+    "hints": [
+      "Think in equal parts.",
+      "Add the two ratio terms to count all parts.",
+      "One part contains 77 ÷ 11 cups."
+    ],
+    "solution": [
+      "The batch has 11 parts, each worth 7 cups.",
+      "White uses 6 parts, or 6 × 7 = 42 cups."
+    ],
+    "visual": {
+      "kind": "ratio",
+      "a": 5,
+      "b": 6
+    },
+    "alternative": "",
+    "choices": [
+      "46",
+      "42",
+      "38",
+      "50"
+    ]
+  },
+  {
+    "id": "medium-scale-5",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Ratios",
+    "type": "choice",
+    "question": "A paint mix uses blue and white in the ratio 6 to 7. A batch contains 104 cups. How many cups are white?",
+    "answer": "56",
+    "hints": [
+      "Think in equal parts.",
+      "Add the two ratio terms to count all parts.",
+      "One part contains 104 ÷ 13 cups."
+    ],
+    "solution": [
+      "The batch has 13 parts, each worth 8 cups.",
+      "White uses 7 parts, or 7 × 8 = 56 cups."
+    ],
+    "visual": {
+      "kind": "ratio",
+      "a": 6,
+      "b": 7
+    },
+    "alternative": "",
+    "choices": [
+      "56",
+      "61",
+      "51",
+      "66"
+    ]
+  },
+  {
+    "id": "medium-undo-1",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Algebra",
+    "type": "number",
+    "question": "A puzzle lock opens when 3(x − 2) = 15. What is x?",
+    "answer": "7",
+    "hints": [
+      "Keep the bracket together at first.",
+      "Divide both sides by its multiplier.",
+      "The bracket must equal 5."
+    ],
+    "solution": [
+      "Divide by 3 to get x − 2 = 5.",
+      "Add 2 to both sides. x = 5 + 2 = 7."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-undo-2",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Algebra",
+    "type": "number",
+    "question": "A puzzle lock opens when 4(x − 3) = 24. What is x?",
+    "answer": "9",
+    "hints": [
+      "Keep the bracket together at first.",
+      "Divide both sides by its multiplier.",
+      "The bracket must equal 6."
+    ],
+    "solution": [
+      "Divide by 4 to get x − 3 = 6.",
+      "Add 3 to both sides. x = 6 + 3 = 9."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-undo-3",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Algebra",
+    "type": "number",
+    "question": "A puzzle lock opens when 5(x − 4) = 35. What is x?",
+    "answer": "11",
+    "hints": [
+      "Keep the bracket together at first.",
+      "Divide both sides by its multiplier.",
+      "The bracket must equal 7."
+    ],
+    "solution": [
+      "Divide by 5 to get x − 4 = 7.",
+      "Add 4 to both sides. x = 7 + 4 = 11."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-undo-4",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Algebra",
+    "type": "number",
+    "question": "A puzzle lock opens when 6(x − 5) = 48. What is x?",
+    "answer": "13",
+    "hints": [
+      "Keep the bracket together at first.",
+      "Divide both sides by its multiplier.",
+      "The bracket must equal 8."
+    ],
+    "solution": [
+      "Divide by 6 to get x − 5 = 8.",
+      "Add 5 to both sides. x = 8 + 5 = 13."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-undo-5",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Algebra",
+    "type": "number",
+    "question": "A puzzle lock opens when 7(x − 6) = 63. What is x?",
+    "answer": "15",
+    "hints": [
+      "Keep the bracket together at first.",
+      "Divide both sides by its multiplier.",
+      "The bracket must equal 9."
+    ],
+    "solution": [
+      "Divide by 7 to get x − 6 = 9.",
+      "Add 6 to both sides. x = 9 + 6 = 15."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-midpoint-1",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Geometry",
+    "type": "graphic",
+    "question": "Mark the midpoint of the segment from (0, 0) to (4, 2).",
+    "answer": "(2, 1)",
+    "hints": [
+      "Go halfway along both directions.",
+      "Average the horizontal and vertical coordinates separately.",
+      "The horizontal gap is 4, so move 2 units right from A."
+    ],
+    "solution": [
+      "The x-coordinate is (0 + 4) ÷ 2 = 2.",
+      "The y-coordinate is (0 + 2) ÷ 2 = 1. Mark (2, 1)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "size": 6,
+      "connect": true
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-midpoint-2",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Geometry",
+    "type": "graphic",
+    "question": "Mark the midpoint of the segment from (1, 1) to (5, 3).",
+    "answer": "(3, 2)",
+    "hints": [
+      "Go halfway along both directions.",
+      "Average the horizontal and vertical coordinates separately.",
+      "The horizontal gap is 4, so move 2 units right from A."
+    ],
+    "solution": [
+      "The x-coordinate is (1 + 5) ÷ 2 = 3.",
+      "The y-coordinate is (1 + 3) ÷ 2 = 2. Mark (3, 2)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "size": 6,
+      "connect": true
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-midpoint-3",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Geometry",
+    "type": "graphic",
+    "question": "Mark the midpoint of the segment from (2, 0) to (6, 4).",
+    "answer": "(4, 2)",
+    "hints": [
+      "Go halfway along both directions.",
+      "Average the horizontal and vertical coordinates separately.",
+      "The horizontal gap is 4, so move 2 units right from A."
+    ],
+    "solution": [
+      "The x-coordinate is (2 + 6) ÷ 2 = 4.",
+      "The y-coordinate is (0 + 4) ÷ 2 = 2. Mark (4, 2)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          2,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "size": 6,
+      "connect": true
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-midpoint-4",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Geometry",
+    "type": "graphic",
+    "question": "Mark the midpoint of the segment from (0, 1) to (4, 5).",
+    "answer": "(2, 3)",
+    "hints": [
+      "Go halfway along both directions.",
+      "Average the horizontal and vertical coordinates separately.",
+      "The horizontal gap is 4, so move 2 units right from A."
+    ],
+    "solution": [
+      "The x-coordinate is (0 + 4) ÷ 2 = 2.",
+      "The y-coordinate is (1 + 5) ÷ 2 = 3. Mark (2, 3)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "size": 6,
+      "connect": true
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-midpoint-5",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Geometry",
+    "type": "graphic",
+    "question": "Mark the midpoint of the segment from (1, 0) to (5, 4).",
+    "answer": "(3, 2)",
+    "hints": [
+      "Go halfway along both directions.",
+      "Average the horizontal and vertical coordinates separately.",
+      "The horizontal gap is 4, so move 2 units right from A."
+    ],
+    "solution": [
+      "The x-coordinate is (1 + 5) ÷ 2 = 3.",
+      "The y-coordinate is (0 + 4) ÷ 2 = 2. Mark (3, 2)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          1,
+          0
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "size": 6,
+      "connect": true
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-discount-1",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Percentages",
+    "type": "choice",
+    "question": "A pass priced at $40 is discounted by 15%. What is the sale price in dollars?",
+    "answer": "34",
+    "hints": [
+      "Find what fraction of the price remains.",
+      "Subtract the discount percentage from 100%.",
+      "You pay 85% of the original price."
+    ],
+    "solution": [
+      "The discount saves 15 × 40 ÷ 100 = 6 dollars.",
+      "Subtract the saving. 40 − 6 = 34 dollars."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "34",
+      "38",
+      "30",
+      "42"
+    ]
+  },
+  {
+    "id": "medium-discount-2",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Percentages",
+    "type": "choice",
+    "question": "A pass priced at $60 is discounted by 20%. What is the sale price in dollars?",
+    "answer": "48",
+    "hints": [
+      "Find what fraction of the price remains.",
+      "Subtract the discount percentage from 100%.",
+      "You pay 80% of the original price."
+    ],
+    "solution": [
+      "The discount saves 20 × 60 ÷ 100 = 12 dollars.",
+      "Subtract the saving. 60 − 12 = 48 dollars."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "58",
+      "53",
+      "43",
+      "48"
+    ]
+  },
+  {
+    "id": "medium-discount-3",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Percentages",
+    "type": "choice",
+    "question": "A pass priced at $80 is discounted by 25%. What is the sale price in dollars?",
+    "answer": "60",
+    "hints": [
+      "Find what fraction of the price remains.",
+      "Subtract the discount percentage from 100%.",
+      "You pay 75% of the original price."
+    ],
+    "solution": [
+      "The discount saves 25 × 80 ÷ 100 = 20 dollars.",
+      "Subtract the saving. 80 − 20 = 60 dollars."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "56",
+      "64",
+      "60",
+      "68"
+    ]
+  },
+  {
+    "id": "medium-discount-4",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Percentages",
+    "type": "choice",
+    "question": "A pass priced at $100 is discounted by 30%. What is the sale price in dollars?",
+    "answer": "70",
+    "hints": [
+      "Find what fraction of the price remains.",
+      "Subtract the discount percentage from 100%.",
+      "You pay 70% of the original price."
+    ],
+    "solution": [
+      "The discount saves 30 × 100 ÷ 100 = 30 dollars.",
+      "Subtract the saving. 100 − 30 = 70 dollars."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "73",
+      "70",
+      "67",
+      "76"
+    ]
+  },
+  {
+    "id": "medium-discount-5",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Percentages",
+    "type": "choice",
+    "question": "A pass priced at $120 is discounted by 35%. What is the sale price in dollars?",
+    "answer": "78",
+    "hints": [
+      "Find what fraction of the price remains.",
+      "Subtract the discount percentage from 100%.",
+      "You pay 65% of the original price."
+    ],
+    "solution": [
+      "The discount saves 35 × 120 ÷ 100 = 42 dollars.",
+      "Subtract the saving. 120 − 42 = 78 dollars."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "78",
+      "80",
+      "76",
+      "82"
+    ]
+  },
+  {
+    "id": "medium-gap-1",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Patterns",
+    "type": "number",
+    "question": "The gaps increase by 2 each time. What follows 2, 4, 8, 14, 22?",
+    "answer": "32",
+    "hints": [
+      "Look at neighboring terms.",
+      "Subtract each term from the next.",
+      "The last two gaps are 6 and 8."
+    ],
+    "solution": [
+      "The gaps are 2, 4, 6 and 8, so the next gap is 10.",
+      "Add it to the last term. 22 + 10 = 32."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-gap-2",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Patterns",
+    "type": "number",
+    "question": "The gaps increase by 2 each time. What follows 3, 5, 9, 15, 23?",
+    "answer": "33",
+    "hints": [
+      "Look at neighboring terms.",
+      "Subtract each term from the next.",
+      "The last two gaps are 6 and 8."
+    ],
+    "solution": [
+      "The gaps are 2, 4, 6 and 8, so the next gap is 10.",
+      "Add it to the last term. 23 + 10 = 33."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-gap-3",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Patterns",
+    "type": "number",
+    "question": "The gaps increase by 2 each time. What follows 4, 6, 10, 16, 24?",
+    "answer": "34",
+    "hints": [
+      "Look at neighboring terms.",
+      "Subtract each term from the next.",
+      "The last two gaps are 6 and 8."
+    ],
+    "solution": [
+      "The gaps are 2, 4, 6 and 8, so the next gap is 10.",
+      "Add it to the last term. 24 + 10 = 34."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-gap-4",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Patterns",
+    "type": "number",
+    "question": "The gaps increase by 2 each time. What follows 5, 7, 11, 17, 25?",
+    "answer": "35",
+    "hints": [
+      "Look at neighboring terms.",
+      "Subtract each term from the next.",
+      "The last two gaps are 6 and 8."
+    ],
+    "solution": [
+      "The gaps are 2, 4, 6 and 8, so the next gap is 10.",
+      "Add it to the last term. 25 + 10 = 35."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-gap-5",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Patterns",
+    "type": "number",
+    "question": "The gaps increase by 2 each time. What follows 6, 8, 12, 18, 26?",
+    "answer": "36",
+    "hints": [
+      "Look at neighboring terms.",
+      "Subtract each term from the next.",
+      "The last two gaps are 6 and 8."
+    ],
+    "solution": [
+      "The gaps are 2, 4, 6 and 8, so the next gap is 10.",
+      "Add it to the last term. 26 + 10 = 36."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-median-1",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Statistics",
+    "type": "graphic",
+    "question": "Mark the median of these six jump lengths in cm — 10, 4, 13, 7, 5, 9.",
+    "answer": "8",
+    "hints": [
+      "The median splits a sorted list in half.",
+      "Sort all six lengths and find the middle pair.",
+      "The two central values are 7 and 9."
+    ],
+    "solution": [
+      "In order the lengths are 4, 5, 7, 9, 10, 13.",
+      "Average positions 3 and 4. (7 + 9) ÷ 2 = 8 cm."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 4,
+      "end": 13,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-median-2",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Statistics",
+    "type": "graphic",
+    "question": "Mark the median of these six jump lengths in cm — 11, 5, 14, 8, 6, 10.",
+    "answer": "9",
+    "hints": [
+      "The median splits a sorted list in half.",
+      "Sort all six lengths and find the middle pair.",
+      "The two central values are 8 and 10."
+    ],
+    "solution": [
+      "In order the lengths are 5, 6, 8, 10, 11, 14.",
+      "Average positions 3 and 4. (8 + 10) ÷ 2 = 9 cm."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 5,
+      "end": 14,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-median-3",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Statistics",
+    "type": "graphic",
+    "question": "Mark the median of these six jump lengths in cm — 12, 6, 15, 9, 7, 11.",
+    "answer": "10",
+    "hints": [
+      "The median splits a sorted list in half.",
+      "Sort all six lengths and find the middle pair.",
+      "The two central values are 9 and 11."
+    ],
+    "solution": [
+      "In order the lengths are 6, 7, 9, 11, 12, 15.",
+      "Average positions 3 and 4. (9 + 11) ÷ 2 = 10 cm."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 6,
+      "end": 15,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-median-4",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Statistics",
+    "type": "graphic",
+    "question": "Mark the median of these six jump lengths in cm — 13, 7, 16, 10, 8, 12.",
+    "answer": "11",
+    "hints": [
+      "The median splits a sorted list in half.",
+      "Sort all six lengths and find the middle pair.",
+      "The two central values are 10 and 12."
+    ],
+    "solution": [
+      "In order the lengths are 7, 8, 10, 12, 13, 16.",
+      "Average positions 3 and 4. (10 + 12) ÷ 2 = 11 cm."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 7,
+      "end": 16,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-median-5",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Statistics",
+    "type": "graphic",
+    "question": "Mark the median of these six jump lengths in cm — 14, 8, 17, 11, 9, 13.",
+    "answer": "12",
+    "hints": [
+      "The median splits a sorted list in half.",
+      "Sort all six lengths and find the middle pair.",
+      "The two central values are 11 and 13."
+    ],
+    "solution": [
+      "In order the lengths are 8, 9, 11, 13, 14, 17.",
+      "Average positions 3 and 4. (11 + 13) ÷ 2 = 12 cm."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 8,
+      "end": 17,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-multiple-1",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Number theory",
+    "type": "choice",
+    "question": "Two bells ring together at noon. One rings every 3 minutes, the other every 4. After how many minutes do they first ring together again?",
+    "answer": "12",
+    "hints": [
+      "Look for a time on both schedules.",
+      "Find the least common multiple.",
+      "Consecutive whole numbers share no factor greater than 1."
+    ],
+    "solution": [
+      "A common time must be divisible by both 3 and 4. Their greatest common factor is 1.",
+      "Multiply to find their least common multiple. 3 × 4 = 12 minutes."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "12",
+      "13",
+      "11",
+      "14"
+    ]
+  },
+  {
+    "id": "medium-multiple-2",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Number theory",
+    "type": "choice",
+    "question": "Two bells ring together at noon. One rings every 4 minutes, the other every 5. After how many minutes do they first ring together again?",
+    "answer": "20",
+    "hints": [
+      "Look for a time on both schedules.",
+      "Find the least common multiple.",
+      "Consecutive whole numbers share no factor greater than 1."
+    ],
+    "solution": [
+      "A common time must be divisible by both 4 and 5. Their greatest common factor is 1.",
+      "Multiply to find their least common multiple. 4 × 5 = 20 minutes."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "24",
+      "22",
+      "18",
+      "20"
+    ]
+  },
+  {
+    "id": "medium-multiple-3",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Number theory",
+    "type": "choice",
+    "question": "Two bells ring together at noon. One rings every 5 minutes, the other every 6. After how many minutes do they first ring together again?",
+    "answer": "30",
+    "hints": [
+      "Look for a time on both schedules.",
+      "Find the least common multiple.",
+      "Consecutive whole numbers share no factor greater than 1."
+    ],
+    "solution": [
+      "A common time must be divisible by both 5 and 6. Their greatest common factor is 1.",
+      "Multiply to find their least common multiple. 5 × 6 = 30 minutes."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "27",
+      "33",
+      "30",
+      "36"
+    ]
+  },
+  {
+    "id": "medium-multiple-4",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Number theory",
+    "type": "choice",
+    "question": "Two bells ring together at noon. One rings every 6 minutes, the other every 7. After how many minutes do they first ring together again?",
+    "answer": "42",
+    "hints": [
+      "Look for a time on both schedules.",
+      "Find the least common multiple.",
+      "Consecutive whole numbers share no factor greater than 1."
+    ],
+    "solution": [
+      "A common time must be divisible by both 6 and 7. Their greatest common factor is 1.",
+      "Multiply to find their least common multiple. 6 × 7 = 42 minutes."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "46",
+      "42",
+      "38",
+      "50"
+    ]
+  },
+  {
+    "id": "medium-multiple-5",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Number theory",
+    "type": "choice",
+    "question": "Two bells ring together at noon. One rings every 7 minutes, the other every 8. After how many minutes do they first ring together again?",
+    "answer": "56",
+    "hints": [
+      "Look for a time on both schedules.",
+      "Find the least common multiple.",
+      "Consecutive whole numbers share no factor greater than 1."
+    ],
+    "solution": [
+      "A common time must be divisible by both 7 and 8. Their greatest common factor is 1.",
+      "Multiply to find their least common multiple. 7 × 8 = 56 minutes."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "56",
+      "63",
+      "49",
+      "70"
+    ]
+  },
+  {
+    "id": "medium-die-1",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Probability",
+    "type": "number",
+    "question": "Roll two fair six-sided dice, one red and one blue. How many ordered outcomes give a total of 3?",
+    "answer": "2",
+    "hints": [
+      "The colors distinguish the dice.",
+      "Choose the red die first. The blue value is then fixed.",
+      "Try a red 1, then a red 2, until the blue value would fall below 1."
+    ],
+    "solution": [
+      "The red die can show 1 through 2. Each leaves a valid blue value from 1 to 6.",
+      "That gives 2 ordered outcomes, from (1, 2) through (2, 1)."
+    ],
+    "visual": {
+      "kind": "dice",
+      "test": "sum",
+      "value": 3
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-die-2",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Probability",
+    "type": "number",
+    "question": "Roll two fair six-sided dice, one red and one blue. How many ordered outcomes give a total of 4?",
+    "answer": "3",
+    "hints": [
+      "The colors distinguish the dice.",
+      "Choose the red die first. The blue value is then fixed.",
+      "Try a red 1, then a red 2, until the blue value would fall below 1."
+    ],
+    "solution": [
+      "The red die can show 1 through 3. Each leaves a valid blue value from 1 to 6.",
+      "That gives 3 ordered outcomes, from (1, 3) through (3, 1)."
+    ],
+    "visual": {
+      "kind": "dice",
+      "test": "sum",
+      "value": 4
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-die-3",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Probability",
+    "type": "number",
+    "question": "Roll two fair six-sided dice, one red and one blue. How many ordered outcomes give a total of 5?",
+    "answer": "4",
+    "hints": [
+      "The colors distinguish the dice.",
+      "Choose the red die first. The blue value is then fixed.",
+      "Try a red 1, then a red 2, until the blue value would fall below 1."
+    ],
+    "solution": [
+      "The red die can show 1 through 4. Each leaves a valid blue value from 1 to 6.",
+      "That gives 4 ordered outcomes, from (1, 4) through (4, 1)."
+    ],
+    "visual": {
+      "kind": "dice",
+      "test": "sum",
+      "value": 5
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-die-4",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Probability",
+    "type": "number",
+    "question": "Roll two fair six-sided dice, one red and one blue. How many ordered outcomes give a total of 6?",
+    "answer": "5",
+    "hints": [
+      "The colors distinguish the dice.",
+      "Choose the red die first. The blue value is then fixed.",
+      "Try a red 1, then a red 2, until the blue value would fall below 1."
+    ],
+    "solution": [
+      "The red die can show 1 through 5. Each leaves a valid blue value from 1 to 6.",
+      "That gives 5 ordered outcomes, from (1, 5) through (5, 1)."
+    ],
+    "visual": {
+      "kind": "dice",
+      "test": "sum",
+      "value": 6
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-die-5",
+    "difficulty": "medium",
+    "rank": 1,
+    "category": "Probability",
+    "type": "number",
+    "question": "Roll two fair six-sided dice, one red and one blue. How many ordered outcomes give a total of 7?",
+    "answer": "6",
+    "hints": [
+      "The colors distinguish the dice.",
+      "Choose the red die first. The blue value is then fixed.",
+      "Try a red 1, then a red 2, until the blue value would fall below 1."
+    ],
+    "solution": [
+      "The red die can show 1 through 6. Each leaves a valid blue value from 1 to 6.",
+      "That gives 6 ordered outcomes, from (1, 6) through (6, 1)."
+    ],
+    "visual": {
+      "kind": "dice",
+      "test": "sum",
+      "value": 7
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-original-1",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Percentages",
+    "type": "number",
+    "question": "A helmet costs $54 after a 10% discount. What was its original price in dollars?",
+    "answer": "60",
+    "hints": [
+      "The discount refers to the old price.",
+      "Write the price paid as a percent of the original.",
+      "90% of the original amount equals $54."
+    ],
+    "solution": [
+      "Let the original price be x. Then 90x ÷ 100 = 54.",
+      "Multiply by 100 and divide by 90 to get x = 60 dollars."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-original-2",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Percentages",
+    "type": "number",
+    "question": "A helmet costs $68 after a 15% discount. What was its original price in dollars?",
+    "answer": "80",
+    "hints": [
+      "The discount refers to the old price.",
+      "Write the price paid as a percent of the original.",
+      "85% of the original amount equals $68."
+    ],
+    "solution": [
+      "Let the original price be x. Then 85x ÷ 100 = 68.",
+      "Multiply by 100 and divide by 85 to get x = 80 dollars."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-original-3",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Percentages",
+    "type": "number",
+    "question": "A helmet costs $80 after a 20% discount. What was its original price in dollars?",
+    "answer": "100",
+    "hints": [
+      "The discount refers to the old price.",
+      "Write the price paid as a percent of the original.",
+      "80% of the original amount equals $80."
+    ],
+    "solution": [
+      "Let the original price be x. Then 80x ÷ 100 = 80.",
+      "Multiply by 100 and divide by 80 to get x = 100 dollars."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-original-4",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Percentages",
+    "type": "number",
+    "question": "A helmet costs $90 after a 25% discount. What was its original price in dollars?",
+    "answer": "120",
+    "hints": [
+      "The discount refers to the old price.",
+      "Write the price paid as a percent of the original.",
+      "75% of the original amount equals $90."
+    ],
+    "solution": [
+      "Let the original price be x. Then 75x ÷ 100 = 90.",
+      "Multiply by 100 and divide by 75 to get x = 120 dollars."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-original-5",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Percentages",
+    "type": "number",
+    "question": "A helmet costs $98 after a 30% discount. What was its original price in dollars?",
+    "answer": "140",
+    "hints": [
+      "The discount refers to the old price.",
+      "Write the price paid as a percent of the original.",
+      "70% of the original amount equals $98."
+    ],
+    "solution": [
+      "Let the original price be x. Then 70x ÷ 100 = 98.",
+      "Multiply by 100 and divide by 70 to get x = 140 dollars."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-cross-1",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Algebra",
+    "type": "graphic",
+    "question": "Mark the value of x where 2x − 3 and 11 are equal.",
+    "answer": "7",
+    "hints": [
+      "Set the two expressions equal.",
+      "Isolate the term containing x.",
+      "Add 3 to obtain 2x = 14."
+    ],
+    "solution": [
+      "Adding 3 to each side gives 2x = 14.",
+      "Divide by 2. The point is x = 7."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 9,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-cross-2",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Algebra",
+    "type": "graphic",
+    "question": "Mark the value of x where 3x − 3 and 15 are equal.",
+    "answer": "6",
+    "hints": [
+      "Set the two expressions equal.",
+      "Isolate the term containing x.",
+      "Add 3 to obtain 3x = 18."
+    ],
+    "solution": [
+      "Adding 3 to each side gives 3x = 18.",
+      "Divide by 3. The point is x = 6."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 9,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-cross-3",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Algebra",
+    "type": "graphic",
+    "question": "Mark the value of x where 4x − 3 and 17 are equal.",
+    "answer": "5",
+    "hints": [
+      "Set the two expressions equal.",
+      "Isolate the term containing x.",
+      "Add 3 to obtain 4x = 20."
+    ],
+    "solution": [
+      "Adding 3 to each side gives 4x = 20.",
+      "Divide by 4. The point is x = 5."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 9,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-cross-4",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Algebra",
+    "type": "graphic",
+    "question": "Mark the value of x where 5x − 3 and 17 are equal.",
+    "answer": "4",
+    "hints": [
+      "Set the two expressions equal.",
+      "Isolate the term containing x.",
+      "Add 3 to obtain 5x = 20."
+    ],
+    "solution": [
+      "Adding 3 to each side gives 5x = 20.",
+      "Divide by 5. The point is x = 4."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 9,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-cross-5",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Algebra",
+    "type": "graphic",
+    "question": "Mark the value of x where 6x − 3 and 15 are equal.",
+    "answer": "3",
+    "hints": [
+      "Set the two expressions equal.",
+      "Isolate the term containing x.",
+      "Add 3 to obtain 6x = 18."
+    ],
+    "solution": [
+      "Adding 3 to each side gives 6x = 18.",
+      "Divide by 6. The point is x = 3."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 9,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-packs-1",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Number theory",
+    "type": "choice",
+    "question": "Split 12 pens and 20 pencils into the greatest possible number of identical kits with nothing left over. How many kits?",
+    "answer": "4",
+    "hints": [
+      "The kit count must divide both totals.",
+      "Look for the greatest common factor.",
+      "The ratio of pens to pencils reduces to 3 to 5."
+    ],
+    "solution": [
+      "Factor the supplies as 3 × 4 and 5 × 4. The factors 3 and 5 share only 1.",
+      "Their greatest common factor is 4, giving 4 kits of 3 pens and 5 pencils."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "4",
+      "5",
+      "3",
+      "6"
+    ]
+  },
+  {
+    "id": "medium-packs-2",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Number theory",
+    "type": "choice",
+    "question": "Split 15 pens and 25 pencils into the greatest possible number of identical kits with nothing left over. How many kits?",
+    "answer": "5",
+    "hints": [
+      "The kit count must divide both totals.",
+      "Look for the greatest common factor.",
+      "The ratio of pens to pencils reduces to 3 to 5."
+    ],
+    "solution": [
+      "Factor the supplies as 3 × 5 and 5 × 5. The factors 3 and 5 share only 1.",
+      "Their greatest common factor is 5, giving 5 kits of 3 pens and 5 pencils."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "7",
+      "6",
+      "4",
+      "5"
+    ]
+  },
+  {
+    "id": "medium-packs-3",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Number theory",
+    "type": "choice",
+    "question": "Split 18 pens and 30 pencils into the greatest possible number of identical kits with nothing left over. How many kits?",
+    "answer": "6",
+    "hints": [
+      "The kit count must divide both totals.",
+      "Look for the greatest common factor.",
+      "The ratio of pens to pencils reduces to 3 to 5."
+    ],
+    "solution": [
+      "Factor the supplies as 3 × 6 and 5 × 6. The factors 3 and 5 share only 1.",
+      "Their greatest common factor is 6, giving 6 kits of 3 pens and 5 pencils."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "5",
+      "7",
+      "6",
+      "8"
+    ]
+  },
+  {
+    "id": "medium-packs-4",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Number theory",
+    "type": "choice",
+    "question": "Split 21 pens and 35 pencils into the greatest possible number of identical kits with nothing left over. How many kits?",
+    "answer": "7",
+    "hints": [
+      "The kit count must divide both totals.",
+      "Look for the greatest common factor.",
+      "The ratio of pens to pencils reduces to 3 to 5."
+    ],
+    "solution": [
+      "Factor the supplies as 3 × 7 and 5 × 7. The factors 3 and 5 share only 1.",
+      "Their greatest common factor is 7, giving 7 kits of 3 pens and 5 pencils."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "8",
+      "7",
+      "6",
+      "9"
+    ]
+  },
+  {
+    "id": "medium-packs-5",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Number theory",
+    "type": "choice",
+    "question": "Split 24 pens and 40 pencils into the greatest possible number of identical kits with nothing left over. How many kits?",
+    "answer": "8",
+    "hints": [
+      "The kit count must divide both totals.",
+      "Look for the greatest common factor.",
+      "The ratio of pens to pencils reduces to 3 to 5."
+    ],
+    "solution": [
+      "Factor the supplies as 3 × 8 and 5 × 8. The factors 3 and 5 share only 1.",
+      "Their greatest common factor is 8, giving 8 kits of 3 pens and 5 pencils."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "8",
+      "9",
+      "7",
+      "10"
+    ]
+  },
+  {
+    "id": "medium-triangle-1",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Geometry",
+    "type": "choice",
+    "question": "An isosceles triangle has vertex angle 24° between its equal sides. How many degrees is one base angle?",
+    "answer": "78",
+    "hints": [
+      "All three angles sum to 180°.",
+      "The two base angles are equal.",
+      "Both base angles together total 156°."
+    ],
+    "solution": [
+      "Remove the vertex angle. 180° − 24° = 156°.",
+      "Split the remainder equally. 156° ÷ 2 = 78°."
+    ],
+    "visual": {
+      "kind": "triangle",
+      "angle": 24
+    },
+    "alternative": "",
+    "choices": [
+      "78",
+      "80",
+      "76",
+      "82"
+    ]
+  },
+  {
+    "id": "medium-triangle-2",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Geometry",
+    "type": "choice",
+    "question": "An isosceles triangle has vertex angle 30° between its equal sides. How many degrees is one base angle?",
+    "answer": "75",
+    "hints": [
+      "All three angles sum to 180°.",
+      "The two base angles are equal.",
+      "Both base angles together total 150°."
+    ],
+    "solution": [
+      "Remove the vertex angle. 180° − 30° = 150°.",
+      "Split the remainder equally. 150° ÷ 2 = 75°."
+    ],
+    "visual": {
+      "kind": "triangle",
+      "angle": 30
+    },
+    "alternative": "",
+    "choices": [
+      "81",
+      "78",
+      "72",
+      "75"
+    ]
+  },
+  {
+    "id": "medium-triangle-3",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Geometry",
+    "type": "choice",
+    "question": "An isosceles triangle has vertex angle 36° between its equal sides. How many degrees is one base angle?",
+    "answer": "72",
+    "hints": [
+      "All three angles sum to 180°.",
+      "The two base angles are equal.",
+      "Both base angles together total 144°."
+    ],
+    "solution": [
+      "Remove the vertex angle. 180° − 36° = 144°.",
+      "Split the remainder equally. 144° ÷ 2 = 72°."
+    ],
+    "visual": {
+      "kind": "triangle",
+      "angle": 36
+    },
+    "alternative": "",
+    "choices": [
+      "68",
+      "76",
+      "72",
+      "80"
+    ]
+  },
+  {
+    "id": "medium-triangle-4",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Geometry",
+    "type": "choice",
+    "question": "An isosceles triangle has vertex angle 42° between its equal sides. How many degrees is one base angle?",
+    "answer": "69",
+    "hints": [
+      "All three angles sum to 180°.",
+      "The two base angles are equal.",
+      "Both base angles together total 138°."
+    ],
+    "solution": [
+      "Remove the vertex angle. 180° − 42° = 138°.",
+      "Split the remainder equally. 138° ÷ 2 = 69°."
+    ],
+    "visual": {
+      "kind": "triangle",
+      "angle": 42
+    },
+    "alternative": "",
+    "choices": [
+      "72",
+      "69",
+      "66",
+      "75"
+    ]
+  },
+  {
+    "id": "medium-triangle-5",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Geometry",
+    "type": "choice",
+    "question": "An isosceles triangle has vertex angle 48° between its equal sides. How many degrees is one base angle?",
+    "answer": "66",
+    "hints": [
+      "All three angles sum to 180°.",
+      "The two base angles are equal.",
+      "Both base angles together total 132°."
+    ],
+    "solution": [
+      "Remove the vertex angle. 180° − 48° = 132°.",
+      "Split the remainder equally. 132° ÷ 2 = 66°."
+    ],
+    "visual": {
+      "kind": "triangle",
+      "angle": 48
+    },
+    "alternative": "",
+    "choices": [
+      "66",
+      "70",
+      "62",
+      "74"
+    ]
+  },
+  {
+    "id": "medium-win-1",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Probability",
+    "type": "number",
+    "question": "A bag contains 4 red and 2 blue beads. Draw a bead at random, replace it and draw again. What is the probability both are blue?",
+    "answer": "1/9",
+    "hints": [
+      "Replacement restores the same chances.",
+      "Find the blue fraction on one draw.",
+      "The probability on each draw is 2/6."
+    ],
+    "solution": [
+      "There are 6 beads and 2 are blue. The two draws are independent.",
+      "Multiply the probabilities. (2/6)² = 1/9."
+    ],
+    "visual": {
+      "kind": "ratio",
+      "a": 4,
+      "b": 2,
+      "colors": [
+        "red",
+        "blue"
+      ]
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-win-2",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Probability",
+    "type": "number",
+    "question": "A bag contains 5 red and 3 blue beads. Draw a bead at random, replace it and draw again. What is the probability both are blue?",
+    "answer": "9/64",
+    "hints": [
+      "Replacement restores the same chances.",
+      "Find the blue fraction on one draw.",
+      "The probability on each draw is 3/8."
+    ],
+    "solution": [
+      "There are 8 beads and 3 are blue. The two draws are independent.",
+      "Multiply the probabilities. (3/8)² = 9/64."
+    ],
+    "visual": {
+      "kind": "ratio",
+      "a": 5,
+      "b": 3,
+      "colors": [
+        "red",
+        "blue"
+      ]
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-win-3",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Probability",
+    "type": "number",
+    "question": "A bag contains 6 red and 4 blue beads. Draw a bead at random, replace it and draw again. What is the probability both are blue?",
+    "answer": "4/25",
+    "hints": [
+      "Replacement restores the same chances.",
+      "Find the blue fraction on one draw.",
+      "The probability on each draw is 4/10."
+    ],
+    "solution": [
+      "There are 10 beads and 4 are blue. The two draws are independent.",
+      "Multiply the probabilities. (4/10)² = 4/25."
+    ],
+    "visual": {
+      "kind": "ratio",
+      "a": 6,
+      "b": 4,
+      "colors": [
+        "red",
+        "blue"
+      ]
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-win-4",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Probability",
+    "type": "number",
+    "question": "A bag contains 7 red and 5 blue beads. Draw a bead at random, replace it and draw again. What is the probability both are blue?",
+    "answer": "25/144",
+    "hints": [
+      "Replacement restores the same chances.",
+      "Find the blue fraction on one draw.",
+      "The probability on each draw is 5/12."
+    ],
+    "solution": [
+      "There are 12 beads and 5 are blue. The two draws are independent.",
+      "Multiply the probabilities. (5/12)² = 25/144."
+    ],
+    "visual": {
+      "kind": "ratio",
+      "a": 7,
+      "b": 5,
+      "colors": [
+        "red",
+        "blue"
+      ]
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-win-5",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Probability",
+    "type": "number",
+    "question": "A bag contains 8 red and 6 blue beads. Draw a bead at random, replace it and draw again. What is the probability both are blue?",
+    "answer": "9/49",
+    "hints": [
+      "Replacement restores the same chances.",
+      "Find the blue fraction on one draw.",
+      "The probability on each draw is 6/14."
+    ],
+    "solution": [
+      "There are 14 beads and 6 are blue. The two draws are independent.",
+      "Multiply the probabilities. (6/14)² = 9/49."
+    ],
+    "visual": {
+      "kind": "ratio",
+      "a": 8,
+      "b": 6,
+      "colors": [
+        "red",
+        "blue"
+      ]
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-turn-1",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "Rotate A (1, 1) half a turn about (3, 3). Mark the image.",
+    "answer": "(5, 5)",
+    "hints": [
+      "The center lies halfway between A and its image.",
+      "Reverse both displacements from the center.",
+      "Both pairs of corresponding coordinates must sum to 6."
+    ],
+    "solution": [
+      "A half-turn sends x to 6 − x and y to 6 − y.",
+      "The new coordinates are (6 − 1, 6 − 1) = (5, 5)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          1,
+          1
+        ]
+      ],
+      "size": 6,
+      "pivot": [
+        3,
+        3
+      ],
+      "rotation": 180
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-turn-2",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "Rotate A (2, 2) half a turn about (3, 3). Mark the image.",
+    "answer": "(4, 4)",
+    "hints": [
+      "The center lies halfway between A and its image.",
+      "Reverse both displacements from the center.",
+      "Both pairs of corresponding coordinates must sum to 6."
+    ],
+    "solution": [
+      "A half-turn sends x to 6 − x and y to 6 − y.",
+      "The new coordinates are (6 − 2, 6 − 2) = (4, 4)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          2,
+          2
+        ]
+      ],
+      "size": 6,
+      "pivot": [
+        3,
+        3
+      ],
+      "rotation": 180
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-turn-3",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "Rotate A (3, 5) half a turn about (3, 3). Mark the image.",
+    "answer": "(3, 1)",
+    "hints": [
+      "The center lies halfway between A and its image.",
+      "Reverse both displacements from the center.",
+      "Both pairs of corresponding coordinates must sum to 6."
+    ],
+    "solution": [
+      "A half-turn sends x to 6 − x and y to 6 − y.",
+      "The new coordinates are (6 − 3, 6 − 5) = (3, 1)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          3,
+          5
+        ]
+      ],
+      "size": 6,
+      "pivot": [
+        3,
+        3
+      ],
+      "rotation": 180
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-turn-4",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "Rotate A (4, 2) half a turn about (3, 3). Mark the image.",
+    "answer": "(2, 4)",
+    "hints": [
+      "The center lies halfway between A and its image.",
+      "Reverse both displacements from the center.",
+      "Both pairs of corresponding coordinates must sum to 6."
+    ],
+    "solution": [
+      "A half-turn sends x to 6 − x and y to 6 − y.",
+      "The new coordinates are (6 − 4, 6 − 2) = (2, 4)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          4,
+          2
+        ]
+      ],
+      "size": 6,
+      "pivot": [
+        3,
+        3
+      ],
+      "rotation": 180
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-turn-5",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "Rotate A (5, 4) half a turn about (3, 3). Mark the image.",
+    "answer": "(1, 2)",
+    "hints": [
+      "The center lies halfway between A and its image.",
+      "Reverse both displacements from the center.",
+      "Both pairs of corresponding coordinates must sum to 6."
+    ],
+    "solution": [
+      "A half-turn sends x to 6 − x and y to 6 − y.",
+      "The new coordinates are (6 − 5, 6 − 4) = (1, 2)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          5,
+          4
+        ]
+      ],
+      "size": 6,
+      "pivot": [
+        3,
+        3
+      ],
+      "rotation": 180
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-relay-1",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Counting",
+    "type": "choice",
+    "question": "A club of 5 runners needs a captain and a different deputy. How many assignments are possible?",
+    "answer": "20",
+    "hints": [
+      "The two jobs are distinct.",
+      "Choose the captain first.",
+      "For each captain, 4 people remain eligible."
+    ],
+    "solution": [
+      "There are 5 choices for captain, each followed by 4 for deputy.",
+      "The product is 5 × 4 = 20 assignments."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "20",
+      "21",
+      "19",
+      "22"
+    ]
+  },
+  {
+    "id": "medium-relay-2",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Counting",
+    "type": "choice",
+    "question": "A club of 6 runners needs a captain and a different deputy. How many assignments are possible?",
+    "answer": "30",
+    "hints": [
+      "The two jobs are distinct.",
+      "Choose the captain first.",
+      "For each captain, 5 people remain eligible."
+    ],
+    "solution": [
+      "There are 6 choices for captain, each followed by 5 for deputy.",
+      "The product is 6 × 5 = 30 assignments."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "36",
+      "33",
+      "27",
+      "30"
+    ]
+  },
+  {
+    "id": "medium-relay-3",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Counting",
+    "type": "choice",
+    "question": "A club of 7 runners needs a captain and a different deputy. How many assignments are possible?",
+    "answer": "42",
+    "hints": [
+      "The two jobs are distinct.",
+      "Choose the captain first.",
+      "For each captain, 6 people remain eligible."
+    ],
+    "solution": [
+      "There are 7 choices for captain, each followed by 6 for deputy.",
+      "The product is 7 × 6 = 42 assignments."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "39",
+      "45",
+      "42",
+      "48"
+    ]
+  },
+  {
+    "id": "medium-relay-4",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Counting",
+    "type": "choice",
+    "question": "A club of 8 runners needs a captain and a different deputy. How many assignments are possible?",
+    "answer": "56",
+    "hints": [
+      "The two jobs are distinct.",
+      "Choose the captain first.",
+      "For each captain, 7 people remain eligible."
+    ],
+    "solution": [
+      "There are 8 choices for captain, each followed by 7 for deputy.",
+      "The product is 8 × 7 = 56 assignments."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "60",
+      "56",
+      "52",
+      "64"
+    ]
+  },
+  {
+    "id": "medium-relay-5",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Counting",
+    "type": "choice",
+    "question": "A club of 9 runners needs a captain and a different deputy. How many assignments are possible?",
+    "answer": "72",
+    "hints": [
+      "The two jobs are distinct.",
+      "Choose the captain first.",
+      "For each captain, 8 people remain eligible."
+    ],
+    "solution": [
+      "There are 9 choices for captain, each followed by 8 for deputy.",
+      "The product is 9 × 8 = 72 assignments."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "72",
+      "75",
+      "69",
+      "78"
+    ]
+  },
+  {
+    "id": "medium-chase-1",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Time & distance",
+    "type": "number",
+    "question": "A cyclist at 9 km/h has a 6 km lead. A second cyclist follows at 12 km/h. In how many hours will the second catch up?",
+    "answer": "2",
+    "hints": [
+      "Track how fast the lead shrinks.",
+      "Subtract the speeds because they ride in the same direction.",
+      "Each hour closes 3 km of the lead."
+    ],
+    "solution": [
+      "The closing speed is 12 − 9 = 3 km/h.",
+      "Time is 6 ÷ 3 = 2 hours."
+    ],
+    "visual": {
+      "kind": "track",
+      "a": 12,
+      "b": 9,
+      "opposite": false
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-chase-2",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Time & distance",
+    "type": "number",
+    "question": "A cyclist at 11 km/h has a 12 km lead. A second cyclist follows at 15 km/h. In how many hours will the second catch up?",
+    "answer": "3",
+    "hints": [
+      "Track how fast the lead shrinks.",
+      "Subtract the speeds because they ride in the same direction.",
+      "Each hour closes 4 km of the lead."
+    ],
+    "solution": [
+      "The closing speed is 15 − 11 = 4 km/h.",
+      "Time is 12 ÷ 4 = 3 hours."
+    ],
+    "visual": {
+      "kind": "track",
+      "a": 15,
+      "b": 11,
+      "opposite": false
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-chase-3",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Time & distance",
+    "type": "number",
+    "question": "A cyclist at 13 km/h has a 20 km lead. A second cyclist follows at 18 km/h. In how many hours will the second catch up?",
+    "answer": "4",
+    "hints": [
+      "Track how fast the lead shrinks.",
+      "Subtract the speeds because they ride in the same direction.",
+      "Each hour closes 5 km of the lead."
+    ],
+    "solution": [
+      "The closing speed is 18 − 13 = 5 km/h.",
+      "Time is 20 ÷ 5 = 4 hours."
+    ],
+    "visual": {
+      "kind": "track",
+      "a": 18,
+      "b": 13,
+      "opposite": false
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-chase-4",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Time & distance",
+    "type": "number",
+    "question": "A cyclist at 15 km/h has a 30 km lead. A second cyclist follows at 21 km/h. In how many hours will the second catch up?",
+    "answer": "5",
+    "hints": [
+      "Track how fast the lead shrinks.",
+      "Subtract the speeds because they ride in the same direction.",
+      "Each hour closes 6 km of the lead."
+    ],
+    "solution": [
+      "The closing speed is 21 − 15 = 6 km/h.",
+      "Time is 30 ÷ 6 = 5 hours."
+    ],
+    "visual": {
+      "kind": "track",
+      "a": 21,
+      "b": 15,
+      "opposite": false
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-chase-5",
+    "difficulty": "medium",
+    "rank": 2,
+    "category": "Time & distance",
+    "type": "number",
+    "question": "A cyclist at 17 km/h has a 42 km lead. A second cyclist follows at 24 km/h. In how many hours will the second catch up?",
+    "answer": "6",
+    "hints": [
+      "Track how fast the lead shrinks.",
+      "Subtract the speeds because they ride in the same direction.",
+      "Each hour closes 7 km of the lead."
+    ],
+    "solution": [
+      "The closing speed is 24 − 17 = 7 km/h.",
+      "Time is 42 ÷ 7 = 6 hours."
+    ],
+    "visual": {
+      "kind": "track",
+      "a": 24,
+      "b": 17,
+      "opposite": false
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-total-1",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Algebra",
+    "type": "choice",
+    "question": "If x + y = 9 and x − y = 2, what is 4x?",
+    "answer": "22",
+    "hints": [
+      "Try eliminating one unknown.",
+      "Add the two equations as written.",
+      "The y terms cancel and the left side becomes 2x."
+    ],
+    "solution": [
+      "Adding yields 2x = 9 + 2 = 11.",
+      "Double both sides to obtain 4x = 22."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "22",
+      "23",
+      "21",
+      "24"
+    ]
+  },
+  {
+    "id": "medium-total-2",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Algebra",
+    "type": "choice",
+    "question": "If x + y = 10 and x − y = 3, what is 4x?",
+    "answer": "26",
+    "hints": [
+      "Try eliminating one unknown.",
+      "Add the two equations as written.",
+      "The y terms cancel and the left side becomes 2x."
+    ],
+    "solution": [
+      "Adding yields 2x = 10 + 3 = 13.",
+      "Double both sides to obtain 4x = 26."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "28",
+      "27",
+      "25",
+      "26"
+    ]
+  },
+  {
+    "id": "medium-total-3",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Algebra",
+    "type": "choice",
+    "question": "If x + y = 11 and x − y = 4, what is 4x?",
+    "answer": "30",
+    "hints": [
+      "Try eliminating one unknown.",
+      "Add the two equations as written.",
+      "The y terms cancel and the left side becomes 2x."
+    ],
+    "solution": [
+      "Adding yields 2x = 11 + 4 = 15.",
+      "Double both sides to obtain 4x = 30."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "28",
+      "32",
+      "30",
+      "34"
+    ]
+  },
+  {
+    "id": "medium-total-4",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Algebra",
+    "type": "choice",
+    "question": "If x + y = 12 and x − y = 5, what is 4x?",
+    "answer": "34",
+    "hints": [
+      "Try eliminating one unknown.",
+      "Add the two equations as written.",
+      "The y terms cancel and the left side becomes 2x."
+    ],
+    "solution": [
+      "Adding yields 2x = 12 + 5 = 17.",
+      "Double both sides to obtain 4x = 34."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "38",
+      "34",
+      "30",
+      "42"
+    ]
+  },
+  {
+    "id": "medium-total-5",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Algebra",
+    "type": "choice",
+    "question": "If x + y = 13 and x − y = 6, what is 4x?",
+    "answer": "38",
+    "hints": [
+      "Try eliminating one unknown.",
+      "Add the two equations as written.",
+      "The y terms cancel and the left side becomes 2x."
+    ],
+    "solution": [
+      "Adding yields 2x = 13 + 6 = 19.",
+      "Double both sides to obtain 4x = 38."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "38",
+      "39",
+      "37",
+      "40"
+    ]
+  },
+  {
+    "id": "medium-units-1",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Patterns",
+    "type": "number",
+    "question": "What is the units digit of 2 raised to the power 15?",
+    "answer": "8",
+    "hints": [
+      "Only keep the last digit at each doubling.",
+      "Write the units digits of the first five positive powers.",
+      "The four-digit cycle is 2, 4, 8, 6."
+    ],
+    "solution": [
+      "Doubling 6 ends in 2, so the cycle repeats. Dividing 15 by 4 leaves 3.",
+      "Use position 3 in the cycle. The units digit is 8."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-units-2",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Patterns",
+    "type": "number",
+    "question": "What is the units digit of 2 raised to the power 18?",
+    "answer": "4",
+    "hints": [
+      "Only keep the last digit at each doubling.",
+      "Write the units digits of the first five positive powers.",
+      "The four-digit cycle is 2, 4, 8, 6."
+    ],
+    "solution": [
+      "Doubling 6 ends in 2, so the cycle repeats. Dividing 18 by 4 leaves 2.",
+      "Use position 2 in the cycle. The units digit is 4."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-units-3",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Patterns",
+    "type": "number",
+    "question": "What is the units digit of 2 raised to the power 21?",
+    "answer": "2",
+    "hints": [
+      "Only keep the last digit at each doubling.",
+      "Write the units digits of the first five positive powers.",
+      "The four-digit cycle is 2, 4, 8, 6."
+    ],
+    "solution": [
+      "Doubling 6 ends in 2, so the cycle repeats. Dividing 21 by 4 leaves 1.",
+      "Use position 1 in the cycle. The units digit is 2."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-units-4",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Patterns",
+    "type": "number",
+    "question": "What is the units digit of 2 raised to the power 24?",
+    "answer": "6",
+    "hints": [
+      "Only keep the last digit at each doubling.",
+      "Write the units digits of the first five positive powers.",
+      "The four-digit cycle is 2, 4, 8, 6."
+    ],
+    "solution": [
+      "Doubling 6 ends in 2, so the cycle repeats. Dividing 24 by 4 leaves 0.",
+      "Use position 4 in the cycle. The units digit is 6."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-units-5",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Patterns",
+    "type": "number",
+    "question": "What is the units digit of 2 raised to the power 27?",
+    "answer": "8",
+    "hints": [
+      "Only keep the last digit at each doubling.",
+      "Write the units digits of the first five positive powers.",
+      "The four-digit cycle is 2, 4, 8, 6."
+    ],
+    "solution": [
+      "Doubling 6 ends in 2, so the cycle repeats. Dividing 27 by 4 leaves 3.",
+      "Use position 3 in the cycle. The units digit is 8."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-mix-1",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Fractions",
+    "type": "graphic",
+    "question": "Shade three quarters of the 12 tiles, then unshade one third of the shaded tiles. Show the final amount.",
+    "answer": "6",
+    "hints": [
+      "Apply the fractions in order.",
+      "Use four equal rows for the first step.",
+      "Three rows start shaded, then one of those rows loses its color."
+    ],
+    "solution": [
+      "Initially 3 × 3 = 9 tiles are shaded. One third of 9 is 3.",
+      "Remove those 3 tiles. 9 − 3 = 6 remain shaded."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 4,
+      "cols": 3
+    },
+    "alternative": "Multiply 3/4 by the fraction kept, 2/3, to get 1/2 of the grid.",
+    "choices": []
+  },
+  {
+    "id": "medium-mix-2",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Fractions",
+    "type": "graphic",
+    "question": "Shade three quarters of the 16 tiles, then unshade one third of the shaded tiles. Show the final amount.",
+    "answer": "8",
+    "hints": [
+      "Apply the fractions in order.",
+      "Use four equal rows for the first step.",
+      "Three rows start shaded, then one of those rows loses its color."
+    ],
+    "solution": [
+      "Initially 3 × 4 = 12 tiles are shaded. One third of 12 is 4.",
+      "Remove those 4 tiles. 12 − 4 = 8 remain shaded."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 4,
+      "cols": 4
+    },
+    "alternative": "Multiply 3/4 by the fraction kept, 2/3, to get 1/2 of the grid.",
+    "choices": []
+  },
+  {
+    "id": "medium-mix-3",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Fractions",
+    "type": "graphic",
+    "question": "Shade three quarters of the 20 tiles, then unshade one third of the shaded tiles. Show the final amount.",
+    "answer": "10",
+    "hints": [
+      "Apply the fractions in order.",
+      "Use four equal rows for the first step.",
+      "Three rows start shaded, then one of those rows loses its color."
+    ],
+    "solution": [
+      "Initially 3 × 5 = 15 tiles are shaded. One third of 15 is 5.",
+      "Remove those 5 tiles. 15 − 5 = 10 remain shaded."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 4,
+      "cols": 5
+    },
+    "alternative": "Multiply 3/4 by the fraction kept, 2/3, to get 1/2 of the grid.",
+    "choices": []
+  },
+  {
+    "id": "medium-mix-4",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Fractions",
+    "type": "graphic",
+    "question": "Shade three quarters of the 24 tiles, then unshade one third of the shaded tiles. Show the final amount.",
+    "answer": "12",
+    "hints": [
+      "Apply the fractions in order.",
+      "Use four equal rows for the first step.",
+      "Three rows start shaded, then one of those rows loses its color."
+    ],
+    "solution": [
+      "Initially 3 × 6 = 18 tiles are shaded. One third of 18 is 6.",
+      "Remove those 6 tiles. 18 − 6 = 12 remain shaded."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 4,
+      "cols": 6
+    },
+    "alternative": "Multiply 3/4 by the fraction kept, 2/3, to get 1/2 of the grid.",
+    "choices": []
+  },
+  {
+    "id": "medium-mix-5",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Fractions",
+    "type": "graphic",
+    "question": "Shade three quarters of the 28 tiles, then unshade one third of the shaded tiles. Show the final amount.",
+    "answer": "14",
+    "hints": [
+      "Apply the fractions in order.",
+      "Use four equal rows for the first step.",
+      "Three rows start shaded, then one of those rows loses its color."
+    ],
+    "solution": [
+      "Initially 3 × 7 = 21 tiles are shaded. One third of 21 is 7.",
+      "Remove those 7 tiles. 21 − 7 = 14 remain shaded."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 4,
+      "cols": 7
+    },
+    "alternative": "Multiply 3/4 by the fraction kept, 2/3, to get 1/2 of the grid.",
+    "choices": []
+  },
+  {
+    "id": "medium-three-1",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Counting",
+    "type": "choice",
+    "question": "How many groups of three students can be chosen from 4 students if the order does not matter?",
+    "answer": "4",
+    "hints": [
+      "Count ordered selections first.",
+      "Reduce the number of choices after each pick.",
+      "Every group of 3 appears in 3 × 2 × 1 orders."
+    ],
+    "solution": [
+      "There are 4 × 3 × 2 = 24 ordered selections.",
+      "Divide by 6 to count each group once. The answer is 4."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "4",
+      "5",
+      "3",
+      "6"
+    ]
+  },
+  {
+    "id": "medium-three-2",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Counting",
+    "type": "choice",
+    "question": "How many groups of three students can be chosen from 5 students if the order does not matter?",
+    "answer": "10",
+    "hints": [
+      "Count ordered selections first.",
+      "Reduce the number of choices after each pick.",
+      "Every group of 3 appears in 3 × 2 × 1 orders."
+    ],
+    "solution": [
+      "There are 5 × 4 × 3 = 60 ordered selections.",
+      "Divide by 6 to count each group once. The answer is 10."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "12",
+      "11",
+      "9",
+      "10"
+    ]
+  },
+  {
+    "id": "medium-three-3",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Counting",
+    "type": "choice",
+    "question": "How many groups of three students can be chosen from 6 students if the order does not matter?",
+    "answer": "20",
+    "hints": [
+      "Count ordered selections first.",
+      "Reduce the number of choices after each pick.",
+      "Every group of 3 appears in 3 × 2 × 1 orders."
+    ],
+    "solution": [
+      "There are 6 × 5 × 4 = 120 ordered selections.",
+      "Divide by 6 to count each group once. The answer is 20."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "18",
+      "22",
+      "20",
+      "24"
+    ]
+  },
+  {
+    "id": "medium-three-4",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Counting",
+    "type": "choice",
+    "question": "How many groups of three students can be chosen from 7 students if the order does not matter?",
+    "answer": "35",
+    "hints": [
+      "Count ordered selections first.",
+      "Reduce the number of choices after each pick.",
+      "Every group of 3 appears in 3 × 2 × 1 orders."
+    ],
+    "solution": [
+      "There are 7 × 6 × 5 = 210 ordered selections.",
+      "Divide by 6 to count each group once. The answer is 35."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "38",
+      "35",
+      "32",
+      "41"
+    ]
+  },
+  {
+    "id": "medium-three-5",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Counting",
+    "type": "choice",
+    "question": "How many groups of three students can be chosen from 8 students if the order does not matter?",
+    "answer": "56",
+    "hints": [
+      "Count ordered selections first.",
+      "Reduce the number of choices after each pick.",
+      "Every group of 3 appears in 3 × 2 × 1 orders."
+    ],
+    "solution": [
+      "There are 8 × 7 × 6 = 336 ordered selections.",
+      "Divide by 6 to count each group once. The answer is 56."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "56",
+      "58",
+      "54",
+      "60"
+    ]
+  },
+  {
+    "id": "medium-ratio-1",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Ratios",
+    "type": "number",
+    "question": "A jar has red and blue beads in the ratio 2 to 3. After adding 4 red beads, the counts are equal. How many beads were there originally?",
+    "answer": "20",
+    "hints": [
+      "The added beads fill the gap between colors.",
+      "Compare 2 parts with 3 parts.",
+      "The difference of one part represents 4 beads."
+    ],
+    "solution": [
+      "Originally there were 2 + 3 = 5 equal parts. One part is 4 beads.",
+      "The original total is 5 × 4 = 20 beads."
+    ],
+    "visual": {
+      "kind": "ratio",
+      "a": 2,
+      "b": 3,
+      "colors": [
+        "red",
+        "blue"
+      ]
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-ratio-2",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Ratios",
+    "type": "number",
+    "question": "A jar has red and blue beads in the ratio 2 to 3. After adding 5 red beads, the counts are equal. How many beads were there originally?",
+    "answer": "25",
+    "hints": [
+      "The added beads fill the gap between colors.",
+      "Compare 2 parts with 3 parts.",
+      "The difference of one part represents 5 beads."
+    ],
+    "solution": [
+      "Originally there were 2 + 3 = 5 equal parts. One part is 5 beads.",
+      "The original total is 5 × 5 = 25 beads."
+    ],
+    "visual": {
+      "kind": "ratio",
+      "a": 2,
+      "b": 3,
+      "colors": [
+        "red",
+        "blue"
+      ]
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-ratio-3",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Ratios",
+    "type": "number",
+    "question": "A jar has red and blue beads in the ratio 2 to 3. After adding 6 red beads, the counts are equal. How many beads were there originally?",
+    "answer": "30",
+    "hints": [
+      "The added beads fill the gap between colors.",
+      "Compare 2 parts with 3 parts.",
+      "The difference of one part represents 6 beads."
+    ],
+    "solution": [
+      "Originally there were 2 + 3 = 5 equal parts. One part is 6 beads.",
+      "The original total is 5 × 6 = 30 beads."
+    ],
+    "visual": {
+      "kind": "ratio",
+      "a": 2,
+      "b": 3,
+      "colors": [
+        "red",
+        "blue"
+      ]
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-ratio-4",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Ratios",
+    "type": "number",
+    "question": "A jar has red and blue beads in the ratio 2 to 3. After adding 7 red beads, the counts are equal. How many beads were there originally?",
+    "answer": "35",
+    "hints": [
+      "The added beads fill the gap between colors.",
+      "Compare 2 parts with 3 parts.",
+      "The difference of one part represents 7 beads."
+    ],
+    "solution": [
+      "Originally there were 2 + 3 = 5 equal parts. One part is 7 beads.",
+      "The original total is 5 × 7 = 35 beads."
+    ],
+    "visual": {
+      "kind": "ratio",
+      "a": 2,
+      "b": 3,
+      "colors": [
+        "red",
+        "blue"
+      ]
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-ratio-5",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Ratios",
+    "type": "number",
+    "question": "A jar has red and blue beads in the ratio 2 to 3. After adding 8 red beads, the counts are equal. How many beads were there originally?",
+    "answer": "40",
+    "hints": [
+      "The added beads fill the gap between colors.",
+      "Compare 2 parts with 3 parts.",
+      "The difference of one part represents 8 beads."
+    ],
+    "solution": [
+      "Originally there were 2 + 3 = 5 equal parts. One part is 8 beads.",
+      "The original total is 5 × 8 = 40 beads."
+    ],
+    "visual": {
+      "kind": "ratio",
+      "a": 2,
+      "b": 3,
+      "colors": [
+        "red",
+        "blue"
+      ]
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-mean-1",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Statistics",
+    "type": "graphic",
+    "question": "Four scores average 5. Three scores are 1, 6 and 7. Mark the missing score.",
+    "answer": "6",
+    "hints": [
+      "Translate the mean into a total.",
+      "Multiply the mean by 4.",
+      "The three known scores add up to 14."
+    ],
+    "solution": [
+      "All four scores must add to 4 × 5 = 20.",
+      "The missing score is 20 − 14 = 6."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 1,
+      "end": 9,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-mean-2",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Statistics",
+    "type": "graphic",
+    "question": "Four scores average 6. Three scores are 2, 7 and 8. Mark the missing score.",
+    "answer": "7",
+    "hints": [
+      "Translate the mean into a total.",
+      "Multiply the mean by 4.",
+      "The three known scores add up to 17."
+    ],
+    "solution": [
+      "All four scores must add to 4 × 6 = 24.",
+      "The missing score is 24 − 17 = 7."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 2,
+      "end": 10,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-mean-3",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Statistics",
+    "type": "graphic",
+    "question": "Four scores average 7. Three scores are 3, 8 and 9. Mark the missing score.",
+    "answer": "8",
+    "hints": [
+      "Translate the mean into a total.",
+      "Multiply the mean by 4.",
+      "The three known scores add up to 20."
+    ],
+    "solution": [
+      "All four scores must add to 4 × 7 = 28.",
+      "The missing score is 28 − 20 = 8."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 3,
+      "end": 11,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-mean-4",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Statistics",
+    "type": "graphic",
+    "question": "Four scores average 8. Three scores are 4, 9 and 10. Mark the missing score.",
+    "answer": "9",
+    "hints": [
+      "Translate the mean into a total.",
+      "Multiply the mean by 4.",
+      "The three known scores add up to 23."
+    ],
+    "solution": [
+      "All four scores must add to 4 × 8 = 32.",
+      "The missing score is 32 − 23 = 9."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 4,
+      "end": 12,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-mean-5",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Statistics",
+    "type": "graphic",
+    "question": "Four scores average 9. Three scores are 5, 10 and 11. Mark the missing score.",
+    "answer": "10",
+    "hints": [
+      "Translate the mean into a total.",
+      "Multiply the mean by 4.",
+      "The three known scores add up to 26."
+    ],
+    "solution": [
+      "All four scores must add to 4 × 9 = 36.",
+      "The missing score is 36 − 26 = 10."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 5,
+      "end": 13,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-sums-1",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Probability",
+    "type": "number",
+    "question": "What is the probability that two fair six-sided dice total 7?",
+    "answer": "1/6",
+    "hints": [
+      "Treat the dice as distinct.",
+      "There are 6 × 6 equally likely ordered pairs.",
+      "The first die must show at least 1 for the second to be at most 6."
+    ],
+    "solution": [
+      "A first roll from 1 to 6 leaves exactly one partner. That gives 6 pairs.",
+      "Divide by 36 equally likely outcomes. The probability is 1/6."
+    ],
+    "visual": {
+      "kind": "dice",
+      "test": "sum",
+      "value": 7
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-sums-2",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Probability",
+    "type": "number",
+    "question": "What is the probability that two fair six-sided dice total 8?",
+    "answer": "5/36",
+    "hints": [
+      "Treat the dice as distinct.",
+      "There are 6 × 6 equally likely ordered pairs.",
+      "The first die must show at least 2 for the second to be at most 6."
+    ],
+    "solution": [
+      "A first roll from 2 to 6 leaves exactly one partner. That gives 5 pairs.",
+      "Divide by 36 equally likely outcomes. The probability is 5/36."
+    ],
+    "visual": {
+      "kind": "dice",
+      "test": "sum",
+      "value": 8
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-sums-3",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Probability",
+    "type": "number",
+    "question": "What is the probability that two fair six-sided dice total 9?",
+    "answer": "1/9",
+    "hints": [
+      "Treat the dice as distinct.",
+      "There are 6 × 6 equally likely ordered pairs.",
+      "The first die must show at least 3 for the second to be at most 6."
+    ],
+    "solution": [
+      "A first roll from 3 to 6 leaves exactly one partner. That gives 4 pairs.",
+      "Divide by 36 equally likely outcomes. The probability is 1/9."
+    ],
+    "visual": {
+      "kind": "dice",
+      "test": "sum",
+      "value": 9
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-sums-4",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Probability",
+    "type": "number",
+    "question": "What is the probability that two fair six-sided dice total 10?",
+    "answer": "1/12",
+    "hints": [
+      "Treat the dice as distinct.",
+      "There are 6 × 6 equally likely ordered pairs.",
+      "The first die must show at least 4 for the second to be at most 6."
+    ],
+    "solution": [
+      "A first roll from 4 to 6 leaves exactly one partner. That gives 3 pairs.",
+      "Divide by 36 equally likely outcomes. The probability is 1/12."
+    ],
+    "visual": {
+      "kind": "dice",
+      "test": "sum",
+      "value": 10
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-sums-5",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Probability",
+    "type": "number",
+    "question": "What is the probability that two fair six-sided dice total 11?",
+    "answer": "1/18",
+    "hints": [
+      "Treat the dice as distinct.",
+      "There are 6 × 6 equally likely ordered pairs.",
+      "The first die must show at least 5 for the second to be at most 6."
+    ],
+    "solution": [
+      "A first roll from 5 to 6 leaves exactly one partner. That gives 2 pairs.",
+      "Divide by 36 equally likely outcomes. The probability is 1/18."
+    ],
+    "visual": {
+      "kind": "dice",
+      "test": "sum",
+      "value": 11
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-frame-1",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Geometry",
+    "type": "choice",
+    "question": "A 9 by 6 photo includes an inside border 1 unit wide on every edge. What is the border area in square units?",
+    "answer": "26",
+    "hints": [
+      "Remove the unbordered rectangle from the whole.",
+      "The border cuts into both ends of each dimension.",
+      "The inside rectangle measures 7 by 4."
+    ],
+    "solution": [
+      "The outer area is 54. The inner area is 28.",
+      "Their difference is 26 square units."
+    ],
+    "visual": {
+      "kind": "rect",
+      "width": 9,
+      "height": 6,
+      "inset": 1
+    },
+    "alternative": "",
+    "choices": [
+      "26",
+      "28",
+      "24",
+      "30"
+    ]
+  },
+  {
+    "id": "medium-frame-2",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Geometry",
+    "type": "choice",
+    "question": "A 10 by 7 photo includes an inside border 2 units wide on every edge. What is the border area in square units?",
+    "answer": "52",
+    "hints": [
+      "Remove the unbordered rectangle from the whole.",
+      "The border cuts into both ends of each dimension.",
+      "The inside rectangle measures 6 by 3."
+    ],
+    "solution": [
+      "The outer area is 70. The inner area is 18.",
+      "Their difference is 52 square units."
+    ],
+    "visual": {
+      "kind": "rect",
+      "width": 10,
+      "height": 7,
+      "inset": 2
+    },
+    "alternative": "",
+    "choices": [
+      "58",
+      "55",
+      "49",
+      "52"
+    ]
+  },
+  {
+    "id": "medium-frame-3",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Geometry",
+    "type": "choice",
+    "question": "A 11 by 8 photo includes an inside border 1 unit wide on every edge. What is the border area in square units?",
+    "answer": "34",
+    "hints": [
+      "Remove the unbordered rectangle from the whole.",
+      "The border cuts into both ends of each dimension.",
+      "The inside rectangle measures 9 by 6."
+    ],
+    "solution": [
+      "The outer area is 88. The inner area is 54.",
+      "Their difference is 34 square units."
+    ],
+    "visual": {
+      "kind": "rect",
+      "width": 11,
+      "height": 8,
+      "inset": 1
+    },
+    "alternative": "",
+    "choices": [
+      "32",
+      "36",
+      "34",
+      "38"
+    ]
+  },
+  {
+    "id": "medium-frame-4",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Geometry",
+    "type": "choice",
+    "question": "A 12 by 9 photo includes an inside border 2 units wide on every edge. What is the border area in square units?",
+    "answer": "68",
+    "hints": [
+      "Remove the unbordered rectangle from the whole.",
+      "The border cuts into both ends of each dimension.",
+      "The inside rectangle measures 8 by 5."
+    ],
+    "solution": [
+      "The outer area is 108. The inner area is 40.",
+      "Their difference is 68 square units."
+    ],
+    "visual": {
+      "kind": "rect",
+      "width": 12,
+      "height": 9,
+      "inset": 2
+    },
+    "alternative": "",
+    "choices": [
+      "75",
+      "68",
+      "61",
+      "82"
+    ]
+  },
+  {
+    "id": "medium-frame-5",
+    "difficulty": "medium",
+    "rank": 3,
+    "category": "Geometry",
+    "type": "choice",
+    "question": "A 13 by 10 photo includes an inside border 1 unit wide on every edge. What is the border area in square units?",
+    "answer": "42",
+    "hints": [
+      "Remove the unbordered rectangle from the whole.",
+      "The border cuts into both ends of each dimension.",
+      "The inside rectangle measures 11 by 8."
+    ],
+    "solution": [
+      "The outer area is 130. The inner area is 88.",
+      "Their difference is 42 square units."
+    ],
+    "visual": {
+      "kind": "rect",
+      "width": 13,
+      "height": 10,
+      "inset": 1
+    },
+    "alternative": "",
+    "choices": [
+      "42",
+      "47",
+      "37",
+      "52"
+    ]
+  },
+  {
+    "id": "medium-divisors-1",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Number theory",
+    "type": "number",
+    "question": "How many positive divisors does 36 have, including 1 and itself?",
+    "answer": "9",
+    "hints": [
+      "Factor the number into primes.",
+      "Choose an exponent for each prime independently.",
+      "The factorization is 2^2 × 3²."
+    ],
+    "solution": [
+      "A divisor can use 0 through 2 twos and 0 through 2 threes.",
+      "That makes 3 × 3 = 9 choices, including zero of both primes."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-divisors-2",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Number theory",
+    "type": "number",
+    "question": "How many positive divisors does 72 have, including 1 and itself?",
+    "answer": "12",
+    "hints": [
+      "Factor the number into primes.",
+      "Choose an exponent for each prime independently.",
+      "The factorization is 2^3 × 3²."
+    ],
+    "solution": [
+      "A divisor can use 0 through 3 twos and 0 through 2 threes.",
+      "That makes 4 × 3 = 12 choices, including zero of both primes."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-divisors-3",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Number theory",
+    "type": "number",
+    "question": "How many positive divisors does 144 have, including 1 and itself?",
+    "answer": "15",
+    "hints": [
+      "Factor the number into primes.",
+      "Choose an exponent for each prime independently.",
+      "The factorization is 2^4 × 3²."
+    ],
+    "solution": [
+      "A divisor can use 0 through 4 twos and 0 through 2 threes.",
+      "That makes 5 × 3 = 15 choices, including zero of both primes."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-divisors-4",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Number theory",
+    "type": "number",
+    "question": "How many positive divisors does 288 have, including 1 and itself?",
+    "answer": "18",
+    "hints": [
+      "Factor the number into primes.",
+      "Choose an exponent for each prime independently.",
+      "The factorization is 2^5 × 3²."
+    ],
+    "solution": [
+      "A divisor can use 0 through 5 twos and 0 through 2 threes.",
+      "That makes 6 × 3 = 18 choices, including zero of both primes."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-divisors-5",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Number theory",
+    "type": "number",
+    "question": "How many positive divisors does 576 have, including 1 and itself?",
+    "answer": "21",
+    "hints": [
+      "Factor the number into primes.",
+      "Choose an exponent for each prime independently.",
+      "The factorization is 2^6 × 3²."
+    ],
+    "solution": [
+      "A divisor can use 0 through 6 twos and 0 through 2 threes.",
+      "That makes 7 × 3 = 21 choices, including zero of both primes."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-direction-1",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "Turn A (1, 4) clockwise by 90° around the star at (3, 3). Mark its image.",
+    "answer": "(4, 5)",
+    "hints": [
+      "Measure displacements from the star.",
+      "A rightward step becomes a downward step, and up becomes right.",
+      "The displacement (u, v) becomes (v, −u)."
+    ],
+    "solution": [
+      "Subtract the center to get (-2, 1). Rotate to (1, 2).",
+      "Add the center back to obtain (4, 5)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          1,
+          4
+        ]
+      ],
+      "size": 6,
+      "pivot": [
+        3,
+        3
+      ],
+      "rotation": 90
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-direction-2",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "Turn A (2, 5) clockwise by 90° around the star at (3, 3). Mark its image.",
+    "answer": "(5, 4)",
+    "hints": [
+      "Measure displacements from the star.",
+      "A rightward step becomes a downward step, and up becomes right.",
+      "The displacement (u, v) becomes (v, −u)."
+    ],
+    "solution": [
+      "Subtract the center to get (-1, 2). Rotate to (2, 1).",
+      "Add the center back to obtain (5, 4)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          2,
+          5
+        ]
+      ],
+      "size": 6,
+      "pivot": [
+        3,
+        3
+      ],
+      "rotation": 90
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-direction-3",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "Turn A (3, 1) clockwise by 90° around the star at (3, 3). Mark its image.",
+    "answer": "(1, 3)",
+    "hints": [
+      "Measure displacements from the star.",
+      "A rightward step becomes a downward step, and up becomes right.",
+      "The displacement (u, v) becomes (v, −u)."
+    ],
+    "solution": [
+      "Subtract the center to get (0, -2). Rotate to (-2, 0).",
+      "Add the center back to obtain (1, 3)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          3,
+          1
+        ]
+      ],
+      "size": 6,
+      "pivot": [
+        3,
+        3
+      ],
+      "rotation": 90
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-direction-4",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "Turn A (4, 1) clockwise by 90° around the star at (3, 3). Mark its image.",
+    "answer": "(1, 2)",
+    "hints": [
+      "Measure displacements from the star.",
+      "A rightward step becomes a downward step, and up becomes right.",
+      "The displacement (u, v) becomes (v, −u)."
+    ],
+    "solution": [
+      "Subtract the center to get (1, -2). Rotate to (-2, -1).",
+      "Add the center back to obtain (1, 2)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          4,
+          1
+        ]
+      ],
+      "size": 6,
+      "pivot": [
+        3,
+        3
+      ],
+      "rotation": 90
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-direction-5",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "Turn A (5, 2) clockwise by 90° around the star at (3, 3). Mark its image.",
+    "answer": "(2, 1)",
+    "hints": [
+      "Measure displacements from the star.",
+      "A rightward step becomes a downward step, and up becomes right.",
+      "The displacement (u, v) becomes (v, −u)."
+    ],
+    "solution": [
+      "Subtract the center to get (2, -1). Rotate to (-1, -2).",
+      "Add the center back to obtain (2, 1)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          5,
+          2
+        ]
+      ],
+      "size": 6,
+      "pivot": [
+        3,
+        3
+      ],
+      "rotation": 90
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-work-1",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Time & work",
+    "type": "choice",
+    "question": "One tap fills a pool in 6 hours, another in 12 hours. How many hours do they take together at constant rates?",
+    "answer": "4",
+    "hints": [
+      "Add rates instead of times.",
+      "Use the slower tap’s time as a common denominator.",
+      "The faster tap fills twice as much each hour."
+    ],
+    "solution": [
+      "Together the taps fill 2/12 + 1/12 = 3/12 of the pool per hour.",
+      "One pool takes 12 ÷ 3 = 4 hours."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "4",
+      "5",
+      "3",
+      "6"
+    ]
+  },
+  {
+    "id": "medium-work-2",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Time & work",
+    "type": "choice",
+    "question": "One tap fills a pool in 9 hours, another in 18 hours. How many hours do they take together at constant rates?",
+    "answer": "6",
+    "hints": [
+      "Add rates instead of times.",
+      "Use the slower tap’s time as a common denominator.",
+      "The faster tap fills twice as much each hour."
+    ],
+    "solution": [
+      "Together the taps fill 2/18 + 1/18 = 3/18 of the pool per hour.",
+      "One pool takes 18 ÷ 3 = 6 hours."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "8",
+      "7",
+      "5",
+      "6"
+    ]
+  },
+  {
+    "id": "medium-work-3",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Time & work",
+    "type": "choice",
+    "question": "One tap fills a pool in 12 hours, another in 24 hours. How many hours do they take together at constant rates?",
+    "answer": "8",
+    "hints": [
+      "Add rates instead of times.",
+      "Use the slower tap’s time as a common denominator.",
+      "The faster tap fills twice as much each hour."
+    ],
+    "solution": [
+      "Together the taps fill 2/24 + 1/24 = 3/24 of the pool per hour.",
+      "One pool takes 24 ÷ 3 = 8 hours."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "7",
+      "9",
+      "8",
+      "10"
+    ]
+  },
+  {
+    "id": "medium-work-4",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Time & work",
+    "type": "choice",
+    "question": "One tap fills a pool in 15 hours, another in 30 hours. How many hours do they take together at constant rates?",
+    "answer": "10",
+    "hints": [
+      "Add rates instead of times.",
+      "Use the slower tap’s time as a common denominator.",
+      "The faster tap fills twice as much each hour."
+    ],
+    "solution": [
+      "Together the taps fill 2/30 + 1/30 = 3/30 of the pool per hour.",
+      "One pool takes 30 ÷ 3 = 10 hours."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "11",
+      "10",
+      "9",
+      "12"
+    ]
+  },
+  {
+    "id": "medium-work-5",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Time & work",
+    "type": "choice",
+    "question": "One tap fills a pool in 18 hours, another in 36 hours. How many hours do they take together at constant rates?",
+    "answer": "12",
+    "hints": [
+      "Add rates instead of times.",
+      "Use the slower tap’s time as a common denominator.",
+      "The faster tap fills twice as much each hour."
+    ],
+    "solution": [
+      "Together the taps fill 2/36 + 1/36 = 3/36 of the pool per hour.",
+      "One pool takes 36 ÷ 3 = 12 hours."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "12",
+      "13",
+      "11",
+      "14"
+    ]
+  },
+  {
+    "id": "medium-product-1",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Algebra",
+    "type": "number",
+    "question": "Two numbers sum to 6 and have product 8. What is the sum of their squares?",
+    "answer": "20",
+    "hints": [
+      "Expand the square of a sum.",
+      "Compare (x + y)² with x² + y².",
+      "The extra cross term is 2xy = 16."
+    ],
+    "solution": [
+      "The square of the sum is 6² = 36. It includes 2xy.",
+      "Subtract twice the product to get 36 − 16 = 20."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "The numbers are 4 and 2. Squaring and adding gives the same result.",
+    "choices": []
+  },
+  {
+    "id": "medium-product-2",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Algebra",
+    "type": "number",
+    "question": "Two numbers sum to 8 and have product 15. What is the sum of their squares?",
+    "answer": "34",
+    "hints": [
+      "Expand the square of a sum.",
+      "Compare (x + y)² with x² + y².",
+      "The extra cross term is 2xy = 30."
+    ],
+    "solution": [
+      "The square of the sum is 8² = 64. It includes 2xy.",
+      "Subtract twice the product to get 64 − 30 = 34."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "The numbers are 5 and 3. Squaring and adding gives the same result.",
+    "choices": []
+  },
+  {
+    "id": "medium-product-3",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Algebra",
+    "type": "number",
+    "question": "Two numbers sum to 10 and have product 24. What is the sum of their squares?",
+    "answer": "52",
+    "hints": [
+      "Expand the square of a sum.",
+      "Compare (x + y)² with x² + y².",
+      "The extra cross term is 2xy = 48."
+    ],
+    "solution": [
+      "The square of the sum is 10² = 100. It includes 2xy.",
+      "Subtract twice the product to get 100 − 48 = 52."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "The numbers are 6 and 4. Squaring and adding gives the same result.",
+    "choices": []
+  },
+  {
+    "id": "medium-product-4",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Algebra",
+    "type": "number",
+    "question": "Two numbers sum to 12 and have product 35. What is the sum of their squares?",
+    "answer": "74",
+    "hints": [
+      "Expand the square of a sum.",
+      "Compare (x + y)² with x² + y².",
+      "The extra cross term is 2xy = 70."
+    ],
+    "solution": [
+      "The square of the sum is 12² = 144. It includes 2xy.",
+      "Subtract twice the product to get 144 − 70 = 74."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "The numbers are 7 and 5. Squaring and adding gives the same result.",
+    "choices": []
+  },
+  {
+    "id": "medium-product-5",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Algebra",
+    "type": "number",
+    "question": "Two numbers sum to 14 and have product 48. What is the sum of their squares?",
+    "answer": "100",
+    "hints": [
+      "Expand the square of a sum.",
+      "Compare (x + y)² with x² + y².",
+      "The extra cross term is 2xy = 96."
+    ],
+    "solution": [
+      "The square of the sum is 14² = 196. It includes 2xy.",
+      "Subtract twice the product to get 196 − 96 = 100."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "The numbers are 8 and 6. Squaring and adding gives the same result.",
+    "choices": []
+  },
+  {
+    "id": "medium-tiles-1",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Counting",
+    "type": "choice",
+    "question": "How many rectangles, including squares, have sides on the lines of a 2 by 3 grid?",
+    "answer": "18",
+    "hints": [
+      "A rectangle is fixed by four boundary lines.",
+      "Choose two horizontal lines and two vertical lines.",
+      "There are 3 horizontal lines and 4 vertical lines."
+    ],
+    "solution": [
+      "Choose the two horizontal boundaries in 3 ways. There are 4 × 3 ÷ 2 = 6 vertical pairs.",
+      "Multiply the independent choices. 3 × 6 = 18 rectangles."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 2,
+      "cols": 3
+    },
+    "alternative": "",
+    "choices": [
+      "18",
+      "19",
+      "17",
+      "20"
+    ]
+  },
+  {
+    "id": "medium-tiles-2",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Counting",
+    "type": "choice",
+    "question": "How many rectangles, including squares, have sides on the lines of a 2 by 4 grid?",
+    "answer": "30",
+    "hints": [
+      "A rectangle is fixed by four boundary lines.",
+      "Choose two horizontal lines and two vertical lines.",
+      "There are 3 horizontal lines and 5 vertical lines."
+    ],
+    "solution": [
+      "Choose the two horizontal boundaries in 3 ways. There are 5 × 4 ÷ 2 = 10 vertical pairs.",
+      "Multiply the independent choices. 3 × 10 = 30 rectangles."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 2,
+      "cols": 4
+    },
+    "alternative": "",
+    "choices": [
+      "32",
+      "31",
+      "29",
+      "30"
+    ]
+  },
+  {
+    "id": "medium-tiles-3",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Counting",
+    "type": "choice",
+    "question": "How many rectangles, including squares, have sides on the lines of a 2 by 5 grid?",
+    "answer": "45",
+    "hints": [
+      "A rectangle is fixed by four boundary lines.",
+      "Choose two horizontal lines and two vertical lines.",
+      "There are 3 horizontal lines and 6 vertical lines."
+    ],
+    "solution": [
+      "Choose the two horizontal boundaries in 3 ways. There are 6 × 5 ÷ 2 = 15 vertical pairs.",
+      "Multiply the independent choices. 3 × 15 = 45 rectangles."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 2,
+      "cols": 5
+    },
+    "alternative": "",
+    "choices": [
+      "42",
+      "48",
+      "45",
+      "51"
+    ]
+  },
+  {
+    "id": "medium-tiles-4",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Counting",
+    "type": "choice",
+    "question": "How many rectangles, including squares, have sides on the lines of a 2 by 6 grid?",
+    "answer": "63",
+    "hints": [
+      "A rectangle is fixed by four boundary lines.",
+      "Choose two horizontal lines and two vertical lines.",
+      "There are 3 horizontal lines and 7 vertical lines."
+    ],
+    "solution": [
+      "Choose the two horizontal boundaries in 3 ways. There are 7 × 6 ÷ 2 = 21 vertical pairs.",
+      "Multiply the independent choices. 3 × 21 = 63 rectangles."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 2,
+      "cols": 6
+    },
+    "alternative": "",
+    "choices": [
+      "67",
+      "63",
+      "59",
+      "71"
+    ]
+  },
+  {
+    "id": "medium-tiles-5",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Counting",
+    "type": "choice",
+    "question": "How many rectangles, including squares, have sides on the lines of a 2 by 7 grid?",
+    "answer": "84",
+    "hints": [
+      "A rectangle is fixed by four boundary lines.",
+      "Choose two horizontal lines and two vertical lines.",
+      "There are 3 horizontal lines and 8 vertical lines."
+    ],
+    "solution": [
+      "Choose the two horizontal boundaries in 3 ways. There are 8 × 7 ÷ 2 = 28 vertical pairs.",
+      "Multiply the independent choices. 3 × 28 = 84 rectangles."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 2,
+      "cols": 7
+    },
+    "alternative": "",
+    "choices": [
+      "84",
+      "89",
+      "79",
+      "94"
+    ]
+  },
+  {
+    "id": "medium-abs-1",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Logic",
+    "type": "graphic",
+    "question": "Two points on the number line are each 2 units from 3. Mark the point farther from zero.",
+    "answer": "5",
+    "hints": [
+      "Distance can be measured in either direction.",
+      "Subtract the distance for one point and add it for the other.",
+      "One candidate is 1. Compare it with the point on the right."
+    ],
+    "solution": [
+      "The two points are 3 − 2 = 1 and 3 + 2 = 5.",
+      "Both are nonnegative. The larger, 5, lies farther from zero."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": -1,
+      "end": 7,
+      "step": 1,
+      "mark": 3
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-abs-2",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Logic",
+    "type": "graphic",
+    "question": "Two points on the number line are each 3 units from 4. Mark the point farther from zero.",
+    "answer": "7",
+    "hints": [
+      "Distance can be measured in either direction.",
+      "Subtract the distance for one point and add it for the other.",
+      "One candidate is 1. Compare it with the point on the right."
+    ],
+    "solution": [
+      "The two points are 4 − 3 = 1 and 4 + 3 = 7.",
+      "Both are nonnegative. The larger, 7, lies farther from zero."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 8,
+      "step": 1,
+      "mark": 4
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-abs-3",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Logic",
+    "type": "graphic",
+    "question": "Two points on the number line are each 4 units from 5. Mark the point farther from zero.",
+    "answer": "9",
+    "hints": [
+      "Distance can be measured in either direction.",
+      "Subtract the distance for one point and add it for the other.",
+      "One candidate is 1. Compare it with the point on the right."
+    ],
+    "solution": [
+      "The two points are 5 − 4 = 1 and 5 + 4 = 9.",
+      "Both are nonnegative. The larger, 9, lies farther from zero."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 1,
+      "end": 9,
+      "step": 1,
+      "mark": 5
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-abs-4",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Logic",
+    "type": "graphic",
+    "question": "Two points on the number line are each 2 units from 6. Mark the point farther from zero.",
+    "answer": "8",
+    "hints": [
+      "Distance can be measured in either direction.",
+      "Subtract the distance for one point and add it for the other.",
+      "One candidate is 4. Compare it with the point on the right."
+    ],
+    "solution": [
+      "The two points are 6 − 2 = 4 and 6 + 2 = 8.",
+      "Both are nonnegative. The larger, 8, lies farther from zero."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 2,
+      "end": 10,
+      "step": 1,
+      "mark": 6
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-abs-5",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Logic",
+    "type": "graphic",
+    "question": "Two points on the number line are each 3 units from 7. Mark the point farther from zero.",
+    "answer": "10",
+    "hints": [
+      "Distance can be measured in either direction.",
+      "Subtract the distance for one point and add it for the other.",
+      "One candidate is 4. Compare it with the point on the right."
+    ],
+    "solution": [
+      "The two points are 7 − 3 = 4 and 7 + 3 = 10.",
+      "Both are nonnegative. The larger, 10, lies farther from zero."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 3,
+      "end": 11,
+      "step": 1,
+      "mark": 7
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-coin-1",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Probability",
+    "type": "number",
+    "question": "A fair coin is tossed 3 times. What is the probability of getting at least one tail?",
+    "answer": "7/8",
+    "hints": [
+      "Count the opposite event.",
+      "To avoid tails, all tosses must be heads.",
+      "There is exactly one all-heads outcome."
+    ],
+    "solution": [
+      "There are 2^3 = 8 equally likely strings, one of which has no tails.",
+      "Remove it to leave 7 good strings. The probability is 7/8."
+    ],
+    "visual": {
+      "kind": "coins",
+      "count": 3,
+      "test": "tail"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-coin-2",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Probability",
+    "type": "number",
+    "question": "A fair coin is tossed 4 times. What is the probability of getting at least one tail?",
+    "answer": "15/16",
+    "hints": [
+      "Count the opposite event.",
+      "To avoid tails, all tosses must be heads.",
+      "There is exactly one all-heads outcome."
+    ],
+    "solution": [
+      "There are 2^4 = 16 equally likely strings, one of which has no tails.",
+      "Remove it to leave 15 good strings. The probability is 15/16."
+    ],
+    "visual": {
+      "kind": "coins",
+      "count": 4,
+      "test": "tail"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-coin-3",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Probability",
+    "type": "number",
+    "question": "A fair coin is tossed 5 times. What is the probability of getting at least one tail?",
+    "answer": "31/32",
+    "hints": [
+      "Count the opposite event.",
+      "To avoid tails, all tosses must be heads.",
+      "There is exactly one all-heads outcome."
+    ],
+    "solution": [
+      "There are 2^5 = 32 equally likely strings, one of which has no tails.",
+      "Remove it to leave 31 good strings. The probability is 31/32."
+    ],
+    "visual": {
+      "kind": "coins",
+      "count": 5,
+      "test": "tail"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-coin-4",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Probability",
+    "type": "number",
+    "question": "A fair coin is tossed 6 times. What is the probability of getting at least one tail?",
+    "answer": "63/64",
+    "hints": [
+      "Count the opposite event.",
+      "To avoid tails, all tosses must be heads.",
+      "There is exactly one all-heads outcome."
+    ],
+    "solution": [
+      "There are 2^6 = 64 equally likely strings, one of which has no tails.",
+      "Remove it to leave 63 good strings. The probability is 63/64."
+    ],
+    "visual": {
+      "kind": "coins",
+      "count": 6,
+      "test": "tail"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-coin-5",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Probability",
+    "type": "number",
+    "question": "A fair coin is tossed 7 times. What is the probability of getting at least one tail?",
+    "answer": "127/128",
+    "hints": [
+      "Count the opposite event.",
+      "To avoid tails, all tosses must be heads.",
+      "There is exactly one all-heads outcome."
+    ],
+    "solution": [
+      "There are 2^7 = 128 equally likely strings, one of which has no tails.",
+      "Remove it to leave 127 good strings. The probability is 127/128."
+    ],
+    "visual": {
+      "kind": "coins",
+      "count": 7,
+      "test": "tail"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-roundtrip-1",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Time & distance",
+    "type": "choice",
+    "question": "A cyclist covers 36 km at 6 km/h and returns along the same route at 9 km/h. What is the average speed for the trip in km/h?",
+    "answer": "36/5",
+    "hints": [
+      "Use total distance divided by total time.",
+      "Find the time for each leg separately.",
+      "The outward leg takes 6 hours and the return takes 4."
+    ],
+    "solution": [
+      "The route totals 72 km. Time is 6 + 4 = 10 hours.",
+      "Average speed is 72 ÷ 10 = 36/5 km/h."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "36/5",
+      "15/2",
+      "6",
+      "9"
+    ]
+  },
+  {
+    "id": "medium-roundtrip-2",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Time & distance",
+    "type": "choice",
+    "question": "A cyclist covers 48 km at 8 km/h and returns along the same route at 12 km/h. What is the average speed for the trip in km/h?",
+    "answer": "48/5",
+    "hints": [
+      "Use total distance divided by total time.",
+      "Find the time for each leg separately.",
+      "The outward leg takes 6 hours and the return takes 4."
+    ],
+    "solution": [
+      "The route totals 96 km. Time is 6 + 4 = 10 hours.",
+      "Average speed is 96 ÷ 10 = 48/5 km/h."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "12",
+      "10",
+      "8",
+      "48/5"
+    ]
+  },
+  {
+    "id": "medium-roundtrip-3",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Time & distance",
+    "type": "choice",
+    "question": "A cyclist covers 60 km at 10 km/h and returns along the same route at 15 km/h. What is the average speed for the trip in km/h?",
+    "answer": "12",
+    "hints": [
+      "Use total distance divided by total time.",
+      "Find the time for each leg separately.",
+      "The outward leg takes 6 hours and the return takes 4."
+    ],
+    "solution": [
+      "The route totals 120 km. Time is 6 + 4 = 10 hours.",
+      "Average speed is 120 ÷ 10 = 12 km/h."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "10",
+      "25/2",
+      "12",
+      "15"
+    ]
+  },
+  {
+    "id": "medium-roundtrip-4",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Time & distance",
+    "type": "choice",
+    "question": "A cyclist covers 72 km at 12 km/h and returns along the same route at 18 km/h. What is the average speed for the trip in km/h?",
+    "answer": "72/5",
+    "hints": [
+      "Use total distance divided by total time.",
+      "Find the time for each leg separately.",
+      "The outward leg takes 6 hours and the return takes 4."
+    ],
+    "solution": [
+      "The route totals 144 km. Time is 6 + 4 = 10 hours.",
+      "Average speed is 144 ÷ 10 = 72/5 km/h."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "15",
+      "72/5",
+      "12",
+      "18"
+    ]
+  },
+  {
+    "id": "medium-roundtrip-5",
+    "difficulty": "medium",
+    "rank": 4,
+    "category": "Time & distance",
+    "type": "choice",
+    "question": "A cyclist covers 84 km at 14 km/h and returns along the same route at 21 km/h. What is the average speed for the trip in km/h?",
+    "answer": "84/5",
+    "hints": [
+      "Use total distance divided by total time.",
+      "Find the time for each leg separately.",
+      "The outward leg takes 6 hours and the return takes 4."
+    ],
+    "solution": [
+      "The route totals 168 km. Time is 6 + 4 = 10 hours.",
+      "Average speed is 168 ÷ 10 = 84/5 km/h."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "84/5",
+      "35/2",
+      "14",
+      "21"
+    ]
+  },
+  {
+    "id": "medium-productend-1",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Number theory",
+    "type": "number",
+    "question": "Multiply all the integers from 1 to 26. How many zeros end the product?",
+    "answer": "6",
+    "hints": [
+      "A trailing zero comes from a factor of 10.",
+      "There are more twos than fives. Count the fives.",
+      "Each multiple of 25 supplies one extra factor of 5."
+    ],
+    "solution": [
+      "The multiples of 5 supply 5 fives. Multiples of 25 supply 1 extra. No factor reaches 125.",
+      "Count one five per multiple of 5 and one extra per multiple of 25. That gives 6 zeros."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-productend-2",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Number theory",
+    "type": "number",
+    "question": "Multiply all the integers from 1 to 32. How many zeros end the product?",
+    "answer": "7",
+    "hints": [
+      "A trailing zero comes from a factor of 10.",
+      "There are more twos than fives. Count the fives.",
+      "Each multiple of 25 supplies one extra factor of 5."
+    ],
+    "solution": [
+      "The multiples of 5 supply 6 fives. Multiples of 25 supply 1 extra. No factor reaches 125.",
+      "Count one five per multiple of 5 and one extra per multiple of 25. That gives 7 zeros."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-productend-3",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Number theory",
+    "type": "number",
+    "question": "Multiply all the integers from 1 to 38. How many zeros end the product?",
+    "answer": "8",
+    "hints": [
+      "A trailing zero comes from a factor of 10.",
+      "There are more twos than fives. Count the fives.",
+      "Each multiple of 25 supplies one extra factor of 5."
+    ],
+    "solution": [
+      "The multiples of 5 supply 7 fives. Multiples of 25 supply 1 extra. No factor reaches 125.",
+      "Count one five per multiple of 5 and one extra per multiple of 25. That gives 8 zeros."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-productend-4",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Number theory",
+    "type": "number",
+    "question": "Multiply all the integers from 1 to 44. How many zeros end the product?",
+    "answer": "9",
+    "hints": [
+      "A trailing zero comes from a factor of 10.",
+      "There are more twos than fives. Count the fives.",
+      "Each multiple of 25 supplies one extra factor of 5."
+    ],
+    "solution": [
+      "The multiples of 5 supply 8 fives. Multiples of 25 supply 1 extra. No factor reaches 125.",
+      "Count one five per multiple of 5 and one extra per multiple of 25. That gives 9 zeros."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-productend-5",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Number theory",
+    "type": "number",
+    "question": "Multiply all the integers from 1 to 50. How many zeros end the product?",
+    "answer": "12",
+    "hints": [
+      "A trailing zero comes from a factor of 10.",
+      "There are more twos than fives. Count the fives.",
+      "Each multiple of 25 supplies one extra factor of 5."
+    ],
+    "solution": [
+      "The multiples of 5 supply 10 fives. Multiples of 25 supply 2 extra. No factor reaches 125.",
+      "Count one five per multiple of 5 and one extra per multiple of 25. That gives 12 zeros."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-ballot-1",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Percentages",
+    "type": "choice",
+    "question": "Two candidates share all votes. The winner gets 55% and wins by 6 votes. How many votes were cast?",
+    "answer": "60",
+    "hints": [
+      "Compare the candidates’ shares.",
+      "Find the loser’s percentage.",
+      "The margin equals 10% of the votes."
+    ],
+    "solution": [
+      "The loser got 45%, so 55% − 45% = 10% represents 6 votes.",
+      "Scale to 100%. 6 × 100 ÷ 10 = 60 votes."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "60",
+      "65",
+      "55",
+      "70"
+    ]
+  },
+  {
+    "id": "medium-ballot-2",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Percentages",
+    "type": "choice",
+    "question": "Two candidates share all votes. The winner gets 60% and wins by 16 votes. How many votes were cast?",
+    "answer": "80",
+    "hints": [
+      "Compare the candidates’ shares.",
+      "Find the loser’s percentage.",
+      "The margin equals 20% of the votes."
+    ],
+    "solution": [
+      "The loser got 40%, so 60% − 40% = 20% represents 16 votes.",
+      "Scale to 100%. 16 × 100 ÷ 20 = 80 votes."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "94",
+      "87",
+      "73",
+      "80"
+    ]
+  },
+  {
+    "id": "medium-ballot-3",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Percentages",
+    "type": "choice",
+    "question": "Two candidates share all votes. The winner gets 65% and wins by 30 votes. How many votes were cast?",
+    "answer": "100",
+    "hints": [
+      "Compare the candidates’ shares.",
+      "Find the loser’s percentage.",
+      "The margin equals 30% of the votes."
+    ],
+    "solution": [
+      "The loser got 35%, so 65% − 35% = 30% represents 30 votes.",
+      "Scale to 100%. 30 × 100 ÷ 30 = 100 votes."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "88",
+      "112",
+      "100",
+      "124"
+    ]
+  },
+  {
+    "id": "medium-ballot-4",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Percentages",
+    "type": "choice",
+    "question": "Two candidates share all votes. The winner gets 70% and wins by 48 votes. How many votes were cast?",
+    "answer": "120",
+    "hints": [
+      "Compare the candidates’ shares.",
+      "Find the loser’s percentage.",
+      "The margin equals 40% of the votes."
+    ],
+    "solution": [
+      "The loser got 30%, so 70% − 30% = 40% represents 48 votes.",
+      "Scale to 100%. 48 × 100 ÷ 40 = 120 votes."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "124",
+      "120",
+      "116",
+      "128"
+    ]
+  },
+  {
+    "id": "medium-ballot-5",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Percentages",
+    "type": "choice",
+    "question": "Two candidates share all votes. The winner gets 75% and wins by 70 votes. How many votes were cast?",
+    "answer": "140",
+    "hints": [
+      "Compare the candidates’ shares.",
+      "Find the loser’s percentage.",
+      "The margin equals 50% of the votes."
+    ],
+    "solution": [
+      "The loser got 25%, so 75% − 25% = 50% represents 70 votes.",
+      "Scale to 100%. 70 × 100 ÷ 50 = 140 votes."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "140",
+      "157",
+      "123",
+      "174"
+    ]
+  },
+  {
+    "id": "medium-reflection-1",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "Reflect (1, 2) over the line y = x, then move one unit right. Mark the final point.",
+    "answer": "(3, 1)",
+    "hints": [
+      "Track one transformation at a time.",
+      "Reflection across y = x swaps the coordinates.",
+      "After reflection the point is (2, 1)."
+    ],
+    "solution": [
+      "Swap the two coordinates to get (2, 1).",
+      "Add 1 only to the new x-coordinate to reach (3, 1)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          1,
+          2
+        ]
+      ],
+      "size": 6,
+      "diagonal": true,
+      "moveRight": 1
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-reflection-2",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "Reflect (2, 5) over the line y = x, then move one unit right. Mark the final point.",
+    "answer": "(6, 2)",
+    "hints": [
+      "Track one transformation at a time.",
+      "Reflection across y = x swaps the coordinates.",
+      "After reflection the point is (5, 2)."
+    ],
+    "solution": [
+      "Swap the two coordinates to get (5, 2).",
+      "Add 1 only to the new x-coordinate to reach (6, 2)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          2,
+          5
+        ]
+      ],
+      "size": 6,
+      "diagonal": true,
+      "moveRight": 1
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-reflection-3",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "Reflect (3, 1) over the line y = x, then move one unit right. Mark the final point.",
+    "answer": "(2, 3)",
+    "hints": [
+      "Track one transformation at a time.",
+      "Reflection across y = x swaps the coordinates.",
+      "After reflection the point is (1, 3)."
+    ],
+    "solution": [
+      "Swap the two coordinates to get (1, 3).",
+      "Add 1 only to the new x-coordinate to reach (2, 3)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          3,
+          1
+        ]
+      ],
+      "size": 6,
+      "diagonal": true,
+      "moveRight": 1
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-reflection-4",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "Reflect (4, 4) over the line y = x, then move one unit right. Mark the final point.",
+    "answer": "(5, 4)",
+    "hints": [
+      "Track one transformation at a time.",
+      "Reflection across y = x swaps the coordinates.",
+      "After reflection the point is (4, 4)."
+    ],
+    "solution": [
+      "Swap the two coordinates to get (4, 4).",
+      "Add 1 only to the new x-coordinate to reach (5, 4)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          4,
+          4
+        ]
+      ],
+      "size": 6,
+      "diagonal": true,
+      "moveRight": 1
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-reflection-5",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "Reflect (5, 3) over the line y = x, then move one unit right. Mark the final point.",
+    "answer": "(4, 5)",
+    "hints": [
+      "Track one transformation at a time.",
+      "Reflection across y = x swaps the coordinates.",
+      "After reflection the point is (3, 5)."
+    ],
+    "solution": [
+      "Swap the two coordinates to get (3, 5).",
+      "Add 1 only to the new x-coordinate to reach (4, 5)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          5,
+          3
+        ]
+      ],
+      "size": 6,
+      "diagonal": true,
+      "moveRight": 1
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-seats-1",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Counting",
+    "type": "number",
+    "question": "How many ways can 4 friends sit in a row if two particular friends must sit together?",
+    "answer": "12",
+    "hints": [
+      "Treat the two friends as a single block.",
+      "Arrange the block with the remaining people.",
+      "You now have 3 distinct items to put in order."
+    ],
+    "solution": [
+      "There are (3)! = 6 orders of these items.",
+      "Either friend can sit first inside the block, so the total is 2 × 6 = 12."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-seats-2",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Counting",
+    "type": "number",
+    "question": "How many ways can 5 friends sit in a row if two particular friends must sit together?",
+    "answer": "48",
+    "hints": [
+      "Treat the two friends as a single block.",
+      "Arrange the block with the remaining people.",
+      "You now have 4 distinct items to put in order."
+    ],
+    "solution": [
+      "There are (4)! = 24 orders of these items.",
+      "Either friend can sit first inside the block, so the total is 2 × 24 = 48."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-seats-3",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Counting",
+    "type": "number",
+    "question": "How many ways can 6 friends sit in a row if two particular friends must sit together?",
+    "answer": "240",
+    "hints": [
+      "Treat the two friends as a single block.",
+      "Arrange the block with the remaining people.",
+      "You now have 5 distinct items to put in order."
+    ],
+    "solution": [
+      "There are (5)! = 120 orders of these items.",
+      "Either friend can sit first inside the block, so the total is 2 × 120 = 240."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-seats-4",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Counting",
+    "type": "number",
+    "question": "How many ways can 7 friends sit in a row if two particular friends must sit together?",
+    "answer": "1440",
+    "hints": [
+      "Treat the two friends as a single block.",
+      "Arrange the block with the remaining people.",
+      "You now have 6 distinct items to put in order."
+    ],
+    "solution": [
+      "There are (6)! = 720 orders of these items.",
+      "Either friend can sit first inside the block, so the total is 2 × 720 = 1440."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-seats-5",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Counting",
+    "type": "number",
+    "question": "How many ways can 8 friends sit in a row if two particular friends must sit together?",
+    "answer": "10080",
+    "hints": [
+      "Treat the two friends as a single block.",
+      "Arrange the block with the remaining people.",
+      "You now have 7 distinct items to put in order."
+    ],
+    "solution": [
+      "There are (7)! = 5040 orders of these items.",
+      "Either friend can sit first inside the block, so the total is 2 × 5040 = 10080."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-apples-1",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Logic",
+    "type": "choice",
+    "question": "If each child gets 6 apples, 2 are left. If each gets 8, the basket is short by 6. How many children are there?",
+    "answer": "4",
+    "hints": [
+      "Compare the two distributions.",
+      "Moving from surplus to shortage uses both amounts.",
+      "The extra demand totals 8 apples."
+    ],
+    "solution": [
+      "The second plan needs 2 + 6 = 8 extra apples.",
+      "Each child gets 2 more. Divide by 2 to get 4 children."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "4",
+      "5",
+      "3",
+      "6"
+    ]
+  },
+  {
+    "id": "medium-apples-2",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Logic",
+    "type": "choice",
+    "question": "If each child gets 7 apples, 3 are left. If each gets 9, the basket is short by 7. How many children are there?",
+    "answer": "5",
+    "hints": [
+      "Compare the two distributions.",
+      "Moving from surplus to shortage uses both amounts.",
+      "The extra demand totals 10 apples."
+    ],
+    "solution": [
+      "The second plan needs 3 + 7 = 10 extra apples.",
+      "Each child gets 2 more. Divide by 2 to get 5 children."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "7",
+      "6",
+      "4",
+      "5"
+    ]
+  },
+  {
+    "id": "medium-apples-3",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Logic",
+    "type": "choice",
+    "question": "If each child gets 8 apples, 4 are left. If each gets 10, the basket is short by 8. How many children are there?",
+    "answer": "6",
+    "hints": [
+      "Compare the two distributions.",
+      "Moving from surplus to shortage uses both amounts.",
+      "The extra demand totals 12 apples."
+    ],
+    "solution": [
+      "The second plan needs 4 + 8 = 12 extra apples.",
+      "Each child gets 2 more. Divide by 2 to get 6 children."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "5",
+      "7",
+      "6",
+      "8"
+    ]
+  },
+  {
+    "id": "medium-apples-4",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Logic",
+    "type": "choice",
+    "question": "If each child gets 9 apples, 5 are left. If each gets 11, the basket is short by 9. How many children are there?",
+    "answer": "7",
+    "hints": [
+      "Compare the two distributions.",
+      "Moving from surplus to shortage uses both amounts.",
+      "The extra demand totals 14 apples."
+    ],
+    "solution": [
+      "The second plan needs 5 + 9 = 14 extra apples.",
+      "Each child gets 2 more. Divide by 2 to get 7 children."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "8",
+      "7",
+      "6",
+      "9"
+    ]
+  },
+  {
+    "id": "medium-apples-5",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Logic",
+    "type": "choice",
+    "question": "If each child gets 10 apples, 6 are left. If each gets 12, the basket is short by 10. How many children are there?",
+    "answer": "8",
+    "hints": [
+      "Compare the two distributions.",
+      "Moving from surplus to shortage uses both amounts.",
+      "The extra demand totals 16 apples."
+    ],
+    "solution": [
+      "The second plan needs 6 + 10 = 16 extra apples.",
+      "Each child gets 2 more. Divide by 2 to get 8 children."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "8",
+      "9",
+      "7",
+      "10"
+    ]
+  },
+  {
+    "id": "medium-polygon-1",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Geometry",
+    "type": "graphic",
+    "question": "A regular polygon has interior angles of 108°. Mark its number of sides.",
+    "answer": "5",
+    "hints": [
+      "Imagine walking around the polygon.",
+      "The turn at each corner is the exterior angle.",
+      "One turn is 180° − 108° = 72°."
+    ],
+    "solution": [
+      "All equal turns add to a full 360°. Each turn measures 72°.",
+      "The number of turns is 360 ÷ 72 = 5. That is the number of sides."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 3,
+      "end": 12,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-polygon-2",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Geometry",
+    "type": "graphic",
+    "question": "A regular polygon has interior angles of 120°. Mark its number of sides.",
+    "answer": "6",
+    "hints": [
+      "Imagine walking around the polygon.",
+      "The turn at each corner is the exterior angle.",
+      "One turn is 180° − 120° = 60°."
+    ],
+    "solution": [
+      "All equal turns add to a full 360°. Each turn measures 60°.",
+      "The number of turns is 360 ÷ 60 = 6. That is the number of sides."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 3,
+      "end": 12,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-polygon-3",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Geometry",
+    "type": "graphic",
+    "question": "A regular polygon has interior angles of 135°. Mark its number of sides.",
+    "answer": "8",
+    "hints": [
+      "Imagine walking around the polygon.",
+      "The turn at each corner is the exterior angle.",
+      "One turn is 180° − 135° = 45°."
+    ],
+    "solution": [
+      "All equal turns add to a full 360°. Each turn measures 45°.",
+      "The number of turns is 360 ÷ 45 = 8. That is the number of sides."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 3,
+      "end": 12,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-polygon-4",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Geometry",
+    "type": "graphic",
+    "question": "A regular polygon has interior angles of 140°. Mark its number of sides.",
+    "answer": "9",
+    "hints": [
+      "Imagine walking around the polygon.",
+      "The turn at each corner is the exterior angle.",
+      "One turn is 180° − 140° = 40°."
+    ],
+    "solution": [
+      "All equal turns add to a full 360°. Each turn measures 40°.",
+      "The number of turns is 360 ÷ 40 = 9. That is the number of sides."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 3,
+      "end": 12,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-polygon-5",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Geometry",
+    "type": "graphic",
+    "question": "A regular polygon has interior angles of 144°. Mark its number of sides.",
+    "answer": "10",
+    "hints": [
+      "Imagine walking around the polygon.",
+      "The turn at each corner is the exterior angle.",
+      "One turn is 180° − 144° = 36°."
+    ],
+    "solution": [
+      "All equal turns add to a full 360°. Each turn measures 36°.",
+      "The number of turns is 360 ÷ 36 = 10. That is the number of sides."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 3,
+      "end": 12,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-marbles-1",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Probability",
+    "type": "number",
+    "question": "From 3 red and 4 blue marbles, draw two at random without replacement. What is the probability of one of each?",
+    "answer": "4/7",
+    "hints": [
+      "Either color could appear first.",
+      "The second draw has one fewer marble to choose from.",
+      "Red then blue has probability (3/7) × (4/6)."
+    ],
+    "solution": [
+      "Each order has probability 12/42. The two orders cannot both happen.",
+      "Double the fraction and simplify to get 4/7."
+    ],
+    "visual": {
+      "kind": "ratio",
+      "a": 3,
+      "b": 4,
+      "colors": [
+        "red",
+        "blue"
+      ]
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-marbles-2",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Probability",
+    "type": "number",
+    "question": "From 4 red and 5 blue marbles, draw two at random without replacement. What is the probability of one of each?",
+    "answer": "5/9",
+    "hints": [
+      "Either color could appear first.",
+      "The second draw has one fewer marble to choose from.",
+      "Red then blue has probability (4/9) × (5/8)."
+    ],
+    "solution": [
+      "Each order has probability 20/72. The two orders cannot both happen.",
+      "Double the fraction and simplify to get 5/9."
+    ],
+    "visual": {
+      "kind": "ratio",
+      "a": 4,
+      "b": 5,
+      "colors": [
+        "red",
+        "blue"
+      ]
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-marbles-3",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Probability",
+    "type": "number",
+    "question": "From 5 red and 6 blue marbles, draw two at random without replacement. What is the probability of one of each?",
+    "answer": "6/11",
+    "hints": [
+      "Either color could appear first.",
+      "The second draw has one fewer marble to choose from.",
+      "Red then blue has probability (5/11) × (6/10)."
+    ],
+    "solution": [
+      "Each order has probability 30/110. The two orders cannot both happen.",
+      "Double the fraction and simplify to get 6/11."
+    ],
+    "visual": {
+      "kind": "ratio",
+      "a": 5,
+      "b": 6,
+      "colors": [
+        "red",
+        "blue"
+      ]
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-marbles-4",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Probability",
+    "type": "number",
+    "question": "From 6 red and 7 blue marbles, draw two at random without replacement. What is the probability of one of each?",
+    "answer": "7/13",
+    "hints": [
+      "Either color could appear first.",
+      "The second draw has one fewer marble to choose from.",
+      "Red then blue has probability (6/13) × (7/12)."
+    ],
+    "solution": [
+      "Each order has probability 42/156. The two orders cannot both happen.",
+      "Double the fraction and simplify to get 7/13."
+    ],
+    "visual": {
+      "kind": "ratio",
+      "a": 6,
+      "b": 7,
+      "colors": [
+        "red",
+        "blue"
+      ]
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-marbles-5",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Probability",
+    "type": "number",
+    "question": "From 7 red and 8 blue marbles, draw two at random without replacement. What is the probability of one of each?",
+    "answer": "8/15",
+    "hints": [
+      "Either color could appear first.",
+      "The second draw has one fewer marble to choose from.",
+      "Red then blue has probability (7/15) × (8/14)."
+    ],
+    "solution": [
+      "Each order has probability 56/210. The two orders cannot both happen.",
+      "Double the fraction and simplify to get 8/15."
+    ],
+    "visual": {
+      "kind": "ratio",
+      "a": 7,
+      "b": 8,
+      "colors": [
+        "red",
+        "blue"
+      ]
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "medium-sum-1",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Patterns",
+    "type": "choice",
+    "question": "What is 1 − 2 + 3 − 4 + … + 11 − 12 + 13?",
+    "answer": "7",
+    "hints": [
+      "Group neighboring terms in pairs.",
+      "Each odd number followed by the next even number contributes −1.",
+      "There are 6 such pairs and one unpaired term."
+    ],
+    "solution": [
+      "The paired terms total −6. The final term is 13.",
+      "Add them to get 13 − 6 = 7."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "Leave 1 alone, then each pair like −2 + 3 contributes 1.",
+    "choices": [
+      "7",
+      "8",
+      "6",
+      "9"
+    ]
+  },
+  {
+    "id": "medium-sum-2",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Patterns",
+    "type": "choice",
+    "question": "What is 1 − 2 + 3 − 4 + … + 13 − 14 + 15?",
+    "answer": "8",
+    "hints": [
+      "Group neighboring terms in pairs.",
+      "Each odd number followed by the next even number contributes −1.",
+      "There are 7 such pairs and one unpaired term."
+    ],
+    "solution": [
+      "The paired terms total −7. The final term is 15.",
+      "Add them to get 15 − 7 = 8."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "Leave 1 alone, then each pair like −2 + 3 contributes 1.",
+    "choices": [
+      "10",
+      "9",
+      "7",
+      "8"
+    ]
+  },
+  {
+    "id": "medium-sum-3",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Patterns",
+    "type": "choice",
+    "question": "What is 1 − 2 + 3 − 4 + … + 15 − 16 + 17?",
+    "answer": "9",
+    "hints": [
+      "Group neighboring terms in pairs.",
+      "Each odd number followed by the next even number contributes −1.",
+      "There are 8 such pairs and one unpaired term."
+    ],
+    "solution": [
+      "The paired terms total −8. The final term is 17.",
+      "Add them to get 17 − 8 = 9."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "Leave 1 alone, then each pair like −2 + 3 contributes 1.",
+    "choices": [
+      "8",
+      "10",
+      "9",
+      "11"
+    ]
+  },
+  {
+    "id": "medium-sum-4",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Patterns",
+    "type": "choice",
+    "question": "What is 1 − 2 + 3 − 4 + … + 17 − 18 + 19?",
+    "answer": "10",
+    "hints": [
+      "Group neighboring terms in pairs.",
+      "Each odd number followed by the next even number contributes −1.",
+      "There are 9 such pairs and one unpaired term."
+    ],
+    "solution": [
+      "The paired terms total −9. The final term is 19.",
+      "Add them to get 19 − 9 = 10."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "Leave 1 alone, then each pair like −2 + 3 contributes 1.",
+    "choices": [
+      "11",
+      "10",
+      "9",
+      "12"
+    ]
+  },
+  {
+    "id": "medium-sum-5",
+    "difficulty": "medium",
+    "rank": 5,
+    "category": "Patterns",
+    "type": "choice",
+    "question": "What is 1 − 2 + 3 − 4 + … + 19 − 20 + 21?",
+    "answer": "11",
+    "hints": [
+      "Group neighboring terms in pairs.",
+      "Each odd number followed by the next even number contributes −1.",
+      "There are 10 such pairs and one unpaired term."
+    ],
+    "solution": [
+      "The paired terms total −10. The final term is 21.",
+      "Add them to get 21 − 10 = 11."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "Leave 1 alone, then each pair like −2 + 3 contributes 1.",
+    "choices": [
+      "11",
+      "12",
+      "10",
+      "13"
+    ]
+  }
+]

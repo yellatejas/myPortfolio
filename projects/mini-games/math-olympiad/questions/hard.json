@@ -1,0 +1,5372 @@
+[
+  {
+    "id": "hard-vieta-1",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Algebra",
+    "type": "choice",
+    "question": "The roots of x² − 8x + 15 = 0 are r and s. What is (r + 1)(s + 1)?",
+    "answer": "24",
+    "hints": [
+      "Use the sum and product of the roots.",
+      "Expand the requested expression first.",
+      "Compare (x − r)(x − s) with the given polynomial."
+    ],
+    "solution": [
+      "Matching coefficients gives r + s = 8 and rs = 15.",
+      "Then rs + r + s + 1 = 15 + 8 + 1 = 24."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "Evaluate the polynomial at −1. The two minus signs in (−1 − r)(−1 − s) cancel.",
+    "choices": [
+      "24",
+      "25",
+      "23",
+      "26"
+    ]
+  },
+  {
+    "id": "hard-vieta-2",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Algebra",
+    "type": "choice",
+    "question": "The roots of x² − 10x + 24 = 0 are r and s. What is (r + 1)(s + 1)?",
+    "answer": "35",
+    "hints": [
+      "Use the sum and product of the roots.",
+      "Expand the requested expression first.",
+      "Compare (x − r)(x − s) with the given polynomial."
+    ],
+    "solution": [
+      "Matching coefficients gives r + s = 10 and rs = 24.",
+      "Then rs + r + s + 1 = 24 + 10 + 1 = 35."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "Evaluate the polynomial at −1. The two minus signs in (−1 − r)(−1 − s) cancel.",
+    "choices": [
+      "39",
+      "37",
+      "33",
+      "35"
+    ]
+  },
+  {
+    "id": "hard-vieta-3",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Algebra",
+    "type": "choice",
+    "question": "The roots of x² − 12x + 35 = 0 are r and s. What is (r + 1)(s + 1)?",
+    "answer": "48",
+    "hints": [
+      "Use the sum and product of the roots.",
+      "Expand the requested expression first.",
+      "Compare (x − r)(x − s) with the given polynomial."
+    ],
+    "solution": [
+      "Matching coefficients gives r + s = 12 and rs = 35.",
+      "Then rs + r + s + 1 = 35 + 12 + 1 = 48."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "Evaluate the polynomial at −1. The two minus signs in (−1 − r)(−1 − s) cancel.",
+    "choices": [
+      "45",
+      "51",
+      "48",
+      "54"
+    ]
+  },
+  {
+    "id": "hard-vieta-4",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Algebra",
+    "type": "choice",
+    "question": "The roots of x² − 14x + 48 = 0 are r and s. What is (r + 1)(s + 1)?",
+    "answer": "63",
+    "hints": [
+      "Use the sum and product of the roots.",
+      "Expand the requested expression first.",
+      "Compare (x − r)(x − s) with the given polynomial."
+    ],
+    "solution": [
+      "Matching coefficients gives r + s = 14 and rs = 48.",
+      "Then rs + r + s + 1 = 48 + 14 + 1 = 63."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "Evaluate the polynomial at −1. The two minus signs in (−1 − r)(−1 − s) cancel.",
+    "choices": [
+      "67",
+      "63",
+      "59",
+      "71"
+    ]
+  },
+  {
+    "id": "hard-vieta-5",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Algebra",
+    "type": "choice",
+    "question": "The roots of x² − 16x + 63 = 0 are r and s. What is (r + 1)(s + 1)?",
+    "answer": "80",
+    "hints": [
+      "Use the sum and product of the roots.",
+      "Expand the requested expression first.",
+      "Compare (x − r)(x − s) with the given polynomial."
+    ],
+    "solution": [
+      "Matching coefficients gives r + s = 16 and rs = 63.",
+      "Then rs + r + s + 1 = 63 + 16 + 1 = 80."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "Evaluate the polynomial at −1. The two minus signs in (−1 − r)(−1 − s) cancel.",
+    "choices": [
+      "80",
+      "85",
+      "75",
+      "90"
+    ]
+  },
+  {
+    "id": "hard-axes-1",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Geometry",
+    "type": "graphic",
+    "question": "Find the intersection of x + y = 4 and 2x + y = 5. Mark the point.",
+    "answer": "(1, 3)",
+    "hints": [
+      "The intersection satisfies both equations.",
+      "Look for a variable with matching coefficients.",
+      "Subtract the first equation from the second to eliminate y."
+    ],
+    "solution": [
+      "Subtraction gives x = 5 − 4 = 1.",
+      "Substitute in the first equation. y = 4 − 1 = 3. Mark (1, 3)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [],
+      "size": 6
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-axes-2",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Geometry",
+    "type": "graphic",
+    "question": "Find the intersection of x + y = 7 and 2x + y = 9. Mark the point.",
+    "answer": "(2, 5)",
+    "hints": [
+      "The intersection satisfies both equations.",
+      "Look for a variable with matching coefficients.",
+      "Subtract the first equation from the second to eliminate y."
+    ],
+    "solution": [
+      "Subtraction gives x = 9 − 7 = 2.",
+      "Substitute in the first equation. y = 7 − 2 = 5. Mark (2, 5)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [],
+      "size": 6
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-axes-3",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Geometry",
+    "type": "graphic",
+    "question": "Find the intersection of x + y = 7 and 2x + y = 10. Mark the point.",
+    "answer": "(3, 4)",
+    "hints": [
+      "The intersection satisfies both equations.",
+      "Look for a variable with matching coefficients.",
+      "Subtract the first equation from the second to eliminate y."
+    ],
+    "solution": [
+      "Subtraction gives x = 10 − 7 = 3.",
+      "Substitute in the first equation. y = 7 − 3 = 4. Mark (3, 4)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [],
+      "size": 6
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-axes-4",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Geometry",
+    "type": "graphic",
+    "question": "Find the intersection of x + y = 5 and 2x + y = 9. Mark the point.",
+    "answer": "(4, 1)",
+    "hints": [
+      "The intersection satisfies both equations.",
+      "Look for a variable with matching coefficients.",
+      "Subtract the first equation from the second to eliminate y."
+    ],
+    "solution": [
+      "Subtraction gives x = 9 − 5 = 4.",
+      "Substitute in the first equation. y = 5 − 4 = 1. Mark (4, 1)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [],
+      "size": 6
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-axes-5",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Geometry",
+    "type": "graphic",
+    "question": "Find the intersection of x + y = 7 and 2x + y = 12. Mark the point.",
+    "answer": "(5, 2)",
+    "hints": [
+      "The intersection satisfies both equations.",
+      "Look for a variable with matching coefficients.",
+      "Subtract the first equation from the second to eliminate y."
+    ],
+    "solution": [
+      "Subtraction gives x = 12 − 7 = 5.",
+      "Substitute in the first equation. y = 7 − 5 = 2. Mark (5, 2)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [],
+      "size": 6
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-diagonals-1",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Counting",
+    "type": "number",
+    "question": "How many diagonals does a convex 7-gon have?",
+    "answer": "14",
+    "hints": [
+      "Count diagonals leaving one vertex.",
+      "Exclude the vertex itself and its two neighbors.",
+      "That leaves 4 possible endpoints per vertex."
+    ],
+    "solution": [
+      "All 7 vertices contribute 7 × 4 = 28 endpoint counts.",
+      "Each diagonal appears at both ends. Divide by 2 to get 14."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "Count all 21 vertex pairs, then remove the 7 edges.",
+    "choices": []
+  },
+  {
+    "id": "hard-diagonals-2",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Counting",
+    "type": "number",
+    "question": "How many diagonals does a convex 8-gon have?",
+    "answer": "20",
+    "hints": [
+      "Count diagonals leaving one vertex.",
+      "Exclude the vertex itself and its two neighbors.",
+      "That leaves 5 possible endpoints per vertex."
+    ],
+    "solution": [
+      "All 8 vertices contribute 8 × 5 = 40 endpoint counts.",
+      "Each diagonal appears at both ends. Divide by 2 to get 20."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "Count all 28 vertex pairs, then remove the 8 edges.",
+    "choices": []
+  },
+  {
+    "id": "hard-diagonals-3",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Counting",
+    "type": "number",
+    "question": "How many diagonals does a convex 9-gon have?",
+    "answer": "27",
+    "hints": [
+      "Count diagonals leaving one vertex.",
+      "Exclude the vertex itself and its two neighbors.",
+      "That leaves 6 possible endpoints per vertex."
+    ],
+    "solution": [
+      "All 9 vertices contribute 9 × 6 = 54 endpoint counts.",
+      "Each diagonal appears at both ends. Divide by 2 to get 27."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "Count all 36 vertex pairs, then remove the 9 edges.",
+    "choices": []
+  },
+  {
+    "id": "hard-diagonals-4",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Counting",
+    "type": "number",
+    "question": "How many diagonals does a convex 10-gon have?",
+    "answer": "35",
+    "hints": [
+      "Count diagonals leaving one vertex.",
+      "Exclude the vertex itself and its two neighbors.",
+      "That leaves 7 possible endpoints per vertex."
+    ],
+    "solution": [
+      "All 10 vertices contribute 10 × 7 = 70 endpoint counts.",
+      "Each diagonal appears at both ends. Divide by 2 to get 35."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "Count all 45 vertex pairs, then remove the 10 edges.",
+    "choices": []
+  },
+  {
+    "id": "hard-diagonals-5",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Counting",
+    "type": "number",
+    "question": "How many diagonals does a convex 11-gon have?",
+    "answer": "44",
+    "hints": [
+      "Count diagonals leaving one vertex.",
+      "Exclude the vertex itself and its two neighbors.",
+      "That leaves 8 possible endpoints per vertex."
+    ],
+    "solution": [
+      "All 11 vertices contribute 11 × 8 = 88 endpoint counts.",
+      "Each diagonal appears at both ends. Divide by 2 to get 44."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "Count all 55 vertex pairs, then remove the 11 edges.",
+    "choices": []
+  },
+  {
+    "id": "hard-maxdie-1",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Probability",
+    "type": "number",
+    "question": "Two fair six-sided dice are rolled. What is the probability that the larger value is exactly 2, allowing ties?",
+    "answer": "1/12",
+    "hints": [
+      "Count outcomes in two nested squares.",
+      "Count pairs at most 2 on both dice.",
+      "Remove pairs where both dice show at most 1."
+    ],
+    "solution": [
+      "There are 2² − 1² = 3 pairs whose maximum is 2.",
+      "Divide by the 36 equally likely ordered pairs to get 1/12."
+    ],
+    "visual": {
+      "kind": "dice",
+      "test": "max",
+      "value": 2
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-maxdie-2",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Probability",
+    "type": "number",
+    "question": "Two fair six-sided dice are rolled. What is the probability that the larger value is exactly 3, allowing ties?",
+    "answer": "5/36",
+    "hints": [
+      "Count outcomes in two nested squares.",
+      "Count pairs at most 3 on both dice.",
+      "Remove pairs where both dice show at most 2."
+    ],
+    "solution": [
+      "There are 3² − 2² = 5 pairs whose maximum is 3.",
+      "Divide by the 36 equally likely ordered pairs to get 5/36."
+    ],
+    "visual": {
+      "kind": "dice",
+      "test": "max",
+      "value": 3
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-maxdie-3",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Probability",
+    "type": "number",
+    "question": "Two fair six-sided dice are rolled. What is the probability that the larger value is exactly 4, allowing ties?",
+    "answer": "7/36",
+    "hints": [
+      "Count outcomes in two nested squares.",
+      "Count pairs at most 4 on both dice.",
+      "Remove pairs where both dice show at most 3."
+    ],
+    "solution": [
+      "There are 4² − 3² = 7 pairs whose maximum is 4.",
+      "Divide by the 36 equally likely ordered pairs to get 7/36."
+    ],
+    "visual": {
+      "kind": "dice",
+      "test": "max",
+      "value": 4
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-maxdie-4",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Probability",
+    "type": "number",
+    "question": "Two fair six-sided dice are rolled. What is the probability that the larger value is exactly 5, allowing ties?",
+    "answer": "1/4",
+    "hints": [
+      "Count outcomes in two nested squares.",
+      "Count pairs at most 5 on both dice.",
+      "Remove pairs where both dice show at most 4."
+    ],
+    "solution": [
+      "There are 5² − 4² = 9 pairs whose maximum is 5.",
+      "Divide by the 36 equally likely ordered pairs to get 1/4."
+    ],
+    "visual": {
+      "kind": "dice",
+      "test": "max",
+      "value": 5
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-maxdie-5",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Probability",
+    "type": "number",
+    "question": "Two fair six-sided dice are rolled. What is the probability that the larger value is exactly 6, allowing ties?",
+    "answer": "11/36",
+    "hints": [
+      "Count outcomes in two nested squares.",
+      "Count pairs at most 6 on both dice.",
+      "Remove pairs where both dice show at most 5."
+    ],
+    "solution": [
+      "There are 6² − 5² = 11 pairs whose maximum is 6.",
+      "Divide by the 36 equally likely ordered pairs to get 11/36."
+    ],
+    "visual": {
+      "kind": "dice",
+      "test": "max",
+      "value": 6
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-progression-1",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Sequences",
+    "type": "choice",
+    "question": "An arithmetic progression has third term 7 and seventh term 15. What is the sum of its first nine terms?",
+    "answer": "99",
+    "hints": [
+      "Pair terms equally far from the middle.",
+      "The third and seventh terms balance around the fifth.",
+      "The fifth term is the average of 7 and 15."
+    ],
+    "solution": [
+      "The middle term is (7 + 15) ÷ 2 = 11.",
+      "It is also the mean of the nine terms. The sum is 9 × 11 = 99."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "99",
+      "108",
+      "90",
+      "117"
+    ]
+  },
+  {
+    "id": "hard-progression-2",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Sequences",
+    "type": "choice",
+    "question": "An arithmetic progression has third term 10 and seventh term 22. What is the sum of its first nine terms?",
+    "answer": "144",
+    "hints": [
+      "Pair terms equally far from the middle.",
+      "The third and seventh terms balance around the fifth.",
+      "The fifth term is the average of 10 and 22."
+    ],
+    "solution": [
+      "The middle term is (10 + 22) ÷ 2 = 16.",
+      "It is also the mean of the nine terms. The sum is 9 × 16 = 144."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "152",
+      "148",
+      "140",
+      "144"
+    ]
+  },
+  {
+    "id": "hard-progression-3",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Sequences",
+    "type": "choice",
+    "question": "An arithmetic progression has third term 13 and seventh term 29. What is the sum of its first nine terms?",
+    "answer": "189",
+    "hints": [
+      "Pair terms equally far from the middle.",
+      "The third and seventh terms balance around the fifth.",
+      "The fifth term is the average of 13 and 29."
+    ],
+    "solution": [
+      "The middle term is (13 + 29) ÷ 2 = 21.",
+      "It is also the mean of the nine terms. The sum is 9 × 21 = 189."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "166",
+      "212",
+      "189",
+      "235"
+    ]
+  },
+  {
+    "id": "hard-progression-4",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Sequences",
+    "type": "choice",
+    "question": "An arithmetic progression has third term 16 and seventh term 36. What is the sum of its first nine terms?",
+    "answer": "234",
+    "hints": [
+      "Pair terms equally far from the middle.",
+      "The third and seventh terms balance around the fifth.",
+      "The fifth term is the average of 16 and 36."
+    ],
+    "solution": [
+      "The middle term is (16 + 36) ÷ 2 = 26.",
+      "It is also the mean of the nine terms. The sum is 9 × 26 = 234."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "258",
+      "234",
+      "210",
+      "282"
+    ]
+  },
+  {
+    "id": "hard-progression-5",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Sequences",
+    "type": "choice",
+    "question": "An arithmetic progression has third term 19 and seventh term 43. What is the sum of its first nine terms?",
+    "answer": "279",
+    "hints": [
+      "Pair terms equally far from the middle.",
+      "The third and seventh terms balance around the fifth.",
+      "The fifth term is the average of 19 and 43."
+    ],
+    "solution": [
+      "The middle term is (19 + 43) ÷ 2 = 31.",
+      "It is also the mean of the nine terms. The sum is 9 × 31 = 279."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "279",
+      "304",
+      "254",
+      "329"
+    ]
+  },
+  {
+    "id": "hard-residue-1",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Number theory",
+    "type": "graphic",
+    "question": "Mark the nonnegative remainder when 11² + 1 is divided by 5.",
+    "answer": "2",
+    "hints": [
+      "Reduce before you square.",
+      "Find how 11 relates to the divisor.",
+      "11 is one more than twice 5."
+    ],
+    "solution": [
+      "The square of (2 × 5 + 1) leaves remainder 1 because every other term is a multiple of 5.",
+      "Adding 1 gives 1 + 1 = 2, still smaller than 5."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 9,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-residue-2",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Number theory",
+    "type": "graphic",
+    "question": "Mark the nonnegative remainder when 13² + 2 is divided by 6.",
+    "answer": "3",
+    "hints": [
+      "Reduce before you square.",
+      "Find how 13 relates to the divisor.",
+      "13 is one more than twice 6."
+    ],
+    "solution": [
+      "The square of (2 × 6 + 1) leaves remainder 1 because every other term is a multiple of 6.",
+      "Adding 2 gives 1 + 2 = 3, still smaller than 6."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 9,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-residue-3",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Number theory",
+    "type": "graphic",
+    "question": "Mark the nonnegative remainder when 15² + 3 is divided by 7.",
+    "answer": "4",
+    "hints": [
+      "Reduce before you square.",
+      "Find how 15 relates to the divisor.",
+      "15 is one more than twice 7."
+    ],
+    "solution": [
+      "The square of (2 × 7 + 1) leaves remainder 1 because every other term is a multiple of 7.",
+      "Adding 3 gives 1 + 3 = 4, still smaller than 7."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 9,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-residue-4",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Number theory",
+    "type": "graphic",
+    "question": "Mark the nonnegative remainder when 17² + 4 is divided by 8.",
+    "answer": "5",
+    "hints": [
+      "Reduce before you square.",
+      "Find how 17 relates to the divisor.",
+      "17 is one more than twice 8."
+    ],
+    "solution": [
+      "The square of (2 × 8 + 1) leaves remainder 1 because every other term is a multiple of 8.",
+      "Adding 4 gives 1 + 4 = 5, still smaller than 8."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 9,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-residue-5",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Number theory",
+    "type": "graphic",
+    "question": "Mark the nonnegative remainder when 19² + 5 is divided by 9.",
+    "answer": "6",
+    "hints": [
+      "Reduce before you square.",
+      "Find how 19 relates to the divisor.",
+      "19 is one more than twice 9."
+    ],
+    "solution": [
+      "The square of (2 × 9 + 1) leaves remainder 1 because every other term is a multiple of 9.",
+      "Adding 5 gives 1 + 5 = 6, still smaller than 9."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 9,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-circle-1",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Mensuration",
+    "type": "number",
+    "question": "A square has diagonal 8. A circle passes through all four vertices. What is its area divided by π?",
+    "answer": "16",
+    "hints": [
+      "Locate the circle’s center.",
+      "The square’s diagonals pass through the center.",
+      "The diagonal is a diameter, so halve it."
+    ],
+    "solution": [
+      "The radius is 8 ÷ 2 = 4.",
+      "The area is π × 4². Dividing by π leaves 16."
+    ],
+    "visual": {
+      "kind": "circle",
+      "diameter": 8
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-circle-2",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Mensuration",
+    "type": "number",
+    "question": "A square has diagonal 10. A circle passes through all four vertices. What is its area divided by π?",
+    "answer": "25",
+    "hints": [
+      "Locate the circle’s center.",
+      "The square’s diagonals pass through the center.",
+      "The diagonal is a diameter, so halve it."
+    ],
+    "solution": [
+      "The radius is 10 ÷ 2 = 5.",
+      "The area is π × 5². Dividing by π leaves 25."
+    ],
+    "visual": {
+      "kind": "circle",
+      "diameter": 10
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-circle-3",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Mensuration",
+    "type": "number",
+    "question": "A square has diagonal 12. A circle passes through all four vertices. What is its area divided by π?",
+    "answer": "36",
+    "hints": [
+      "Locate the circle’s center.",
+      "The square’s diagonals pass through the center.",
+      "The diagonal is a diameter, so halve it."
+    ],
+    "solution": [
+      "The radius is 12 ÷ 2 = 6.",
+      "The area is π × 6². Dividing by π leaves 36."
+    ],
+    "visual": {
+      "kind": "circle",
+      "diameter": 12
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-circle-4",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Mensuration",
+    "type": "number",
+    "question": "A square has diagonal 14. A circle passes through all four vertices. What is its area divided by π?",
+    "answer": "49",
+    "hints": [
+      "Locate the circle’s center.",
+      "The square’s diagonals pass through the center.",
+      "The diagonal is a diameter, so halve it."
+    ],
+    "solution": [
+      "The radius is 14 ÷ 2 = 7.",
+      "The area is π × 7². Dividing by π leaves 49."
+    ],
+    "visual": {
+      "kind": "circle",
+      "diameter": 14
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-circle-5",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Mensuration",
+    "type": "number",
+    "question": "A square has diagonal 16. A circle passes through all four vertices. What is its area divided by π?",
+    "answer": "64",
+    "hints": [
+      "Locate the circle’s center.",
+      "The square’s diagonals pass through the center.",
+      "The diagonal is a diameter, so halve it."
+    ],
+    "solution": [
+      "The radius is 16 ÷ 2 = 8.",
+      "The area is π × 8². Dividing by π leaves 64."
+    ],
+    "visual": {
+      "kind": "circle",
+      "diameter": 16
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-reflect-1",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Spatial reasoning",
+    "type": "choice",
+    "question": "Reflect (1, 3) across the y-axis, then rotate the image 90° counterclockwise about the origin. What is the sum of the final coordinates?",
+    "answer": "-4",
+    "hints": [
+      "Track each transformation in order.",
+      "The reflection reverses the sign of x.",
+      "A counterclockwise quarter-turn sends (u, v) to (−v, u)."
+    ],
+    "solution": [
+      "Reflect to obtain (−1, 3). Rotate that point to (−3, −1).",
+      "The sum is −3 − 1 = −4."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "-4",
+      "2",
+      "-2",
+      "4"
+    ]
+  },
+  {
+    "id": "hard-reflect-2",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Spatial reasoning",
+    "type": "choice",
+    "question": "Reflect (2, 4) across the y-axis, then rotate the image 90° counterclockwise about the origin. What is the sum of the final coordinates?",
+    "answer": "-6",
+    "hints": [
+      "Track each transformation in order.",
+      "The reflection reverses the sign of x.",
+      "A counterclockwise quarter-turn sends (u, v) to (−v, u)."
+    ],
+    "solution": [
+      "Reflect to obtain (−2, 4). Rotate that point to (−4, −2).",
+      "The sum is −4 − 2 = −6."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "6",
+      "2",
+      "-2",
+      "-6"
+    ]
+  },
+  {
+    "id": "hard-reflect-3",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Spatial reasoning",
+    "type": "choice",
+    "question": "Reflect (3, 5) across the y-axis, then rotate the image 90° counterclockwise about the origin. What is the sum of the final coordinates?",
+    "answer": "-8",
+    "hints": [
+      "Track each transformation in order.",
+      "The reflection reverses the sign of x.",
+      "A counterclockwise quarter-turn sends (u, v) to (−v, u)."
+    ],
+    "solution": [
+      "Reflect to obtain (−3, 5). Rotate that point to (−5, −3).",
+      "The sum is −5 − 3 = −8."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "-2",
+      "2",
+      "-8",
+      "8"
+    ]
+  },
+  {
+    "id": "hard-reflect-4",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Spatial reasoning",
+    "type": "choice",
+    "question": "Reflect (4, 6) across the y-axis, then rotate the image 90° counterclockwise about the origin. What is the sum of the final coordinates?",
+    "answer": "-10",
+    "hints": [
+      "Track each transformation in order.",
+      "The reflection reverses the sign of x.",
+      "A counterclockwise quarter-turn sends (u, v) to (−v, u)."
+    ],
+    "solution": [
+      "Reflect to obtain (−4, 6). Rotate that point to (−6, −4).",
+      "The sum is −6 − 4 = −10."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "2",
+      "-10",
+      "-2",
+      "10"
+    ]
+  },
+  {
+    "id": "hard-reflect-5",
+    "difficulty": "hard",
+    "rank": 1,
+    "category": "Spatial reasoning",
+    "type": "choice",
+    "question": "Reflect (5, 7) across the y-axis, then rotate the image 90° counterclockwise about the origin. What is the sum of the final coordinates?",
+    "answer": "-12",
+    "hints": [
+      "Track each transformation in order.",
+      "The reflection reverses the sign of x.",
+      "A counterclockwise quarter-turn sends (u, v) to (−v, u)."
+    ],
+    "solution": [
+      "Reflect to obtain (−5, 7). Rotate that point to (−7, −5).",
+      "The sum is −7 − 5 = −12."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "-12",
+      "2",
+      "-2",
+      "12"
+    ]
+  },
+  {
+    "id": "hard-reciprocal-1",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Algebra",
+    "type": "number",
+    "question": "For real x ≠ 0, x + 1/x = 3. Find x³ + 1/x³.",
+    "answer": "18",
+    "hints": [
+      "Look for a symmetric identity.",
+      "Cube the given sum.",
+      "The middle terms combine to 3(x + 1/x)."
+    ],
+    "solution": [
+      "Expanding gives 3³ = x³ + 1/x³ + 3 × 3.",
+      "Subtract the middle terms. 27 − 9 = 18."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-reciprocal-2",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Algebra",
+    "type": "number",
+    "question": "For real x ≠ 0, x + 1/x = 4. Find x³ + 1/x³.",
+    "answer": "52",
+    "hints": [
+      "Look for a symmetric identity.",
+      "Cube the given sum.",
+      "The middle terms combine to 3(x + 1/x)."
+    ],
+    "solution": [
+      "Expanding gives 4³ = x³ + 1/x³ + 3 × 4.",
+      "Subtract the middle terms. 64 − 12 = 52."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-reciprocal-3",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Algebra",
+    "type": "number",
+    "question": "For real x ≠ 0, x + 1/x = 5. Find x³ + 1/x³.",
+    "answer": "110",
+    "hints": [
+      "Look for a symmetric identity.",
+      "Cube the given sum.",
+      "The middle terms combine to 3(x + 1/x)."
+    ],
+    "solution": [
+      "Expanding gives 5³ = x³ + 1/x³ + 3 × 5.",
+      "Subtract the middle terms. 125 − 15 = 110."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-reciprocal-4",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Algebra",
+    "type": "number",
+    "question": "For real x ≠ 0, x + 1/x = 6. Find x³ + 1/x³.",
+    "answer": "198",
+    "hints": [
+      "Look for a symmetric identity.",
+      "Cube the given sum.",
+      "The middle terms combine to 3(x + 1/x)."
+    ],
+    "solution": [
+      "Expanding gives 6³ = x³ + 1/x³ + 3 × 6.",
+      "Subtract the middle terms. 216 − 18 = 198."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-reciprocal-5",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Algebra",
+    "type": "number",
+    "question": "For real x ≠ 0, x + 1/x = 7. Find x³ + 1/x³.",
+    "answer": "322",
+    "hints": [
+      "Look for a symmetric identity.",
+      "Cube the given sum.",
+      "The middle terms combine to 3(x + 1/x)."
+    ],
+    "solution": [
+      "Expanding gives 7³ = x³ + 1/x³ + 3 × 7.",
+      "Subtract the middle terms. 343 − 21 = 322."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-mods-1",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Number theory",
+    "type": "graphic",
+    "question": "Mark the least nonnegative remainder of 8² + 2 upon division by 7.",
+    "answer": "3",
+    "hints": [
+      "Discard multiples of 7 before squaring.",
+      "Write 8 as 7 plus a smaller number.",
+      "Only 1² + 2 matters for the remainder."
+    ],
+    "solution": [
+      "The square of 7 + 1 differs from 1² by a multiple of 7.",
+      "Divide 3 by 7. The remainder is 3."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 6,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-mods-2",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Number theory",
+    "type": "graphic",
+    "question": "Mark the least nonnegative remainder of 9² + 2 upon division by 7.",
+    "answer": "6",
+    "hints": [
+      "Discard multiples of 7 before squaring.",
+      "Write 9 as 7 plus a smaller number.",
+      "Only 2² + 2 matters for the remainder."
+    ],
+    "solution": [
+      "The square of 7 + 2 differs from 2² by a multiple of 7.",
+      "Divide 6 by 7. The remainder is 6."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 6,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-mods-3",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Number theory",
+    "type": "graphic",
+    "question": "Mark the least nonnegative remainder of 10² + 2 upon division by 7.",
+    "answer": "4",
+    "hints": [
+      "Discard multiples of 7 before squaring.",
+      "Write 10 as 7 plus a smaller number.",
+      "Only 3² + 2 matters for the remainder."
+    ],
+    "solution": [
+      "The square of 7 + 3 differs from 3² by a multiple of 7.",
+      "Divide 11 by 7. The remainder is 4."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 6,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-mods-4",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Number theory",
+    "type": "graphic",
+    "question": "Mark the least nonnegative remainder of 11² + 2 upon division by 7.",
+    "answer": "4",
+    "hints": [
+      "Discard multiples of 7 before squaring.",
+      "Write 11 as 7 plus a smaller number.",
+      "Only 4² + 2 matters for the remainder."
+    ],
+    "solution": [
+      "The square of 7 + 4 differs from 4² by a multiple of 7.",
+      "Divide 18 by 7. The remainder is 4."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 6,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-mods-5",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Number theory",
+    "type": "graphic",
+    "question": "Mark the least nonnegative remainder of 12² + 2 upon division by 7.",
+    "answer": "6",
+    "hints": [
+      "Discard multiples of 7 before squaring.",
+      "Write 12 as 7 plus a smaller number.",
+      "Only 5² + 2 matters for the remainder."
+    ],
+    "solution": [
+      "The square of 7 + 5 differs from 5² by a multiple of 7.",
+      "Divide 27 by 7. The remainder is 6."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 6,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-permute-1",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Combinatorics",
+    "type": "choice",
+    "question": "A code consists of exactly 2 stars and two circles in a row. How many distinct codes are possible?",
+    "answer": "6",
+    "hints": [
+      "Objects of the same shape are indistinguishable.",
+      "Focus on the positions of the circles.",
+      "Once two slots are chosen, every other slot is forced."
+    ],
+    "solution": [
+      "There are 4 × 3 ordered pairs of different slots.",
+      "The circles can swap without changing the code. Divide by 2 to get 6."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "6",
+      "7",
+      "5",
+      "8"
+    ]
+  },
+  {
+    "id": "hard-permute-2",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Combinatorics",
+    "type": "choice",
+    "question": "A code consists of exactly 3 stars and two circles in a row. How many distinct codes are possible?",
+    "answer": "10",
+    "hints": [
+      "Objects of the same shape are indistinguishable.",
+      "Focus on the positions of the circles.",
+      "Once two slots are chosen, every other slot is forced."
+    ],
+    "solution": [
+      "There are 5 × 4 ordered pairs of different slots.",
+      "The circles can swap without changing the code. Divide by 2 to get 10."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "12",
+      "11",
+      "9",
+      "10"
+    ]
+  },
+  {
+    "id": "hard-permute-3",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Combinatorics",
+    "type": "choice",
+    "question": "A code consists of exactly 4 stars and two circles in a row. How many distinct codes are possible?",
+    "answer": "15",
+    "hints": [
+      "Objects of the same shape are indistinguishable.",
+      "Focus on the positions of the circles.",
+      "Once two slots are chosen, every other slot is forced."
+    ],
+    "solution": [
+      "There are 6 × 5 ordered pairs of different slots.",
+      "The circles can swap without changing the code. Divide by 2 to get 15."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "14",
+      "16",
+      "15",
+      "17"
+    ]
+  },
+  {
+    "id": "hard-permute-4",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Combinatorics",
+    "type": "choice",
+    "question": "A code consists of exactly 5 stars and two circles in a row. How many distinct codes are possible?",
+    "answer": "21",
+    "hints": [
+      "Objects of the same shape are indistinguishable.",
+      "Focus on the positions of the circles.",
+      "Once two slots are chosen, every other slot is forced."
+    ],
+    "solution": [
+      "There are 7 × 6 ordered pairs of different slots.",
+      "The circles can swap without changing the code. Divide by 2 to get 21."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "23",
+      "21",
+      "19",
+      "25"
+    ]
+  },
+  {
+    "id": "hard-permute-5",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Combinatorics",
+    "type": "choice",
+    "question": "A code consists of exactly 6 stars and two circles in a row. How many distinct codes are possible?",
+    "answer": "28",
+    "hints": [
+      "Objects of the same shape are indistinguishable.",
+      "Focus on the positions of the circles.",
+      "Once two slots are chosen, every other slot is forced."
+    ],
+    "solution": [
+      "There are 8 × 7 ordered pairs of different slots.",
+      "The circles can swap without changing the code. Divide by 2 to get 28."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "28",
+      "29",
+      "27",
+      "30"
+    ]
+  },
+  {
+    "id": "hard-tangent-1",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Geometry",
+    "type": "number",
+    "question": "A point is 5 units from the center of a circle of radius 3. How long is a tangent segment from that point to the circle?",
+    "answer": "4",
+    "hints": [
+      "Join the center to the point of tangency.",
+      "A tangent is perpendicular to the radius there.",
+      "The hypotenuse has length 5 and one leg has length 3."
+    ],
+    "solution": [
+      "By Pythagoras the other leg has square 5² − 3² = 16.",
+      "Take the positive square root. The length is 4."
+    ],
+    "visual": {
+      "kind": "tangent",
+      "radius": 3,
+      "distance": 5
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-tangent-2",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Geometry",
+    "type": "number",
+    "question": "A point is 10 units from the center of a circle of radius 6. How long is a tangent segment from that point to the circle?",
+    "answer": "8",
+    "hints": [
+      "Join the center to the point of tangency.",
+      "A tangent is perpendicular to the radius there.",
+      "The hypotenuse has length 10 and one leg has length 6."
+    ],
+    "solution": [
+      "By Pythagoras the other leg has square 10² − 6² = 64.",
+      "Take the positive square root. The length is 8."
+    ],
+    "visual": {
+      "kind": "tangent",
+      "radius": 6,
+      "distance": 10
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-tangent-3",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Geometry",
+    "type": "number",
+    "question": "A point is 15 units from the center of a circle of radius 9. How long is a tangent segment from that point to the circle?",
+    "answer": "12",
+    "hints": [
+      "Join the center to the point of tangency.",
+      "A tangent is perpendicular to the radius there.",
+      "The hypotenuse has length 15 and one leg has length 9."
+    ],
+    "solution": [
+      "By Pythagoras the other leg has square 15² − 9² = 144.",
+      "Take the positive square root. The length is 12."
+    ],
+    "visual": {
+      "kind": "tangent",
+      "radius": 9,
+      "distance": 15
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-tangent-4",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Geometry",
+    "type": "number",
+    "question": "A point is 20 units from the center of a circle of radius 12. How long is a tangent segment from that point to the circle?",
+    "answer": "16",
+    "hints": [
+      "Join the center to the point of tangency.",
+      "A tangent is perpendicular to the radius there.",
+      "The hypotenuse has length 20 and one leg has length 12."
+    ],
+    "solution": [
+      "By Pythagoras the other leg has square 20² − 12² = 256.",
+      "Take the positive square root. The length is 16."
+    ],
+    "visual": {
+      "kind": "tangent",
+      "radius": 12,
+      "distance": 20
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-tangent-5",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Geometry",
+    "type": "number",
+    "question": "A point is 25 units from the center of a circle of radius 15. How long is a tangent segment from that point to the circle?",
+    "answer": "20",
+    "hints": [
+      "Join the center to the point of tangency.",
+      "A tangent is perpendicular to the radius there.",
+      "The hypotenuse has length 25 and one leg has length 15."
+    ],
+    "solution": [
+      "By Pythagoras the other leg has square 25² − 15² = 400.",
+      "Take the positive square root. The length is 20."
+    ],
+    "visual": {
+      "kind": "tangent",
+      "radius": 15,
+      "distance": 25
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-toss-1",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Probability",
+    "type": "choice",
+    "question": "Flip a fair coin 4 times. What is the probability of exactly two heads?",
+    "answer": "3/8",
+    "hints": [
+      "Count sequences with exactly two head positions.",
+      "Any pair of distinct positions works.",
+      "There are 4 × 3 ÷ 2 ways to choose the pair."
+    ],
+    "solution": [
+      "Choosing the two heads gives 6 favorable sequences among 2^4 = 16 equally likely sequences.",
+      "Divide to obtain 3/8."
+    ],
+    "visual": {
+      "kind": "coins",
+      "count": 4,
+      "test": "two"
+    },
+    "alternative": "",
+    "choices": [
+      "3/8",
+      "7/16",
+      "5/16",
+      "3/4"
+    ]
+  },
+  {
+    "id": "hard-toss-2",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Probability",
+    "type": "choice",
+    "question": "Flip a fair coin 5 times. What is the probability of exactly two heads?",
+    "answer": "5/16",
+    "hints": [
+      "Count sequences with exactly two head positions.",
+      "Any pair of distinct positions works.",
+      "There are 5 × 4 ÷ 2 ways to choose the pair."
+    ],
+    "solution": [
+      "Choosing the two heads gives 10 favorable sequences among 2^5 = 32 equally likely sequences.",
+      "Divide to obtain 5/16."
+    ],
+    "visual": {
+      "kind": "coins",
+      "count": 5,
+      "test": "two"
+    },
+    "alternative": "",
+    "choices": [
+      "5/8",
+      "11/32",
+      "9/32",
+      "5/16"
+    ]
+  },
+  {
+    "id": "hard-toss-3",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Probability",
+    "type": "choice",
+    "question": "Flip a fair coin 6 times. What is the probability of exactly two heads?",
+    "answer": "15/64",
+    "hints": [
+      "Count sequences with exactly two head positions.",
+      "Any pair of distinct positions works.",
+      "There are 6 × 5 ÷ 2 ways to choose the pair."
+    ],
+    "solution": [
+      "Choosing the two heads gives 15 favorable sequences among 2^6 = 64 equally likely sequences.",
+      "Divide to obtain 15/64."
+    ],
+    "visual": {
+      "kind": "coins",
+      "count": 6,
+      "test": "two"
+    },
+    "alternative": "",
+    "choices": [
+      "7/32",
+      "1/4",
+      "15/64",
+      "15/32"
+    ]
+  },
+  {
+    "id": "hard-toss-4",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Probability",
+    "type": "choice",
+    "question": "Flip a fair coin 7 times. What is the probability of exactly two heads?",
+    "answer": "21/128",
+    "hints": [
+      "Count sequences with exactly two head positions.",
+      "Any pair of distinct positions works.",
+      "There are 7 × 6 ÷ 2 ways to choose the pair."
+    ],
+    "solution": [
+      "Choosing the two heads gives 21 favorable sequences among 2^7 = 128 equally likely sequences.",
+      "Divide to obtain 21/128."
+    ],
+    "visual": {
+      "kind": "coins",
+      "count": 7,
+      "test": "two"
+    },
+    "alternative": "",
+    "choices": [
+      "11/64",
+      "21/128",
+      "5/32",
+      "21/64"
+    ]
+  },
+  {
+    "id": "hard-toss-5",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Probability",
+    "type": "choice",
+    "question": "Flip a fair coin 8 times. What is the probability of exactly two heads?",
+    "answer": "7/64",
+    "hints": [
+      "Count sequences with exactly two head positions.",
+      "Any pair of distinct positions works.",
+      "There are 8 × 7 ÷ 2 ways to choose the pair."
+    ],
+    "solution": [
+      "Choosing the two heads gives 28 favorable sequences among 2^8 = 256 equally likely sequences.",
+      "Divide to obtain 7/64."
+    ],
+    "visual": {
+      "kind": "coins",
+      "count": 8,
+      "test": "two"
+    },
+    "alternative": "",
+    "choices": [
+      "7/64",
+      "29/256",
+      "27/256",
+      "7/32"
+    ]
+  },
+  {
+    "id": "hard-vertex-1",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Functions",
+    "type": "graphic",
+    "question": "Mark the lowest point of y = x² − 2x + 4.",
+    "answer": "(1, 3)",
+    "hints": [
+      "Complete the square.",
+      "Use half the coefficient of x inside the square.",
+      "The square (x − 1)² contributes a constant of 1."
+    ],
+    "solution": [
+      "Rewrite the expression as (x − 1)² + 3.",
+      "The square reaches zero at x = 1. The minimum point is (1, 3)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [],
+      "size": 6
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-vertex-2",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Functions",
+    "type": "graphic",
+    "question": "Mark the lowest point of y = x² − 4x + 6.",
+    "answer": "(2, 2)",
+    "hints": [
+      "Complete the square.",
+      "Use half the coefficient of x inside the square.",
+      "The square (x − 2)² contributes a constant of 4."
+    ],
+    "solution": [
+      "Rewrite the expression as (x − 2)² + 2.",
+      "The square reaches zero at x = 2. The minimum point is (2, 2)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [],
+      "size": 6
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-vertex-3",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Functions",
+    "type": "graphic",
+    "question": "Mark the lowest point of y = x² − 6x + 13.",
+    "answer": "(3, 4)",
+    "hints": [
+      "Complete the square.",
+      "Use half the coefficient of x inside the square.",
+      "The square (x − 3)² contributes a constant of 9."
+    ],
+    "solution": [
+      "Rewrite the expression as (x − 3)² + 4.",
+      "The square reaches zero at x = 3. The minimum point is (3, 4)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [],
+      "size": 6
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-vertex-4",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Functions",
+    "type": "graphic",
+    "question": "Mark the lowest point of y = x² − 8x + 21.",
+    "answer": "(4, 5)",
+    "hints": [
+      "Complete the square.",
+      "Use half the coefficient of x inside the square.",
+      "The square (x − 4)² contributes a constant of 16."
+    ],
+    "solution": [
+      "Rewrite the expression as (x − 4)² + 5.",
+      "The square reaches zero at x = 4. The minimum point is (4, 5)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [],
+      "size": 6
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-vertex-5",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Functions",
+    "type": "graphic",
+    "question": "Mark the lowest point of y = x² − 10x + 26.",
+    "answer": "(5, 1)",
+    "hints": [
+      "Complete the square.",
+      "Use half the coefficient of x inside the square.",
+      "The square (x − 5)² contributes a constant of 25."
+    ],
+    "solution": [
+      "Rewrite the expression as (x − 5)² + 1.",
+      "The square reaches zero at x = 5. The minimum point is (5, 1)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [],
+      "size": 6
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-series-1",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Sequences",
+    "type": "number",
+    "question": "Find the exact value of 1/(1 × 2) + 1/(2 × 3) + … + 1/(4 × 5).",
+    "answer": "4/5",
+    "hints": [
+      "Turn products in denominators into differences.",
+      "Try subtracting consecutive unit fractions.",
+      "1/[k(k + 1)] equals 1/k − 1/(k + 1)."
+    ],
+    "solution": [
+      "Every negative inner fraction cancels the next positive one.",
+      "The first and last terms survive. 1 − 1/5 = 4/5."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-series-2",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Sequences",
+    "type": "number",
+    "question": "Find the exact value of 1/(1 × 2) + 1/(2 × 3) + … + 1/(5 × 6).",
+    "answer": "5/6",
+    "hints": [
+      "Turn products in denominators into differences.",
+      "Try subtracting consecutive unit fractions.",
+      "1/[k(k + 1)] equals 1/k − 1/(k + 1)."
+    ],
+    "solution": [
+      "Every negative inner fraction cancels the next positive one.",
+      "The first and last terms survive. 1 − 1/6 = 5/6."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-series-3",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Sequences",
+    "type": "number",
+    "question": "Find the exact value of 1/(1 × 2) + 1/(2 × 3) + … + 1/(6 × 7).",
+    "answer": "6/7",
+    "hints": [
+      "Turn products in denominators into differences.",
+      "Try subtracting consecutive unit fractions.",
+      "1/[k(k + 1)] equals 1/k − 1/(k + 1)."
+    ],
+    "solution": [
+      "Every negative inner fraction cancels the next positive one.",
+      "The first and last terms survive. 1 − 1/7 = 6/7."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-series-4",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Sequences",
+    "type": "number",
+    "question": "Find the exact value of 1/(1 × 2) + 1/(2 × 3) + … + 1/(7 × 8).",
+    "answer": "7/8",
+    "hints": [
+      "Turn products in denominators into differences.",
+      "Try subtracting consecutive unit fractions.",
+      "1/[k(k + 1)] equals 1/k − 1/(k + 1)."
+    ],
+    "solution": [
+      "Every negative inner fraction cancels the next positive one.",
+      "The first and last terms survive. 1 − 1/8 = 7/8."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-series-5",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Sequences",
+    "type": "number",
+    "question": "Find the exact value of 1/(1 × 2) + 1/(2 × 3) + … + 1/(8 × 9).",
+    "answer": "8/9",
+    "hints": [
+      "Turn products in denominators into differences.",
+      "Try subtracting consecutive unit fractions.",
+      "1/[k(k + 1)] equals 1/k − 1/(k + 1)."
+    ],
+    "solution": [
+      "Every negative inner fraction cancels the next positive one.",
+      "The first and last terms survive. 1 − 1/9 = 8/9."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-average-1",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Statistics",
+    "type": "choice",
+    "question": "The mean of five distinct positive integers is 12. How large can the largest integer be?",
+    "answer": "50",
+    "hints": [
+      "A fixed mean fixes the total.",
+      "Make the other four numbers as small as possible.",
+      "Distinct positive integers start at 1, 2, 3 and 4."
+    ],
+    "solution": [
+      "The total is 60. The smallest possible sum of the other four is 10.",
+      "The largest can be 60 − 10 = 50. It is greater than 4, so this works."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "50",
+      "54",
+      "46",
+      "58"
+    ]
+  },
+  {
+    "id": "hard-average-2",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Statistics",
+    "type": "choice",
+    "question": "The mean of five distinct positive integers is 13. How large can the largest integer be?",
+    "answer": "55",
+    "hints": [
+      "A fixed mean fixes the total.",
+      "Make the other four numbers as small as possible.",
+      "Distinct positive integers start at 1, 2, 3 and 4."
+    ],
+    "solution": [
+      "The total is 65. The smallest possible sum of the other four is 10.",
+      "The largest can be 65 − 10 = 55. It is greater than 4, so this works."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "65",
+      "60",
+      "50",
+      "55"
+    ]
+  },
+  {
+    "id": "hard-average-3",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Statistics",
+    "type": "choice",
+    "question": "The mean of five distinct positive integers is 14. How large can the largest integer be?",
+    "answer": "60",
+    "hints": [
+      "A fixed mean fixes the total.",
+      "Make the other four numbers as small as possible.",
+      "Distinct positive integers start at 1, 2, 3 and 4."
+    ],
+    "solution": [
+      "The total is 70. The smallest possible sum of the other four is 10.",
+      "The largest can be 70 − 10 = 60. It is greater than 4, so this works."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "59",
+      "61",
+      "60",
+      "62"
+    ]
+  },
+  {
+    "id": "hard-average-4",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Statistics",
+    "type": "choice",
+    "question": "The mean of five distinct positive integers is 15. How large can the largest integer be?",
+    "answer": "65",
+    "hints": [
+      "A fixed mean fixes the total.",
+      "Make the other four numbers as small as possible.",
+      "Distinct positive integers start at 1, 2, 3 and 4."
+    ],
+    "solution": [
+      "The total is 75. The smallest possible sum of the other four is 10.",
+      "The largest can be 75 − 10 = 65. It is greater than 4, so this works."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "72",
+      "65",
+      "58",
+      "79"
+    ]
+  },
+  {
+    "id": "hard-average-5",
+    "difficulty": "hard",
+    "rank": 2,
+    "category": "Statistics",
+    "type": "choice",
+    "question": "The mean of five distinct positive integers is 16. How large can the largest integer be?",
+    "answer": "70",
+    "hints": [
+      "A fixed mean fixes the total.",
+      "Make the other four numbers as small as possible.",
+      "Distinct positive integers start at 1, 2, 3 and 4."
+    ],
+    "solution": [
+      "The total is 80. The smallest possible sum of the other four is 10.",
+      "The largest can be 80 − 10 = 70. It is greater than 4, so this works."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "70",
+      "78",
+      "62",
+      "86"
+    ]
+  },
+  {
+    "id": "hard-gcd-1",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Number theory",
+    "type": "choice",
+    "question": "Two positive integers have greatest common divisor 3 and least common multiple 90. One integer is 15. What is the other?",
+    "answer": "18",
+    "hints": [
+      "Connect the gcd and lcm through a product.",
+      "Compare prime exponents in the two integers.",
+      "Their product is gcd × lcm."
+    ],
+    "solution": [
+      "The two numbers multiply to 3 × 90 = 270.",
+      "Divide by 15. The other number is 18."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "After dividing both by 3, the coprime parts multiply to 30. One is 5, so the other is 6.",
+    "choices": [
+      "18",
+      "19",
+      "17",
+      "20"
+    ]
+  },
+  {
+    "id": "hard-gcd-2",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Number theory",
+    "type": "choice",
+    "question": "Two positive integers have greatest common divisor 4 and least common multiple 120. One integer is 20. What is the other?",
+    "answer": "24",
+    "hints": [
+      "Connect the gcd and lcm through a product.",
+      "Compare prime exponents in the two integers.",
+      "Their product is gcd × lcm."
+    ],
+    "solution": [
+      "The two numbers multiply to 4 × 120 = 480.",
+      "Divide by 20. The other number is 24."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "After dividing both by 4, the coprime parts multiply to 30. One is 5, so the other is 6.",
+    "choices": [
+      "26",
+      "25",
+      "23",
+      "24"
+    ]
+  },
+  {
+    "id": "hard-gcd-3",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Number theory",
+    "type": "choice",
+    "question": "Two positive integers have greatest common divisor 5 and least common multiple 150. One integer is 25. What is the other?",
+    "answer": "30",
+    "hints": [
+      "Connect the gcd and lcm through a product.",
+      "Compare prime exponents in the two integers.",
+      "Their product is gcd × lcm."
+    ],
+    "solution": [
+      "The two numbers multiply to 5 × 150 = 750.",
+      "Divide by 25. The other number is 30."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "After dividing both by 5, the coprime parts multiply to 30. One is 5, so the other is 6.",
+    "choices": [
+      "28",
+      "32",
+      "30",
+      "34"
+    ]
+  },
+  {
+    "id": "hard-gcd-4",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Number theory",
+    "type": "choice",
+    "question": "Two positive integers have greatest common divisor 6 and least common multiple 180. One integer is 30. What is the other?",
+    "answer": "36",
+    "hints": [
+      "Connect the gcd and lcm through a product.",
+      "Compare prime exponents in the two integers.",
+      "Their product is gcd × lcm."
+    ],
+    "solution": [
+      "The two numbers multiply to 6 × 180 = 1080.",
+      "Divide by 30. The other number is 36."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "After dividing both by 6, the coprime parts multiply to 30. One is 5, so the other is 6.",
+    "choices": [
+      "40",
+      "36",
+      "32",
+      "44"
+    ]
+  },
+  {
+    "id": "hard-gcd-5",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Number theory",
+    "type": "choice",
+    "question": "Two positive integers have greatest common divisor 7 and least common multiple 210. One integer is 35. What is the other?",
+    "answer": "42",
+    "hints": [
+      "Connect the gcd and lcm through a product.",
+      "Compare prime exponents in the two integers.",
+      "Their product is gcd × lcm."
+    ],
+    "solution": [
+      "The two numbers multiply to 7 × 210 = 1470.",
+      "Divide by 35. The other number is 42."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "After dividing both by 7, the coprime parts multiply to 30. One is 5, so the other is 6.",
+    "choices": [
+      "42",
+      "47",
+      "37",
+      "52"
+    ]
+  },
+  {
+    "id": "hard-integral-1",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Algebra",
+    "type": "graphic",
+    "question": "Mark the greatest integer x satisfying x² − 4x < 0.",
+    "answer": "3",
+    "hints": [
+      "Look for an interval bounded by two roots.",
+      "Complete the square.",
+      "The inequality becomes (x − 2)² < 4."
+    ],
+    "solution": [
+      "The distance from 2 must be strictly less than 2. Thus 0 < x < 4.",
+      "The upper endpoint is excluded. The largest allowed integer is 3."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": -2,
+      "end": 6,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-integral-2",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Algebra",
+    "type": "graphic",
+    "question": "Mark the greatest integer x satisfying x² − 6x + 5 < 0.",
+    "answer": "4",
+    "hints": [
+      "Look for an interval bounded by two roots.",
+      "Complete the square.",
+      "The inequality becomes (x − 3)² < 4."
+    ],
+    "solution": [
+      "The distance from 3 must be strictly less than 2. Thus 1 < x < 5.",
+      "The upper endpoint is excluded. The largest allowed integer is 4."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": -1,
+      "end": 7,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-integral-3",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Algebra",
+    "type": "graphic",
+    "question": "Mark the greatest integer x satisfying x² − 8x + 12 < 0.",
+    "answer": "5",
+    "hints": [
+      "Look for an interval bounded by two roots.",
+      "Complete the square.",
+      "The inequality becomes (x − 4)² < 4."
+    ],
+    "solution": [
+      "The distance from 4 must be strictly less than 2. Thus 2 < x < 6.",
+      "The upper endpoint is excluded. The largest allowed integer is 5."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 8,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-integral-4",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Algebra",
+    "type": "graphic",
+    "question": "Mark the greatest integer x satisfying x² − 10x + 21 < 0.",
+    "answer": "6",
+    "hints": [
+      "Look for an interval bounded by two roots.",
+      "Complete the square.",
+      "The inequality becomes (x − 5)² < 4."
+    ],
+    "solution": [
+      "The distance from 5 must be strictly less than 2. Thus 3 < x < 7.",
+      "The upper endpoint is excluded. The largest allowed integer is 6."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 1,
+      "end": 9,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-integral-5",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Algebra",
+    "type": "graphic",
+    "question": "Mark the greatest integer x satisfying x² − 12x + 32 < 0.",
+    "answer": "7",
+    "hints": [
+      "Look for an interval bounded by two roots.",
+      "Complete the square.",
+      "The inequality becomes (x − 6)² < 4."
+    ],
+    "solution": [
+      "The distance from 6 must be strictly less than 2. Thus 4 < x < 8.",
+      "The upper endpoint is excluded. The largest allowed integer is 7."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 2,
+      "end": 10,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-paths-1",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Combinatorics",
+    "type": "number",
+    "question": "Travel from (0, 0) to (3, 3) using only unit steps right or up. How many paths avoid (1, 1)?",
+    "answer": "8",
+    "hints": [
+      "Count all paths, then remove those through the forbidden point.",
+      "Each route has three upward steps. Choose their positions.",
+      "There are 2 ways to reach (1, 1). From there choose 2 up steps among 4 moves."
+    ],
+    "solution": [
+      "All routes number C(6, 3) = 20. The forbidden ones number 2 × C(4, 2) = 12.",
+      "Subtract to get 20 − 12 = 8 valid paths."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 3,
+      "cols": 3,
+      "blocked": [
+        1,
+        1
+      ]
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-paths-2",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Combinatorics",
+    "type": "number",
+    "question": "Travel from (0, 0) to (4, 3) using only unit steps right or up. How many paths avoid (1, 1)?",
+    "answer": "15",
+    "hints": [
+      "Count all paths, then remove those through the forbidden point.",
+      "Each route has three upward steps. Choose their positions.",
+      "There are 2 ways to reach (1, 1). From there choose 2 up steps among 5 moves."
+    ],
+    "solution": [
+      "All routes number C(7, 3) = 35. The forbidden ones number 2 × C(5, 2) = 20.",
+      "Subtract to get 35 − 20 = 15 valid paths."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 3,
+      "cols": 4,
+      "blocked": [
+        1,
+        1
+      ]
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-paths-3",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Combinatorics",
+    "type": "number",
+    "question": "Travel from (0, 0) to (5, 3) using only unit steps right or up. How many paths avoid (1, 1)?",
+    "answer": "26",
+    "hints": [
+      "Count all paths, then remove those through the forbidden point.",
+      "Each route has three upward steps. Choose their positions.",
+      "There are 2 ways to reach (1, 1). From there choose 2 up steps among 6 moves."
+    ],
+    "solution": [
+      "All routes number C(8, 3) = 56. The forbidden ones number 2 × C(6, 2) = 30.",
+      "Subtract to get 56 − 30 = 26 valid paths."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 3,
+      "cols": 5,
+      "blocked": [
+        1,
+        1
+      ]
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-paths-4",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Combinatorics",
+    "type": "number",
+    "question": "Travel from (0, 0) to (6, 3) using only unit steps right or up. How many paths avoid (1, 1)?",
+    "answer": "42",
+    "hints": [
+      "Count all paths, then remove those through the forbidden point.",
+      "Each route has three upward steps. Choose their positions.",
+      "There are 2 ways to reach (1, 1). From there choose 2 up steps among 7 moves."
+    ],
+    "solution": [
+      "All routes number C(9, 3) = 84. The forbidden ones number 2 × C(7, 2) = 42.",
+      "Subtract to get 84 − 42 = 42 valid paths."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 3,
+      "cols": 6,
+      "blocked": [
+        1,
+        1
+      ]
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-paths-5",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Combinatorics",
+    "type": "number",
+    "question": "Travel from (0, 0) to (7, 3) using only unit steps right or up. How many paths avoid (1, 1)?",
+    "answer": "64",
+    "hints": [
+      "Count all paths, then remove those through the forbidden point.",
+      "Each route has three upward steps. Choose their positions.",
+      "There are 2 ways to reach (1, 1). From there choose 2 up steps among 8 moves."
+    ],
+    "solution": [
+      "All routes number C(10, 3) = 120. The forbidden ones number 2 × C(8, 2) = 56.",
+      "Subtract to get 120 − 56 = 64 valid paths."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 3,
+      "cols": 7,
+      "blocked": [
+        1,
+        1
+      ]
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-condition-1",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Probability",
+    "type": "number",
+    "question": "Two fair dice are rolled. Given that at least one shows 2, what is the probability that their sum is greater than 3?",
+    "answer": "9/11",
+    "hints": [
+      "First shrink the sample space.",
+      "There are 6 pairs for each position of 2, with one overlap.",
+      "The other die must be at least 2. Count the double only once."
+    ],
+    "solution": [
+      "The condition leaves 6 + 6 − 1 = 11 pairs. For either order the other die can show any value from 2 through 6.",
+      "Subtract the double count. There are 2 × 5 − 1 = 9 good pairs, giving 9/11."
+    ],
+    "visual": {
+      "kind": "dice",
+      "test": "given",
+      "value": 2
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-condition-2",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Probability",
+    "type": "number",
+    "question": "Two fair dice are rolled. Given that at least one shows 3, what is the probability that their sum is greater than 5?",
+    "answer": "7/11",
+    "hints": [
+      "First shrink the sample space.",
+      "There are 6 pairs for each position of 3, with one overlap.",
+      "The other die must be at least 3. Count the double only once."
+    ],
+    "solution": [
+      "The condition leaves 6 + 6 − 1 = 11 pairs. For either order the other die can show any value from 3 through 6.",
+      "Subtract the double count. There are 2 × 4 − 1 = 7 good pairs, giving 7/11."
+    ],
+    "visual": {
+      "kind": "dice",
+      "test": "given",
+      "value": 3
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-condition-3",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Probability",
+    "type": "number",
+    "question": "Two fair dice are rolled. Given that at least one shows 4, what is the probability that their sum is greater than 7?",
+    "answer": "5/11",
+    "hints": [
+      "First shrink the sample space.",
+      "There are 6 pairs for each position of 4, with one overlap.",
+      "The other die must be at least 4. Count the double only once."
+    ],
+    "solution": [
+      "The condition leaves 6 + 6 − 1 = 11 pairs. For either order the other die can show any value from 4 through 6.",
+      "Subtract the double count. There are 2 × 3 − 1 = 5 good pairs, giving 5/11."
+    ],
+    "visual": {
+      "kind": "dice",
+      "test": "given",
+      "value": 4
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-condition-4",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Probability",
+    "type": "number",
+    "question": "Two fair dice are rolled. Given that at least one shows 5, what is the probability that their sum is greater than 9?",
+    "answer": "3/11",
+    "hints": [
+      "First shrink the sample space.",
+      "There are 6 pairs for each position of 5, with one overlap.",
+      "The other die must be at least 5. Count the double only once."
+    ],
+    "solution": [
+      "The condition leaves 6 + 6 − 1 = 11 pairs. For either order the other die can show any value from 5 through 6.",
+      "Subtract the double count. There are 2 × 2 − 1 = 3 good pairs, giving 3/11."
+    ],
+    "visual": {
+      "kind": "dice",
+      "test": "given",
+      "value": 5
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-condition-5",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Probability",
+    "type": "number",
+    "question": "Two fair dice are rolled. Given that at least one shows 6, what is the probability that their sum is greater than 11?",
+    "answer": "1/11",
+    "hints": [
+      "First shrink the sample space.",
+      "There are 6 pairs for each position of 6, with one overlap.",
+      "The other die must be at least 6. Count the double only once."
+    ],
+    "solution": [
+      "The condition leaves 6 + 6 − 1 = 11 pairs. For either order the other die can show any value from 6 through 6.",
+      "Subtract the double count. There are 2 × 1 − 1 = 1 good pairs, giving 1/11."
+    ],
+    "visual": {
+      "kind": "dice",
+      "test": "given",
+      "value": 6
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-centroid-1",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Geometry",
+    "type": "graphic",
+    "question": "Mark the centroid of the triangle with vertices (0, 1), (2, 1) and (1, 4).",
+    "answer": "(1, 2)",
+    "hints": [
+      "The centroid balances all three vertices.",
+      "Average the coordinates separately.",
+      "The x-coordinates sum to 3, and the y-coordinates sum to 6."
+    ],
+    "solution": [
+      "The horizontal mean is 3 ÷ 3 = 1.",
+      "The vertical mean is 6 ÷ 3 = 2. The centroid is (1, 2)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "size": 6,
+      "connect": true
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-centroid-2",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Geometry",
+    "type": "graphic",
+    "question": "Mark the centroid of the triangle with vertices (1, 2), (3, 2) and (2, 5).",
+    "answer": "(2, 3)",
+    "hints": [
+      "The centroid balances all three vertices.",
+      "Average the coordinates separately.",
+      "The x-coordinates sum to 6, and the y-coordinates sum to 9."
+    ],
+    "solution": [
+      "The horizontal mean is 6 ÷ 3 = 2.",
+      "The vertical mean is 9 ÷ 3 = 3. The centroid is (2, 3)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "size": 6,
+      "connect": true
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-centroid-3",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Geometry",
+    "type": "graphic",
+    "question": "Mark the centroid of the triangle with vertices (2, 3), (4, 3) and (3, 6).",
+    "answer": "(3, 4)",
+    "hints": [
+      "The centroid balances all three vertices.",
+      "Average the coordinates separately.",
+      "The x-coordinates sum to 9, and the y-coordinates sum to 12."
+    ],
+    "solution": [
+      "The horizontal mean is 9 ÷ 3 = 3.",
+      "The vertical mean is 12 ÷ 3 = 4. The centroid is (3, 4)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "size": 6,
+      "connect": true
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-centroid-4",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Geometry",
+    "type": "graphic",
+    "question": "Mark the centroid of the triangle with vertices (3, 1), (5, 1) and (4, 4).",
+    "answer": "(4, 2)",
+    "hints": [
+      "The centroid balances all three vertices.",
+      "Average the coordinates separately.",
+      "The x-coordinates sum to 12, and the y-coordinates sum to 6."
+    ],
+    "solution": [
+      "The horizontal mean is 12 ÷ 3 = 4.",
+      "The vertical mean is 6 ÷ 3 = 2. The centroid is (4, 2)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          3,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "size": 6,
+      "connect": true
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-centroid-5",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Geometry",
+    "type": "graphic",
+    "question": "Mark the centroid of the triangle with vertices (4, 2), (6, 2) and (5, 5).",
+    "answer": "(5, 3)",
+    "hints": [
+      "The centroid balances all three vertices.",
+      "Average the coordinates separately.",
+      "The x-coordinates sum to 15, and the y-coordinates sum to 9."
+    ],
+    "solution": [
+      "The horizontal mean is 15 ÷ 3 = 5.",
+      "The vertical mean is 9 ÷ 3 = 3. The centroid is (5, 3)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          4,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "size": 6,
+      "connect": true
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-sequence-1",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Sequences",
+    "type": "choice",
+    "question": "A sequence starts at a₁ = 2 and obeys aₙ₊₁ = 2aₙ + 1. What is term 5?",
+    "answer": "47",
+    "hints": [
+      "Shift the sequence to remove the extra 1.",
+      "Add 1 to each side of the recurrence.",
+      "The shifted sequence starts at 3 and doubles each step."
+    ],
+    "solution": [
+      "Since aₙ₊₁ + 1 = 2(aₙ + 1), the shifted term 5 equals 3 × 2^4 = 48.",
+      "Undo the shift. The required term is 47."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "47",
+      "48",
+      "46",
+      "49"
+    ]
+  },
+  {
+    "id": "hard-sequence-2",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Sequences",
+    "type": "choice",
+    "question": "A sequence starts at a₁ = 3 and obeys aₙ₊₁ = 2aₙ + 1. What is term 6?",
+    "answer": "127",
+    "hints": [
+      "Shift the sequence to remove the extra 1.",
+      "Add 1 to each side of the recurrence.",
+      "The shifted sequence starts at 4 and doubles each step."
+    ],
+    "solution": [
+      "Since aₙ₊₁ + 1 = 2(aₙ + 1), the shifted term 6 equals 4 × 2^5 = 128.",
+      "Undo the shift. The required term is 127."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "131",
+      "129",
+      "125",
+      "127"
+    ]
+  },
+  {
+    "id": "hard-sequence-3",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Sequences",
+    "type": "choice",
+    "question": "A sequence starts at a₁ = 4 and obeys aₙ₊₁ = 2aₙ + 1. What is term 7?",
+    "answer": "319",
+    "hints": [
+      "Shift the sequence to remove the extra 1.",
+      "Add 1 to each side of the recurrence.",
+      "The shifted sequence starts at 5 and doubles each step."
+    ],
+    "solution": [
+      "Since aₙ₊₁ + 1 = 2(aₙ + 1), the shifted term 7 equals 5 × 2^6 = 320.",
+      "Undo the shift. The required term is 319."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "289",
+      "349",
+      "319",
+      "379"
+    ]
+  },
+  {
+    "id": "hard-sequence-4",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Sequences",
+    "type": "choice",
+    "question": "A sequence starts at a₁ = 5 and obeys aₙ₊₁ = 2aₙ + 1. What is term 8?",
+    "answer": "767",
+    "hints": [
+      "Shift the sequence to remove the extra 1.",
+      "Add 1 to each side of the recurrence.",
+      "The shifted sequence starts at 6 and doubles each step."
+    ],
+    "solution": [
+      "Since aₙ₊₁ + 1 = 2(aₙ + 1), the shifted term 8 equals 6 × 2^7 = 768.",
+      "Undo the shift. The required term is 767."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "781",
+      "767",
+      "753",
+      "795"
+    ]
+  },
+  {
+    "id": "hard-sequence-5",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Sequences",
+    "type": "choice",
+    "question": "A sequence starts at a₁ = 6 and obeys aₙ₊₁ = 2aₙ + 1. What is term 9?",
+    "answer": "1791",
+    "hints": [
+      "Shift the sequence to remove the extra 1.",
+      "Add 1 to each side of the recurrence.",
+      "The shifted sequence starts at 7 and doubles each step."
+    ],
+    "solution": [
+      "Since aₙ₊₁ + 1 = 2(aₙ + 1), the shifted term 9 equals 7 × 2^8 = 1792.",
+      "Undo the shift. The required term is 1791."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "1791",
+      "1901",
+      "1681",
+      "2011"
+    ]
+  },
+  {
+    "id": "hard-grid-1",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Counting",
+    "type": "number",
+    "question": "How many axis-aligned rectangles in this 3 by 3 grid contain the bottom-left unit cell? Include squares.",
+    "answer": "9",
+    "hints": [
+      "Focus on which boundaries are forced.",
+      "The rectangle must reach the bottom and left edges.",
+      "Choose the top and right boundaries independently."
+    ],
+    "solution": [
+      "The left and bottom boundaries are fixed. There are 3 possible widths and 3 possible heights.",
+      "Multiply to obtain 3 × 3 = 9 rectangles."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 3,
+      "cols": 3,
+      "target": true
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-grid-2",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Counting",
+    "type": "number",
+    "question": "How many axis-aligned rectangles in this 4 by 4 grid contain the bottom-left unit cell? Include squares.",
+    "answer": "16",
+    "hints": [
+      "Focus on which boundaries are forced.",
+      "The rectangle must reach the bottom and left edges.",
+      "Choose the top and right boundaries independently."
+    ],
+    "solution": [
+      "The left and bottom boundaries are fixed. There are 4 possible widths and 4 possible heights.",
+      "Multiply to obtain 4 × 4 = 16 rectangles."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 4,
+      "cols": 4,
+      "target": true
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-grid-3",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Counting",
+    "type": "number",
+    "question": "How many axis-aligned rectangles in this 5 by 5 grid contain the bottom-left unit cell? Include squares.",
+    "answer": "25",
+    "hints": [
+      "Focus on which boundaries are forced.",
+      "The rectangle must reach the bottom and left edges.",
+      "Choose the top and right boundaries independently."
+    ],
+    "solution": [
+      "The left and bottom boundaries are fixed. There are 5 possible widths and 5 possible heights.",
+      "Multiply to obtain 5 × 5 = 25 rectangles."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 5,
+      "cols": 5,
+      "target": true
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-grid-4",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Counting",
+    "type": "number",
+    "question": "How many axis-aligned rectangles in this 6 by 6 grid contain the bottom-left unit cell? Include squares.",
+    "answer": "36",
+    "hints": [
+      "Focus on which boundaries are forced.",
+      "The rectangle must reach the bottom and left edges.",
+      "Choose the top and right boundaries independently."
+    ],
+    "solution": [
+      "The left and bottom boundaries are fixed. There are 6 possible widths and 6 possible heights.",
+      "Multiply to obtain 6 × 6 = 36 rectangles."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 6,
+      "cols": 6,
+      "target": true
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-grid-5",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Counting",
+    "type": "number",
+    "question": "How many axis-aligned rectangles in this 7 by 7 grid contain the bottom-left unit cell? Include squares.",
+    "answer": "49",
+    "hints": [
+      "Focus on which boundaries are forced.",
+      "The rectangle must reach the bottom and left edges.",
+      "Choose the top and right boundaries independently."
+    ],
+    "solution": [
+      "The left and bottom boundaries are fixed. There are 7 possible widths and 7 possible heights.",
+      "Multiply to obtain 7 × 7 = 49 rectangles."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 7,
+      "cols": 7,
+      "target": true
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-inclusion-1",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Logic",
+    "type": "choice",
+    "question": "How many integers from 1 to 60 are divisible by 2 or 3 but not by 6?",
+    "answer": "30",
+    "hints": [
+      "Draw the sets of multiples of 2 and 3.",
+      "Numbers divisible by 6 belong to both sets.",
+      "Remove the shared multiples once from each count."
+    ],
+    "solution": [
+      "There are 30 multiples of 2, 20 of 3 and 10 of 6.",
+      "Subtract the overlap twice to exclude it completely. 30 + 20 − 2 × 10 = 30."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "In every block of six consecutive integers, exactly three qualify. Count the blocks and multiply by 3.",
+    "choices": [
+      "30",
+      "32",
+      "28",
+      "34"
+    ]
+  },
+  {
+    "id": "hard-inclusion-2",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Logic",
+    "type": "choice",
+    "question": "How many integers from 1 to 90 are divisible by 2 or 3 but not by 6?",
+    "answer": "45",
+    "hints": [
+      "Draw the sets of multiples of 2 and 3.",
+      "Numbers divisible by 6 belong to both sets.",
+      "Remove the shared multiples once from each count."
+    ],
+    "solution": [
+      "There are 45 multiples of 2, 30 of 3 and 15 of 6.",
+      "Subtract the overlap twice to exclude it completely. 45 + 30 − 2 × 15 = 45."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "In every block of six consecutive integers, exactly three qualify. Count the blocks and multiply by 3.",
+    "choices": [
+      "49",
+      "47",
+      "43",
+      "45"
+    ]
+  },
+  {
+    "id": "hard-inclusion-3",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Logic",
+    "type": "choice",
+    "question": "How many integers from 1 to 120 are divisible by 2 or 3 but not by 6?",
+    "answer": "60",
+    "hints": [
+      "Draw the sets of multiples of 2 and 3.",
+      "Numbers divisible by 6 belong to both sets.",
+      "Remove the shared multiples once from each count."
+    ],
+    "solution": [
+      "There are 60 multiples of 2, 40 of 3 and 20 of 6.",
+      "Subtract the overlap twice to exclude it completely. 60 + 40 − 2 × 20 = 60."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "In every block of six consecutive integers, exactly three qualify. Count the blocks and multiply by 3.",
+    "choices": [
+      "54",
+      "66",
+      "60",
+      "72"
+    ]
+  },
+  {
+    "id": "hard-inclusion-4",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Logic",
+    "type": "choice",
+    "question": "How many integers from 1 to 150 are divisible by 2 or 3 but not by 6?",
+    "answer": "75",
+    "hints": [
+      "Draw the sets of multiples of 2 and 3.",
+      "Numbers divisible by 6 belong to both sets.",
+      "Remove the shared multiples once from each count."
+    ],
+    "solution": [
+      "There are 75 multiples of 2, 50 of 3 and 25 of 6.",
+      "Subtract the overlap twice to exclude it completely. 75 + 50 − 2 × 25 = 75."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "In every block of six consecutive integers, exactly three qualify. Count the blocks and multiply by 3.",
+    "choices": [
+      "77",
+      "75",
+      "73",
+      "79"
+    ]
+  },
+  {
+    "id": "hard-inclusion-5",
+    "difficulty": "hard",
+    "rank": 3,
+    "category": "Logic",
+    "type": "choice",
+    "question": "How many integers from 1 to 180 are divisible by 2 or 3 but not by 6?",
+    "answer": "90",
+    "hints": [
+      "Draw the sets of multiples of 2 and 3.",
+      "Numbers divisible by 6 belong to both sets.",
+      "Remove the shared multiples once from each count."
+    ],
+    "solution": [
+      "There are 90 multiples of 2, 60 of 3 and 30 of 6.",
+      "Subtract the overlap twice to exclude it completely. 90 + 60 − 2 × 30 = 90."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "In every block of six consecutive integers, exactly three qualify. Count the blocks and multiply by 3.",
+    "choices": [
+      "90",
+      "100",
+      "80",
+      "110"
+    ]
+  },
+  {
+    "id": "hard-maxarea-1",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Geometry",
+    "type": "graphic",
+    "question": "A rectangle has perimeter 20. Mark the side length giving its largest possible area.",
+    "answer": "5",
+    "hints": [
+      "Fix the sum of the two sides.",
+      "Write the area as x(10 − x).",
+      "This quadratic is symmetric about the midpoint of 0 and 10."
+    ],
+    "solution": [
+      "Complete the square. The area is 25 − (x − 5)².",
+      "The square is smallest at zero, so the maximum occurs at x = 5."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 2,
+      "end": 10,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "With a fixed sum, the product of two positive numbers is largest when they are equal.",
+    "choices": []
+  },
+  {
+    "id": "hard-maxarea-2",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Geometry",
+    "type": "graphic",
+    "question": "A rectangle has perimeter 24. Mark the side length giving its largest possible area.",
+    "answer": "6",
+    "hints": [
+      "Fix the sum of the two sides.",
+      "Write the area as x(12 − x).",
+      "This quadratic is symmetric about the midpoint of 0 and 12."
+    ],
+    "solution": [
+      "Complete the square. The area is 36 − (x − 6)².",
+      "The square is smallest at zero, so the maximum occurs at x = 6."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 3,
+      "end": 11,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "With a fixed sum, the product of two positive numbers is largest when they are equal.",
+    "choices": []
+  },
+  {
+    "id": "hard-maxarea-3",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Geometry",
+    "type": "graphic",
+    "question": "A rectangle has perimeter 28. Mark the side length giving its largest possible area.",
+    "answer": "7",
+    "hints": [
+      "Fix the sum of the two sides.",
+      "Write the area as x(14 − x).",
+      "This quadratic is symmetric about the midpoint of 0 and 14."
+    ],
+    "solution": [
+      "Complete the square. The area is 49 − (x − 7)².",
+      "The square is smallest at zero, so the maximum occurs at x = 7."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 4,
+      "end": 12,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "With a fixed sum, the product of two positive numbers is largest when they are equal.",
+    "choices": []
+  },
+  {
+    "id": "hard-maxarea-4",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Geometry",
+    "type": "graphic",
+    "question": "A rectangle has perimeter 32. Mark the side length giving its largest possible area.",
+    "answer": "8",
+    "hints": [
+      "Fix the sum of the two sides.",
+      "Write the area as x(16 − x).",
+      "This quadratic is symmetric about the midpoint of 0 and 16."
+    ],
+    "solution": [
+      "Complete the square. The area is 64 − (x − 8)².",
+      "The square is smallest at zero, so the maximum occurs at x = 8."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 5,
+      "end": 13,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "With a fixed sum, the product of two positive numbers is largest when they are equal.",
+    "choices": []
+  },
+  {
+    "id": "hard-maxarea-5",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Geometry",
+    "type": "graphic",
+    "question": "A rectangle has perimeter 36. Mark the side length giving its largest possible area.",
+    "answer": "9",
+    "hints": [
+      "Fix the sum of the two sides.",
+      "Write the area as x(18 − x).",
+      "This quadratic is symmetric about the midpoint of 0 and 18."
+    ],
+    "solution": [
+      "Complete the square. The area is 81 − (x − 9)².",
+      "The square is smallest at zero, so the maximum occurs at x = 9."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 6,
+      "end": 14,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "With a fixed sum, the product of two positive numbers is largest when they are equal.",
+    "choices": []
+  },
+  {
+    "id": "hard-zeros-1",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Number theory",
+    "type": "number",
+    "question": "What is the greatest integer k for which 3^k divides 22! exactly, with no remainder?",
+    "answer": "9",
+    "hints": [
+      "Count the copies of 3 contributed by all factors.",
+      "Count multiples of 3, then extra copies from 9 and 27.",
+      "The multiples of 3 supply 7 initial copies."
+    ],
+    "solution": [
+      "Multiples of 9 contribute 2 extra copies. Multiples of 27 add 0 more. None reach 81.",
+      "The exponent is 7 + 2 + 0 = 9."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-zeros-2",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Number theory",
+    "type": "number",
+    "question": "What is the greatest integer k for which 3^k divides 29! exactly, with no remainder?",
+    "answer": "13",
+    "hints": [
+      "Count the copies of 3 contributed by all factors.",
+      "Count multiples of 3, then extra copies from 9 and 27.",
+      "The multiples of 3 supply 9 initial copies."
+    ],
+    "solution": [
+      "Multiples of 9 contribute 3 extra copies. Multiples of 27 add 1 more. None reach 81.",
+      "The exponent is 9 + 3 + 1 = 13."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-zeros-3",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Number theory",
+    "type": "number",
+    "question": "What is the greatest integer k for which 3^k divides 36! exactly, with no remainder?",
+    "answer": "17",
+    "hints": [
+      "Count the copies of 3 contributed by all factors.",
+      "Count multiples of 3, then extra copies from 9 and 27.",
+      "The multiples of 3 supply 12 initial copies."
+    ],
+    "solution": [
+      "Multiples of 9 contribute 4 extra copies. Multiples of 27 add 1 more. None reach 81.",
+      "The exponent is 12 + 4 + 1 = 17."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-zeros-4",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Number theory",
+    "type": "number",
+    "question": "What is the greatest integer k for which 3^k divides 43! exactly, with no remainder?",
+    "answer": "19",
+    "hints": [
+      "Count the copies of 3 contributed by all factors.",
+      "Count multiples of 3, then extra copies from 9 and 27.",
+      "The multiples of 3 supply 14 initial copies."
+    ],
+    "solution": [
+      "Multiples of 9 contribute 4 extra copies. Multiples of 27 add 1 more. None reach 81.",
+      "The exponent is 14 + 4 + 1 = 19."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-zeros-5",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Number theory",
+    "type": "number",
+    "question": "What is the greatest integer k for which 3^k divides 50! exactly, with no remainder?",
+    "answer": "22",
+    "hints": [
+      "Count the copies of 3 contributed by all factors.",
+      "Count multiples of 3, then extra copies from 9 and 27.",
+      "The multiples of 3 supply 16 initial copies."
+    ],
+    "solution": [
+      "Multiples of 9 contribute 5 extra copies. Multiples of 27 add 1 more. None reach 81.",
+      "The exponent is 16 + 5 + 1 = 22."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-arrange-1",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Combinatorics",
+    "type": "choice",
+    "question": "A row has 5 seats. Choose exactly two to paint gold so that they do not touch. How many choices?",
+    "answer": "6",
+    "hints": [
+      "Start with all unordered pairs.",
+      "Remove the pairs sharing an edge.",
+      "Each gap between neighboring seats gives one forbidden pair."
+    ],
+    "solution": [
+      "All pairs total 5 × 4 ÷ 2 = 10. There are 4 adjacent pairs.",
+      "Subtract to leave 6 legal choices."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "6",
+      "7",
+      "5",
+      "8"
+    ]
+  },
+  {
+    "id": "hard-arrange-2",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Combinatorics",
+    "type": "choice",
+    "question": "A row has 6 seats. Choose exactly two to paint gold so that they do not touch. How many choices?",
+    "answer": "10",
+    "hints": [
+      "Start with all unordered pairs.",
+      "Remove the pairs sharing an edge.",
+      "Each gap between neighboring seats gives one forbidden pair."
+    ],
+    "solution": [
+      "All pairs total 6 × 5 ÷ 2 = 15. There are 5 adjacent pairs.",
+      "Subtract to leave 10 legal choices."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "12",
+      "11",
+      "9",
+      "10"
+    ]
+  },
+  {
+    "id": "hard-arrange-3",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Combinatorics",
+    "type": "choice",
+    "question": "A row has 7 seats. Choose exactly two to paint gold so that they do not touch. How many choices?",
+    "answer": "15",
+    "hints": [
+      "Start with all unordered pairs.",
+      "Remove the pairs sharing an edge.",
+      "Each gap between neighboring seats gives one forbidden pair."
+    ],
+    "solution": [
+      "All pairs total 7 × 6 ÷ 2 = 21. There are 6 adjacent pairs.",
+      "Subtract to leave 15 legal choices."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "14",
+      "16",
+      "15",
+      "17"
+    ]
+  },
+  {
+    "id": "hard-arrange-4",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Combinatorics",
+    "type": "choice",
+    "question": "A row has 8 seats. Choose exactly two to paint gold so that they do not touch. How many choices?",
+    "answer": "21",
+    "hints": [
+      "Start with all unordered pairs.",
+      "Remove the pairs sharing an edge.",
+      "Each gap between neighboring seats gives one forbidden pair."
+    ],
+    "solution": [
+      "All pairs total 8 × 7 ÷ 2 = 28. There are 7 adjacent pairs.",
+      "Subtract to leave 21 legal choices."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "23",
+      "21",
+      "19",
+      "25"
+    ]
+  },
+  {
+    "id": "hard-arrange-5",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Combinatorics",
+    "type": "choice",
+    "question": "A row has 9 seats. Choose exactly two to paint gold so that they do not touch. How many choices?",
+    "answer": "28",
+    "hints": [
+      "Start with all unordered pairs.",
+      "Remove the pairs sharing an edge.",
+      "Each gap between neighboring seats gives one forbidden pair."
+    ],
+    "solution": [
+      "All pairs total 9 × 8 ÷ 2 = 36. There are 8 adjacent pairs.",
+      "Subtract to leave 28 legal choices."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "28",
+      "31",
+      "25",
+      "34"
+    ]
+  },
+  {
+    "id": "hard-power-1",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Algebra",
+    "type": "number",
+    "question": "Real numbers p and q satisfy p + q = 6 and p² + q² = 20. Find p⁴ + q⁴.",
+    "answer": "272",
+    "hints": [
+      "Use the square of a sum twice.",
+      "Recover pq from (p + q)².",
+      "Twice the product is 36 − 20."
+    ],
+    "solution": [
+      "The product pq is 8. Squaring p² + q² includes the extra term 2p²q².",
+      "Subtract that term. 400 − 2 × 64 = 272."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-power-2",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Algebra",
+    "type": "number",
+    "question": "Real numbers p and q satisfy p + q = 8 and p² + q² = 34. Find p⁴ + q⁴.",
+    "answer": "706",
+    "hints": [
+      "Use the square of a sum twice.",
+      "Recover pq from (p + q)².",
+      "Twice the product is 64 − 34."
+    ],
+    "solution": [
+      "The product pq is 15. Squaring p² + q² includes the extra term 2p²q².",
+      "Subtract that term. 1156 − 2 × 225 = 706."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-power-3",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Algebra",
+    "type": "number",
+    "question": "Real numbers p and q satisfy p + q = 10 and p² + q² = 52. Find p⁴ + q⁴.",
+    "answer": "1552",
+    "hints": [
+      "Use the square of a sum twice.",
+      "Recover pq from (p + q)².",
+      "Twice the product is 100 − 52."
+    ],
+    "solution": [
+      "The product pq is 24. Squaring p² + q² includes the extra term 2p²q².",
+      "Subtract that term. 2704 − 2 × 576 = 1552."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-power-4",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Algebra",
+    "type": "number",
+    "question": "Real numbers p and q satisfy p + q = 12 and p² + q² = 74. Find p⁴ + q⁴.",
+    "answer": "3026",
+    "hints": [
+      "Use the square of a sum twice.",
+      "Recover pq from (p + q)².",
+      "Twice the product is 144 − 74."
+    ],
+    "solution": [
+      "The product pq is 35. Squaring p² + q² includes the extra term 2p²q².",
+      "Subtract that term. 5476 − 2 × 1225 = 3026."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-power-5",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Algebra",
+    "type": "number",
+    "question": "Real numbers p and q satisfy p + q = 14 and p² + q² = 100. Find p⁴ + q⁴.",
+    "answer": "5392",
+    "hints": [
+      "Use the square of a sum twice.",
+      "Recover pq from (p + q)².",
+      "Twice the product is 196 − 100."
+    ],
+    "solution": [
+      "The product pq is 48. Squaring p² + q² includes the extra term 2p²q².",
+      "Subtract that term. 10000 − 2 × 2304 = 5392."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-rotate-1",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "Turn A (1, 5) 90° counterclockwise about (3, 3), then reflect across x = 3. Mark the image.",
+    "answer": "(5, 1)",
+    "hints": [
+      "Work relative to the center of the grid.",
+      "A quarter-turn sends (u, v) to (−v, u).",
+      "In the original grid, this turn gives (6 − y, x)."
+    ],
+    "solution": [
+      "The rotated point is (1, 1). Reflection in x = 3 replaces the first coordinate by 6 minus itself.",
+      "The image is (5, 1). Together the moves exchange x and y."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          1,
+          5
+        ]
+      ],
+      "size": 6,
+      "mirror": 3,
+      "pivot": [
+        3,
+        3
+      ],
+      "rotation": -90
+    },
+    "alternative": "The combined motion is reflection in the diagonal y = x. Just swap the coordinates.",
+    "choices": []
+  },
+  {
+    "id": "hard-rotate-2",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "Turn A (2, 4) 90° counterclockwise about (3, 3), then reflect across x = 3. Mark the image.",
+    "answer": "(4, 2)",
+    "hints": [
+      "Work relative to the center of the grid.",
+      "A quarter-turn sends (u, v) to (−v, u).",
+      "In the original grid, this turn gives (6 − y, x)."
+    ],
+    "solution": [
+      "The rotated point is (2, 2). Reflection in x = 3 replaces the first coordinate by 6 minus itself.",
+      "The image is (4, 2). Together the moves exchange x and y."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          2,
+          4
+        ]
+      ],
+      "size": 6,
+      "mirror": 3,
+      "pivot": [
+        3,
+        3
+      ],
+      "rotation": -90
+    },
+    "alternative": "The combined motion is reflection in the diagonal y = x. Just swap the coordinates.",
+    "choices": []
+  },
+  {
+    "id": "hard-rotate-3",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "Turn A (3, 2) 90° counterclockwise about (3, 3), then reflect across x = 3. Mark the image.",
+    "answer": "(2, 3)",
+    "hints": [
+      "Work relative to the center of the grid.",
+      "A quarter-turn sends (u, v) to (−v, u).",
+      "In the original grid, this turn gives (6 − y, x)."
+    ],
+    "solution": [
+      "The rotated point is (4, 3). Reflection in x = 3 replaces the first coordinate by 6 minus itself.",
+      "The image is (2, 3). Together the moves exchange x and y."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          3,
+          2
+        ]
+      ],
+      "size": 6,
+      "mirror": 3,
+      "pivot": [
+        3,
+        3
+      ],
+      "rotation": -90
+    },
+    "alternative": "The combined motion is reflection in the diagonal y = x. Just swap the coordinates.",
+    "choices": []
+  },
+  {
+    "id": "hard-rotate-4",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "Turn A (4, 1) 90° counterclockwise about (3, 3), then reflect across x = 3. Mark the image.",
+    "answer": "(1, 4)",
+    "hints": [
+      "Work relative to the center of the grid.",
+      "A quarter-turn sends (u, v) to (−v, u).",
+      "In the original grid, this turn gives (6 − y, x)."
+    ],
+    "solution": [
+      "The rotated point is (5, 4). Reflection in x = 3 replaces the first coordinate by 6 minus itself.",
+      "The image is (1, 4). Together the moves exchange x and y."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          4,
+          1
+        ]
+      ],
+      "size": 6,
+      "mirror": 3,
+      "pivot": [
+        3,
+        3
+      ],
+      "rotation": -90
+    },
+    "alternative": "The combined motion is reflection in the diagonal y = x. Just swap the coordinates.",
+    "choices": []
+  },
+  {
+    "id": "hard-rotate-5",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "Turn A (5, 3) 90° counterclockwise about (3, 3), then reflect across x = 3. Mark the image.",
+    "answer": "(3, 5)",
+    "hints": [
+      "Work relative to the center of the grid.",
+      "A quarter-turn sends (u, v) to (−v, u).",
+      "In the original grid, this turn gives (6 − y, x)."
+    ],
+    "solution": [
+      "The rotated point is (3, 5). Reflection in x = 3 replaces the first coordinate by 6 minus itself.",
+      "The image is (3, 5). Together the moves exchange x and y."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          5,
+          3
+        ]
+      ],
+      "size": 6,
+      "mirror": 3,
+      "pivot": [
+        3,
+        3
+      ],
+      "rotation": -90
+    },
+    "alternative": "The combined motion is reflection in the diagonal y = x. Just swap the coordinates.",
+    "choices": []
+  },
+  {
+    "id": "hard-expect-1",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Probability",
+    "type": "choice",
+    "question": "A fair coin is flipped 4 times. What is the expected number of adjacent pairs of flips that differ? Count overlapping pairs.",
+    "answer": "3/2",
+    "hints": [
+      "Treat each neighboring pair as one small experiment.",
+      "There is one pair per gap.",
+      "Each gap has probability 1/2 of showing a change."
+    ],
+    "solution": [
+      "There are 3 gaps. Each contributes an average of 1/2 because HT and TH are two of four equally likely pairs.",
+      "Expectations add even for overlapping pairs. The result is 3 × 1/2 = 3/2."
+    ],
+    "visual": {
+      "kind": "coins",
+      "count": 4,
+      "test": "changes"
+    },
+    "alternative": "",
+    "choices": [
+      "3/2",
+      "2",
+      "1",
+      "3/4"
+    ]
+  },
+  {
+    "id": "hard-expect-2",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Probability",
+    "type": "choice",
+    "question": "A fair coin is flipped 5 times. What is the expected number of adjacent pairs of flips that differ? Count overlapping pairs.",
+    "answer": "2",
+    "hints": [
+      "Treat each neighboring pair as one small experiment.",
+      "There is one pair per gap.",
+      "Each gap has probability 1/2 of showing a change."
+    ],
+    "solution": [
+      "There are 4 gaps. Each contributes an average of 1/2 because HT and TH are two of four equally likely pairs.",
+      "Expectations add even for overlapping pairs. The result is 4 × 1/2 = 2."
+    ],
+    "visual": {
+      "kind": "coins",
+      "count": 5,
+      "test": "changes"
+    },
+    "alternative": "",
+    "choices": [
+      "1",
+      "5/2",
+      "3/2",
+      "2"
+    ]
+  },
+  {
+    "id": "hard-expect-3",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Probability",
+    "type": "choice",
+    "question": "A fair coin is flipped 6 times. What is the expected number of adjacent pairs of flips that differ? Count overlapping pairs.",
+    "answer": "5/2",
+    "hints": [
+      "Treat each neighboring pair as one small experiment.",
+      "There is one pair per gap.",
+      "Each gap has probability 1/2 of showing a change."
+    ],
+    "solution": [
+      "There are 5 gaps. Each contributes an average of 1/2 because HT and TH are two of four equally likely pairs.",
+      "Expectations add even for overlapping pairs. The result is 5 × 1/2 = 5/2."
+    ],
+    "visual": {
+      "kind": "coins",
+      "count": 6,
+      "test": "changes"
+    },
+    "alternative": "",
+    "choices": [
+      "2",
+      "3",
+      "5/2",
+      "5/4"
+    ]
+  },
+  {
+    "id": "hard-expect-4",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Probability",
+    "type": "choice",
+    "question": "A fair coin is flipped 7 times. What is the expected number of adjacent pairs of flips that differ? Count overlapping pairs.",
+    "answer": "3",
+    "hints": [
+      "Treat each neighboring pair as one small experiment.",
+      "There is one pair per gap.",
+      "Each gap has probability 1/2 of showing a change."
+    ],
+    "solution": [
+      "There are 6 gaps. Each contributes an average of 1/2 because HT and TH are two of four equally likely pairs.",
+      "Expectations add even for overlapping pairs. The result is 6 × 1/2 = 3."
+    ],
+    "visual": {
+      "kind": "coins",
+      "count": 7,
+      "test": "changes"
+    },
+    "alternative": "",
+    "choices": [
+      "7/2",
+      "3",
+      "5/2",
+      "3/2"
+    ]
+  },
+  {
+    "id": "hard-expect-5",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Probability",
+    "type": "choice",
+    "question": "A fair coin is flipped 8 times. What is the expected number of adjacent pairs of flips that differ? Count overlapping pairs.",
+    "answer": "7/2",
+    "hints": [
+      "Treat each neighboring pair as one small experiment.",
+      "There is one pair per gap.",
+      "Each gap has probability 1/2 of showing a change."
+    ],
+    "solution": [
+      "There are 7 gaps. Each contributes an average of 1/2 because HT and TH are two of four equally likely pairs.",
+      "Expectations add even for overlapping pairs. The result is 7 × 1/2 = 7/2."
+    ],
+    "visual": {
+      "kind": "coins",
+      "count": 8,
+      "test": "changes"
+    },
+    "alternative": "",
+    "choices": [
+      "7/2",
+      "4",
+      "3",
+      "7/4"
+    ]
+  },
+  {
+    "id": "hard-inverse-1",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Functions",
+    "type": "number",
+    "question": "A function satisfies f(x) + 2f(−x) = 2x + 9 for every real x. Find f(−2).",
+    "answer": "7",
+    "hints": [
+      "Use both signs of x.",
+      "Substitute 2 and −2 to create two equations.",
+      "Double the equation at 2, then subtract the one at −2."
+    ],
+    "solution": [
+      "The equations are f(2) + 2f(−2) = 13 and f(−2) + 2f(2) = 5.",
+      "Elimination gives 3f(−2) = 21. Divide by 3 to get 7."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-inverse-2",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Functions",
+    "type": "number",
+    "question": "A function satisfies f(x) + 2f(−x) = 3x + 12 for every real x. Find f(−2).",
+    "answer": "10",
+    "hints": [
+      "Use both signs of x.",
+      "Substitute 2 and −2 to create two equations.",
+      "Double the equation at 2, then subtract the one at −2."
+    ],
+    "solution": [
+      "The equations are f(2) + 2f(−2) = 18 and f(−2) + 2f(2) = 6.",
+      "Elimination gives 3f(−2) = 30. Divide by 3 to get 10."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-inverse-3",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Functions",
+    "type": "number",
+    "question": "A function satisfies f(x) + 2f(−x) = 4x + 15 for every real x. Find f(−2).",
+    "answer": "13",
+    "hints": [
+      "Use both signs of x.",
+      "Substitute 2 and −2 to create two equations.",
+      "Double the equation at 2, then subtract the one at −2."
+    ],
+    "solution": [
+      "The equations are f(2) + 2f(−2) = 23 and f(−2) + 2f(2) = 7.",
+      "Elimination gives 3f(−2) = 39. Divide by 3 to get 13."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-inverse-4",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Functions",
+    "type": "number",
+    "question": "A function satisfies f(x) + 2f(−x) = 5x + 18 for every real x. Find f(−2).",
+    "answer": "16",
+    "hints": [
+      "Use both signs of x.",
+      "Substitute 2 and −2 to create two equations.",
+      "Double the equation at 2, then subtract the one at −2."
+    ],
+    "solution": [
+      "The equations are f(2) + 2f(−2) = 28 and f(−2) + 2f(2) = 8.",
+      "Elimination gives 3f(−2) = 48. Divide by 3 to get 16."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-inverse-5",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Functions",
+    "type": "number",
+    "question": "A function satisfies f(x) + 2f(−x) = 6x + 21 for every real x. Find f(−2).",
+    "answer": "19",
+    "hints": [
+      "Use both signs of x.",
+      "Substitute 2 and −2 to create two equations.",
+      "Double the equation at 2, then subtract the one at −2."
+    ],
+    "solution": [
+      "The equations are f(2) + 2f(−2) = 33 and f(−2) + 2f(2) = 9.",
+      "Elimination gives 3f(−2) = 57. Divide by 3 to get 19."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-paint-1",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Counting",
+    "type": "choice",
+    "question": "Paint the outside of a cube measuring 4 × 4 × 4, then cut it into unit cubes. How many have exactly two painted faces?",
+    "answer": "24",
+    "hints": [
+      "Classify cubes by their position.",
+      "Two painted faces require an edge position away from the corners.",
+      "Each of 12 edges has two endpoints to exclude."
+    ],
+    "solution": [
+      "Each edge contributes 4 − 2 = 2 cubes. Corners have three painted faces.",
+      "The count is 12 × 2 = 24 cubes."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "24",
+      "27",
+      "21",
+      "30"
+    ]
+  },
+  {
+    "id": "hard-paint-2",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Counting",
+    "type": "choice",
+    "question": "Paint the outside of a cube measuring 5 × 5 × 5, then cut it into unit cubes. How many have exactly two painted faces?",
+    "answer": "36",
+    "hints": [
+      "Classify cubes by their position.",
+      "Two painted faces require an edge position away from the corners.",
+      "Each of 12 edges has two endpoints to exclude."
+    ],
+    "solution": [
+      "Each edge contributes 5 − 2 = 3 cubes. Corners have three painted faces.",
+      "The count is 12 × 3 = 36 cubes."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "38",
+      "37",
+      "35",
+      "36"
+    ]
+  },
+  {
+    "id": "hard-paint-3",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Counting",
+    "type": "choice",
+    "question": "Paint the outside of a cube measuring 6 × 6 × 6, then cut it into unit cubes. How many have exactly two painted faces?",
+    "answer": "48",
+    "hints": [
+      "Classify cubes by their position.",
+      "Two painted faces require an edge position away from the corners.",
+      "Each of 12 edges has two endpoints to exclude."
+    ],
+    "solution": [
+      "Each edge contributes 6 − 2 = 4 cubes. Corners have three painted faces.",
+      "The count is 12 × 4 = 48 cubes."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "46",
+      "50",
+      "48",
+      "52"
+    ]
+  },
+  {
+    "id": "hard-paint-4",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Counting",
+    "type": "choice",
+    "question": "Paint the outside of a cube measuring 7 × 7 × 7, then cut it into unit cubes. How many have exactly two painted faces?",
+    "answer": "60",
+    "hints": [
+      "Classify cubes by their position.",
+      "Two painted faces require an edge position away from the corners.",
+      "Each of 12 edges has two endpoints to exclude."
+    ],
+    "solution": [
+      "Each edge contributes 7 − 2 = 5 cubes. Corners have three painted faces.",
+      "The count is 12 × 5 = 60 cubes."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "65",
+      "60",
+      "55",
+      "70"
+    ]
+  },
+  {
+    "id": "hard-paint-5",
+    "difficulty": "hard",
+    "rank": 4,
+    "category": "Counting",
+    "type": "choice",
+    "question": "Paint the outside of a cube measuring 8 × 8 × 8, then cut it into unit cubes. How many have exactly two painted faces?",
+    "answer": "72",
+    "hints": [
+      "Classify cubes by their position.",
+      "Two painted faces require an edge position away from the corners.",
+      "Each of 12 edges has two endpoints to exclude."
+    ],
+    "solution": [
+      "Each edge contributes 8 − 2 = 6 cubes. Corners have three painted faces.",
+      "The count is 12 × 6 = 72 cubes."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "72",
+      "79",
+      "65",
+      "86"
+    ]
+  },
+  {
+    "id": "hard-triples-1",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Combinatorics",
+    "type": "number",
+    "question": "How many ordered triples of positive integers (a, b, c) satisfy a + b + c = 8 with a ≥ 3?",
+    "answer": "10",
+    "hints": [
+      "Handle the extra lower bound first.",
+      "Replace a by a smaller positive variable a − 2.",
+      "The three positive parts now sum to 6."
+    ],
+    "solution": [
+      "Line up 6 identical dots. To make three nonempty groups, choose two of the 5 internal gaps for dividers.",
+      "There are 5 × 4 ÷ 2 = 10 choices. Adding 2 back to the first part gives every valid triple once."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-triples-2",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Combinatorics",
+    "type": "number",
+    "question": "How many ordered triples of positive integers (a, b, c) satisfy a + b + c = 9 with a ≥ 3?",
+    "answer": "15",
+    "hints": [
+      "Handle the extra lower bound first.",
+      "Replace a by a smaller positive variable a − 2.",
+      "The three positive parts now sum to 7."
+    ],
+    "solution": [
+      "Line up 7 identical dots. To make three nonempty groups, choose two of the 6 internal gaps for dividers.",
+      "There are 6 × 5 ÷ 2 = 15 choices. Adding 2 back to the first part gives every valid triple once."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-triples-3",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Combinatorics",
+    "type": "number",
+    "question": "How many ordered triples of positive integers (a, b, c) satisfy a + b + c = 10 with a ≥ 3?",
+    "answer": "21",
+    "hints": [
+      "Handle the extra lower bound first.",
+      "Replace a by a smaller positive variable a − 2.",
+      "The three positive parts now sum to 8."
+    ],
+    "solution": [
+      "Line up 8 identical dots. To make three nonempty groups, choose two of the 7 internal gaps for dividers.",
+      "There are 7 × 6 ÷ 2 = 21 choices. Adding 2 back to the first part gives every valid triple once."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-triples-4",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Combinatorics",
+    "type": "number",
+    "question": "How many ordered triples of positive integers (a, b, c) satisfy a + b + c = 11 with a ≥ 3?",
+    "answer": "28",
+    "hints": [
+      "Handle the extra lower bound first.",
+      "Replace a by a smaller positive variable a − 2.",
+      "The three positive parts now sum to 9."
+    ],
+    "solution": [
+      "Line up 9 identical dots. To make three nonempty groups, choose two of the 8 internal gaps for dividers.",
+      "There are 8 × 7 ÷ 2 = 28 choices. Adding 2 back to the first part gives every valid triple once."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-triples-5",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Combinatorics",
+    "type": "number",
+    "question": "How many ordered triples of positive integers (a, b, c) satisfy a + b + c = 12 with a ≥ 3?",
+    "answer": "36",
+    "hints": [
+      "Handle the extra lower bound first.",
+      "Replace a by a smaller positive variable a − 2.",
+      "The three positive parts now sum to 10."
+    ],
+    "solution": [
+      "Line up 10 identical dots. To make three nonempty groups, choose two of the 9 internal gaps for dividers.",
+      "There are 9 × 8 ÷ 2 = 36 choices. Adding 2 back to the first part gives every valid triple once."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-roots-1",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Algebra",
+    "type": "graphic",
+    "question": "The equation x² − 2kx + 3 = 0 has real roots differing by exactly 2. Mark the positive value of k.",
+    "answer": "2",
+    "hints": [
+      "The roots are equally spaced about their mean.",
+      "Their sum is 2k, so their mean is k.",
+      "The roots must be k − 1 and k + 1."
+    ],
+    "solution": [
+      "Their product is (k − 1)(k + 1) = k² − 1 = 3.",
+      "Hence k² = 4. Choose the positive root, k = 2."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 8,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-roots-2",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Algebra",
+    "type": "graphic",
+    "question": "The equation x² − 2kx + 8 = 0 has real roots differing by exactly 2. Mark the positive value of k.",
+    "answer": "3",
+    "hints": [
+      "The roots are equally spaced about their mean.",
+      "Their sum is 2k, so their mean is k.",
+      "The roots must be k − 1 and k + 1."
+    ],
+    "solution": [
+      "Their product is (k − 1)(k + 1) = k² − 1 = 8.",
+      "Hence k² = 9. Choose the positive root, k = 3."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 8,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-roots-3",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Algebra",
+    "type": "graphic",
+    "question": "The equation x² − 2kx + 15 = 0 has real roots differing by exactly 2. Mark the positive value of k.",
+    "answer": "4",
+    "hints": [
+      "The roots are equally spaced about their mean.",
+      "Their sum is 2k, so their mean is k.",
+      "The roots must be k − 1 and k + 1."
+    ],
+    "solution": [
+      "Their product is (k − 1)(k + 1) = k² − 1 = 15.",
+      "Hence k² = 16. Choose the positive root, k = 4."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 8,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-roots-4",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Algebra",
+    "type": "graphic",
+    "question": "The equation x² − 2kx + 24 = 0 has real roots differing by exactly 2. Mark the positive value of k.",
+    "answer": "5",
+    "hints": [
+      "The roots are equally spaced about their mean.",
+      "Their sum is 2k, so their mean is k.",
+      "The roots must be k − 1 and k + 1."
+    ],
+    "solution": [
+      "Their product is (k − 1)(k + 1) = k² − 1 = 24.",
+      "Hence k² = 25. Choose the positive root, k = 5."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 8,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-roots-5",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Algebra",
+    "type": "graphic",
+    "question": "The equation x² − 2kx + 35 = 0 has real roots differing by exactly 2. Mark the positive value of k.",
+    "answer": "6",
+    "hints": [
+      "The roots are equally spaced about their mean.",
+      "Their sum is 2k, so their mean is k.",
+      "The roots must be k − 1 and k + 1."
+    ],
+    "solution": [
+      "Their product is (k − 1)(k + 1) = k² − 1 = 35.",
+      "Hence k² = 36. Choose the positive root, k = 6."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 8,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-choose-1",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Number theory",
+    "type": "choice",
+    "question": "How many ordered pairs of positive integers (x, y) satisfy 1/x + 1/y = 1/12?",
+    "answer": "15",
+    "hints": [
+      "Turn the equation into a product.",
+      "Clear denominators and add 12² to complete a factorization.",
+      "The equation becomes (x − 12)(y − 12) = 12²."
+    ],
+    "solution": [
+      "Both x and y exceed 12. Each positive divisor of 12² fixes the first factor and determines the second.",
+      "Since 12² = 2^4 × 3², it has (4 + 1) × 3 = 15 positive divisors, one per ordered pair."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "15",
+      "16",
+      "14",
+      "17"
+    ]
+  },
+  {
+    "id": "hard-choose-2",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Number theory",
+    "type": "choice",
+    "question": "How many ordered pairs of positive integers (x, y) satisfy 1/x + 1/y = 1/24?",
+    "answer": "21",
+    "hints": [
+      "Turn the equation into a product.",
+      "Clear denominators and add 24² to complete a factorization.",
+      "The equation becomes (x − 24)(y − 24) = 24²."
+    ],
+    "solution": [
+      "Both x and y exceed 24. Each positive divisor of 24² fixes the first factor and determines the second.",
+      "Since 24² = 2^6 × 3², it has (6 + 1) × 3 = 21 positive divisors, one per ordered pair."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "25",
+      "23",
+      "19",
+      "21"
+    ]
+  },
+  {
+    "id": "hard-choose-3",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Number theory",
+    "type": "choice",
+    "question": "How many ordered pairs of positive integers (x, y) satisfy 1/x + 1/y = 1/48?",
+    "answer": "27",
+    "hints": [
+      "Turn the equation into a product.",
+      "Clear denominators and add 48² to complete a factorization.",
+      "The equation becomes (x − 48)(y − 48) = 48²."
+    ],
+    "solution": [
+      "Both x and y exceed 48. Each positive divisor of 48² fixes the first factor and determines the second.",
+      "Since 48² = 2^8 × 3², it has (8 + 1) × 3 = 27 positive divisors, one per ordered pair."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "25",
+      "29",
+      "27",
+      "31"
+    ]
+  },
+  {
+    "id": "hard-choose-4",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Number theory",
+    "type": "choice",
+    "question": "How many ordered pairs of positive integers (x, y) satisfy 1/x + 1/y = 1/96?",
+    "answer": "33",
+    "hints": [
+      "Turn the equation into a product.",
+      "Clear denominators and add 96² to complete a factorization.",
+      "The equation becomes (x − 96)(y − 96) = 96²."
+    ],
+    "solution": [
+      "Both x and y exceed 96. Each positive divisor of 96² fixes the first factor and determines the second.",
+      "Since 96² = 2^10 × 3², it has (10 + 1) × 3 = 33 positive divisors, one per ordered pair."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "35",
+      "33",
+      "31",
+      "37"
+    ]
+  },
+  {
+    "id": "hard-choose-5",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Number theory",
+    "type": "choice",
+    "question": "How many ordered pairs of positive integers (x, y) satisfy 1/x + 1/y = 1/192?",
+    "answer": "39",
+    "hints": [
+      "Turn the equation into a product.",
+      "Clear denominators and add 192² to complete a factorization.",
+      "The equation becomes (x − 192)(y − 192) = 192²."
+    ],
+    "solution": [
+      "Both x and y exceed 192. Each positive divisor of 192² fixes the first factor and determines the second.",
+      "Since 192² = 2^12 × 3², it has (12 + 1) × 3 = 39 positive divisors, one per ordered pair."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "39",
+      "42",
+      "36",
+      "45"
+    ]
+  },
+  {
+    "id": "hard-independent-1",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Probability",
+    "type": "number",
+    "question": "From a random ordering of 4 distinct books, what is the probability that two specified books have exactly one book between them?",
+    "answer": "1/3",
+    "hints": [
+      "Only the two positions matter.",
+      "Choose an unordered pair of shelf positions.",
+      "A valid pair is (j, j + 2), with j starting at 1."
+    ],
+    "solution": [
+      "There are 6 equally likely pairs of positions. A gap of one book allows 2 starting positions.",
+      "Divide the favorable count by all pairs and simplify. The probability is 1/3."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-independent-2",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Probability",
+    "type": "number",
+    "question": "From a random ordering of 5 distinct books, what is the probability that two specified books have exactly one book between them?",
+    "answer": "3/10",
+    "hints": [
+      "Only the two positions matter.",
+      "Choose an unordered pair of shelf positions.",
+      "A valid pair is (j, j + 2), with j starting at 1."
+    ],
+    "solution": [
+      "There are 10 equally likely pairs of positions. A gap of one book allows 3 starting positions.",
+      "Divide the favorable count by all pairs and simplify. The probability is 3/10."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-independent-3",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Probability",
+    "type": "number",
+    "question": "From a random ordering of 6 distinct books, what is the probability that two specified books have exactly one book between them?",
+    "answer": "4/15",
+    "hints": [
+      "Only the two positions matter.",
+      "Choose an unordered pair of shelf positions.",
+      "A valid pair is (j, j + 2), with j starting at 1."
+    ],
+    "solution": [
+      "There are 15 equally likely pairs of positions. A gap of one book allows 4 starting positions.",
+      "Divide the favorable count by all pairs and simplify. The probability is 4/15."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-independent-4",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Probability",
+    "type": "number",
+    "question": "From a random ordering of 7 distinct books, what is the probability that two specified books have exactly one book between them?",
+    "answer": "5/21",
+    "hints": [
+      "Only the two positions matter.",
+      "Choose an unordered pair of shelf positions.",
+      "A valid pair is (j, j + 2), with j starting at 1."
+    ],
+    "solution": [
+      "There are 21 equally likely pairs of positions. A gap of one book allows 5 starting positions.",
+      "Divide the favorable count by all pairs and simplify. The probability is 5/21."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-independent-5",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Probability",
+    "type": "number",
+    "question": "From a random ordering of 8 distinct books, what is the probability that two specified books have exactly one book between them?",
+    "answer": "3/14",
+    "hints": [
+      "Only the two positions matter.",
+      "Choose an unordered pair of shelf positions.",
+      "A valid pair is (j, j + 2), with j starting at 1."
+    ],
+    "solution": [
+      "There are 28 equally likely pairs of positions. A gap of one book allows 6 starting positions.",
+      "Divide the favorable count by all pairs and simplify. The probability is 3/14."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-inradius-1",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Geometry",
+    "type": "choice",
+    "question": "A right triangle has legs 6 and 8. What is the radius of its inscribed circle?",
+    "answer": "2",
+    "hints": [
+      "Join the incenter to all three vertices.",
+      "The resulting triangles share the inradius as their altitude.",
+      "The area equals inradius times half the perimeter."
+    ],
+    "solution": [
+      "The hypotenuse is 10, so the semiperimeter is 12. The area is 6 × 8 ÷ 2 = 24.",
+      "Divide area by semiperimeter. 24 ÷ 12 = 2."
+    ],
+    "visual": {
+      "kind": "right",
+      "a": 6,
+      "b": 8
+    },
+    "alternative": "For a right triangle use (leg + leg − hypotenuse) ÷ 2. This gives (6 + 8 − 10) ÷ 2 = 2.",
+    "choices": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ]
+  },
+  {
+    "id": "hard-inradius-2",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Geometry",
+    "type": "choice",
+    "question": "A right triangle has legs 9 and 12. What is the radius of its inscribed circle?",
+    "answer": "3",
+    "hints": [
+      "Join the incenter to all three vertices.",
+      "The resulting triangles share the inradius as their altitude.",
+      "The area equals inradius times half the perimeter."
+    ],
+    "solution": [
+      "The hypotenuse is 15, so the semiperimeter is 18. The area is 9 × 12 ÷ 2 = 54.",
+      "Divide area by semiperimeter. 54 ÷ 18 = 3."
+    ],
+    "visual": {
+      "kind": "right",
+      "a": 9,
+      "b": 12
+    },
+    "alternative": "For a right triangle use (leg + leg − hypotenuse) ÷ 2. This gives (9 + 12 − 15) ÷ 2 = 3.",
+    "choices": [
+      "5",
+      "4",
+      "2",
+      "3"
+    ]
+  },
+  {
+    "id": "hard-inradius-3",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Geometry",
+    "type": "choice",
+    "question": "A right triangle has legs 12 and 16. What is the radius of its inscribed circle?",
+    "answer": "4",
+    "hints": [
+      "Join the incenter to all three vertices.",
+      "The resulting triangles share the inradius as their altitude.",
+      "The area equals inradius times half the perimeter."
+    ],
+    "solution": [
+      "The hypotenuse is 20, so the semiperimeter is 24. The area is 12 × 16 ÷ 2 = 96.",
+      "Divide area by semiperimeter. 96 ÷ 24 = 4."
+    ],
+    "visual": {
+      "kind": "right",
+      "a": 12,
+      "b": 16
+    },
+    "alternative": "For a right triangle use (leg + leg − hypotenuse) ÷ 2. This gives (12 + 16 − 20) ÷ 2 = 4.",
+    "choices": [
+      "3",
+      "5",
+      "4",
+      "6"
+    ]
+  },
+  {
+    "id": "hard-inradius-4",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Geometry",
+    "type": "choice",
+    "question": "A right triangle has legs 15 and 20. What is the radius of its inscribed circle?",
+    "answer": "5",
+    "hints": [
+      "Join the incenter to all three vertices.",
+      "The resulting triangles share the inradius as their altitude.",
+      "The area equals inradius times half the perimeter."
+    ],
+    "solution": [
+      "The hypotenuse is 25, so the semiperimeter is 30. The area is 15 × 20 ÷ 2 = 150.",
+      "Divide area by semiperimeter. 150 ÷ 30 = 5."
+    ],
+    "visual": {
+      "kind": "right",
+      "a": 15,
+      "b": 20
+    },
+    "alternative": "For a right triangle use (leg + leg − hypotenuse) ÷ 2. This gives (15 + 20 − 25) ÷ 2 = 5.",
+    "choices": [
+      "6",
+      "5",
+      "4",
+      "7"
+    ]
+  },
+  {
+    "id": "hard-inradius-5",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Geometry",
+    "type": "choice",
+    "question": "A right triangle has legs 18 and 24. What is the radius of its inscribed circle?",
+    "answer": "6",
+    "hints": [
+      "Join the incenter to all three vertices.",
+      "The resulting triangles share the inradius as their altitude.",
+      "The area equals inradius times half the perimeter."
+    ],
+    "solution": [
+      "The hypotenuse is 30, so the semiperimeter is 36. The area is 18 × 24 ÷ 2 = 216.",
+      "Divide area by semiperimeter. 216 ÷ 36 = 6."
+    ],
+    "visual": {
+      "kind": "right",
+      "a": 18,
+      "b": 24
+    },
+    "alternative": "For a right triangle use (leg + leg − hypotenuse) ÷ 2. This gives (18 + 24 − 30) ÷ 2 = 6.",
+    "choices": [
+      "6",
+      "7",
+      "5",
+      "8"
+    ]
+  },
+  {
+    "id": "hard-pigeon-1",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Logic",
+    "type": "graphic",
+    "question": "Choose distinct numbers from 1 to 8. Mark the fewest needed to guarantee two that sum to 9.",
+    "answer": "5",
+    "hints": [
+      "Group numbers with their complements.",
+      "Pair the smallest with the largest and continue inward.",
+      "The list splits into 4 disjoint pairs."
+    ],
+    "solution": [
+      "One number from each pair gives 4 choices without a target sum.",
+      "One more number must complete a pair. The minimum guarantee is 5."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 1,
+      "end": 9,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-pigeon-2",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Logic",
+    "type": "graphic",
+    "question": "Choose distinct numbers from 1 to 10. Mark the fewest needed to guarantee two that sum to 11.",
+    "answer": "6",
+    "hints": [
+      "Group numbers with their complements.",
+      "Pair the smallest with the largest and continue inward.",
+      "The list splits into 5 disjoint pairs."
+    ],
+    "solution": [
+      "One number from each pair gives 5 choices without a target sum.",
+      "One more number must complete a pair. The minimum guarantee is 6."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 2,
+      "end": 10,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-pigeon-3",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Logic",
+    "type": "graphic",
+    "question": "Choose distinct numbers from 1 to 12. Mark the fewest needed to guarantee two that sum to 13.",
+    "answer": "7",
+    "hints": [
+      "Group numbers with their complements.",
+      "Pair the smallest with the largest and continue inward.",
+      "The list splits into 6 disjoint pairs."
+    ],
+    "solution": [
+      "One number from each pair gives 6 choices without a target sum.",
+      "One more number must complete a pair. The minimum guarantee is 7."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 3,
+      "end": 11,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-pigeon-4",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Logic",
+    "type": "graphic",
+    "question": "Choose distinct numbers from 1 to 14. Mark the fewest needed to guarantee two that sum to 15.",
+    "answer": "8",
+    "hints": [
+      "Group numbers with their complements.",
+      "Pair the smallest with the largest and continue inward.",
+      "The list splits into 7 disjoint pairs."
+    ],
+    "solution": [
+      "One number from each pair gives 7 choices without a target sum.",
+      "One more number must complete a pair. The minimum guarantee is 8."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 4,
+      "end": 12,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-pigeon-5",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Logic",
+    "type": "graphic",
+    "question": "Choose distinct numbers from 1 to 16. Mark the fewest needed to guarantee two that sum to 17.",
+    "answer": "9",
+    "hints": [
+      "Group numbers with their complements.",
+      "Pair the smallest with the largest and continue inward.",
+      "The list splits into 8 disjoint pairs."
+    ],
+    "solution": [
+      "One number from each pair gives 8 choices without a target sum.",
+      "One more number must complete a pair. The minimum guarantee is 9."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 5,
+      "end": 13,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-symmetric-1",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Algebra",
+    "type": "number",
+    "question": "Given x + y + z = 6, xy + yz + zx = 11 and xyz = 6, find (x + 1)(y + 1)(z + 1).",
+    "answer": "24",
+    "hints": [
+      "Avoid solving for each variable.",
+      "Expand and group terms by degree.",
+      "The degree-two terms add to xy + yz + zx."
+    ],
+    "solution": [
+      "Expansion gives xyz + (xy + yz + zx) + (x + y + z) + 1.",
+      "Substitute the given values. 6 + 11 + 6 + 1 = 24."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-symmetric-2",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Algebra",
+    "type": "number",
+    "question": "Given x + y + z = 8, xy + yz + zx = 19 and xyz = 12, find (x + 1)(y + 1)(z + 1).",
+    "answer": "40",
+    "hints": [
+      "Avoid solving for each variable.",
+      "Expand and group terms by degree.",
+      "The degree-two terms add to xy + yz + zx."
+    ],
+    "solution": [
+      "Expansion gives xyz + (xy + yz + zx) + (x + y + z) + 1.",
+      "Substitute the given values. 12 + 19 + 8 + 1 = 40."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-symmetric-3",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Algebra",
+    "type": "number",
+    "question": "Given x + y + z = 10, xy + yz + zx = 29 and xyz = 20, find (x + 1)(y + 1)(z + 1).",
+    "answer": "60",
+    "hints": [
+      "Avoid solving for each variable.",
+      "Expand and group terms by degree.",
+      "The degree-two terms add to xy + yz + zx."
+    ],
+    "solution": [
+      "Expansion gives xyz + (xy + yz + zx) + (x + y + z) + 1.",
+      "Substitute the given values. 20 + 29 + 10 + 1 = 60."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-symmetric-4",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Algebra",
+    "type": "number",
+    "question": "Given x + y + z = 12, xy + yz + zx = 41 and xyz = 30, find (x + 1)(y + 1)(z + 1).",
+    "answer": "84",
+    "hints": [
+      "Avoid solving for each variable.",
+      "Expand and group terms by degree.",
+      "The degree-two terms add to xy + yz + zx."
+    ],
+    "solution": [
+      "Expansion gives xyz + (xy + yz + zx) + (x + y + z) + 1.",
+      "Substitute the given values. 30 + 41 + 12 + 1 = 84."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-symmetric-5",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Algebra",
+    "type": "number",
+    "question": "Given x + y + z = 14, xy + yz + zx = 55 and xyz = 42, find (x + 1)(y + 1)(z + 1).",
+    "answer": "112",
+    "hints": [
+      "Avoid solving for each variable.",
+      "Expand and group terms by degree.",
+      "The degree-two terms add to xy + yz + zx."
+    ],
+    "solution": [
+      "Expansion gives xyz + (xy + yz + zx) + (x + y + z) + 1.",
+      "Substitute the given values. 42 + 55 + 14 + 1 = 112."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "hard-factor-1",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Patterns",
+    "type": "choice",
+    "question": "Evaluate the product (1 − 1/2²)(1 − 1/3²) … (1 − 1/5²).",
+    "answer": "3/5",
+    "hints": [
+      "Factor a difference of squares.",
+      "Write each factor as [(k − 1)/k] × [(k + 1)/k].",
+      "Group the first fractions together and the second fractions together."
+    ],
+    "solution": [
+      "Adjacent numerators and denominators cancel in the first product, leaving 1/5. The second collapses to 6/2.",
+      "Multiply and simplify to get 3/5."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "3/5",
+      "2/5",
+      "4/5",
+      "5/12"
+    ]
+  },
+  {
+    "id": "hard-factor-2",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Patterns",
+    "type": "choice",
+    "question": "Evaluate the product (1 − 1/2²)(1 − 1/3²) … (1 − 1/6²).",
+    "answer": "7/12",
+    "hints": [
+      "Factor a difference of squares.",
+      "Write each factor as [(k − 1)/k] × [(k + 1)/k].",
+      "Group the first fractions together and the second fractions together."
+    ],
+    "solution": [
+      "Adjacent numerators and denominators cancel in the first product, leaving 1/6. The second collapses to 7/2.",
+      "Multiply and simplify to get 7/12."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "3/7",
+      "5/12",
+      "5/6",
+      "7/12"
+    ]
+  },
+  {
+    "id": "hard-factor-3",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Patterns",
+    "type": "choice",
+    "question": "Evaluate the product (1 − 1/2²)(1 − 1/3²) … (1 − 1/7²).",
+    "answer": "4/7",
+    "hints": [
+      "Factor a difference of squares.",
+      "Write each factor as [(k − 1)/k] × [(k + 1)/k].",
+      "Group the first fractions together and the second fractions together."
+    ],
+    "solution": [
+      "Adjacent numerators and denominators cancel in the first product, leaving 1/7. The second collapses to 8/2.",
+      "Multiply and simplify to get 4/7."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "6/7",
+      "3/7",
+      "4/7",
+      "7/16"
+    ]
+  },
+  {
+    "id": "hard-factor-4",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Patterns",
+    "type": "choice",
+    "question": "Evaluate the product (1 − 1/2²)(1 − 1/3²) … (1 − 1/8²).",
+    "answer": "9/16",
+    "hints": [
+      "Factor a difference of squares.",
+      "Write each factor as [(k − 1)/k] × [(k + 1)/k].",
+      "Group the first fractions together and the second fractions together."
+    ],
+    "solution": [
+      "Adjacent numerators and denominators cancel in the first product, leaving 1/8. The second collapses to 9/2.",
+      "Multiply and simplify to get 9/16."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "7/16",
+      "9/16",
+      "7/8",
+      "4/9"
+    ]
+  },
+  {
+    "id": "hard-factor-5",
+    "difficulty": "hard",
+    "rank": 5,
+    "category": "Patterns",
+    "type": "choice",
+    "question": "Evaluate the product (1 − 1/2²)(1 − 1/3²) … (1 − 1/9²).",
+    "answer": "5/9",
+    "hints": [
+      "Factor a difference of squares.",
+      "Write each factor as [(k − 1)/k] × [(k + 1)/k].",
+      "Group the first fractions together and the second fractions together."
+    ],
+    "solution": [
+      "Adjacent numerators and denominators cancel in the first product, leaving 1/9. The second collapses to 10/2.",
+      "Multiply and simplify to get 5/9."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "5/9",
+      "4/9",
+      "8/9",
+      "9/20"
+    ]
+  }
+]

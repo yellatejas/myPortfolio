@@ -1,0 +1,5362 @@
+[
+  {
+    "id": "easy-pair-1",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Mental math",
+    "type": "choice",
+    "question": "Three baskets hold 13, 7 and 27 plums. How many plums are there altogether?",
+    "answer": "47",
+    "hints": [
+      "Look for a friendly pair of numbers.",
+      "Try adding the first and last baskets.",
+      "Those two baskets make four tens."
+    ],
+    "solution": [
+      "Group the outer baskets. 13 + 27 = 40.",
+      "Add the middle basket. 40 + 7 = 47 plums."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "47",
+      "48",
+      "46",
+      "49"
+    ]
+  },
+  {
+    "id": "easy-pair-2",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Mental math",
+    "type": "choice",
+    "question": "Three baskets hold 16, 8 and 24 plums. How many plums are there altogether?",
+    "answer": "48",
+    "hints": [
+      "Look for a friendly pair of numbers.",
+      "Try adding the first and last baskets.",
+      "Those two baskets make four tens."
+    ],
+    "solution": [
+      "Group the outer baskets. 16 + 24 = 40.",
+      "Add the middle basket. 40 + 8 = 48 plums."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "52",
+      "50",
+      "46",
+      "48"
+    ]
+  },
+  {
+    "id": "easy-pair-3",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Mental math",
+    "type": "choice",
+    "question": "Three baskets hold 19, 9 and 21 plums. How many plums are there altogether?",
+    "answer": "49",
+    "hints": [
+      "Look for a friendly pair of numbers.",
+      "Try adding the first and last baskets.",
+      "Those two baskets make four tens."
+    ],
+    "solution": [
+      "Group the outer baskets. 19 + 21 = 40.",
+      "Add the middle basket. 40 + 9 = 49 plums."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "46",
+      "52",
+      "49",
+      "55"
+    ]
+  },
+  {
+    "id": "easy-pair-4",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Mental math",
+    "type": "choice",
+    "question": "Three baskets hold 22, 10 and 18 plums. How many plums are there altogether?",
+    "answer": "50",
+    "hints": [
+      "Look for a friendly pair of numbers.",
+      "Try adding the first and last baskets.",
+      "Those two baskets make four tens."
+    ],
+    "solution": [
+      "Group the outer baskets. 22 + 18 = 40.",
+      "Add the middle basket. 40 + 10 = 50 plums."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "54",
+      "50",
+      "46",
+      "58"
+    ]
+  },
+  {
+    "id": "easy-pair-5",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Mental math",
+    "type": "choice",
+    "question": "Three baskets hold 25, 11 and 15 plums. How many plums are there altogether?",
+    "answer": "51",
+    "hints": [
+      "Look for a friendly pair of numbers.",
+      "Try adding the first and last baskets.",
+      "Those two baskets make four tens."
+    ],
+    "solution": [
+      "Group the outer baskets. 25 + 15 = 40.",
+      "Add the middle basket. 40 + 11 = 51 plums."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "51",
+      "56",
+      "46",
+      "61"
+    ]
+  },
+  {
+    "id": "easy-garden-1",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Fractions",
+    "type": "graphic",
+    "question": "A garden has 6 equal plots. Shade half of them for sunflowers.",
+    "answer": "3",
+    "hints": [
+      "Half means one of two equal parts.",
+      "Compare the two rows.",
+      "One complete row covers half the garden."
+    ],
+    "solution": [
+      "There are 2 rows with 3 plots each.",
+      "One half is 6 ÷ 2 = 3 plots. Any 3 work."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 2,
+      "cols": 3
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-garden-2",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Fractions",
+    "type": "graphic",
+    "question": "A garden has 8 equal plots. Shade half of them for sunflowers.",
+    "answer": "4",
+    "hints": [
+      "Half means one of two equal parts.",
+      "Compare the two rows.",
+      "One complete row covers half the garden."
+    ],
+    "solution": [
+      "There are 2 rows with 4 plots each.",
+      "One half is 8 ÷ 2 = 4 plots. Any 4 work."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 2,
+      "cols": 4
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-garden-3",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Fractions",
+    "type": "graphic",
+    "question": "A garden has 10 equal plots. Shade half of them for sunflowers.",
+    "answer": "5",
+    "hints": [
+      "Half means one of two equal parts.",
+      "Compare the two rows.",
+      "One complete row covers half the garden."
+    ],
+    "solution": [
+      "There are 2 rows with 5 plots each.",
+      "One half is 10 ÷ 2 = 5 plots. Any 5 work."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 2,
+      "cols": 5
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-garden-4",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Fractions",
+    "type": "graphic",
+    "question": "A garden has 12 equal plots. Shade half of them for sunflowers.",
+    "answer": "6",
+    "hints": [
+      "Half means one of two equal parts.",
+      "Compare the two rows.",
+      "One complete row covers half the garden."
+    ],
+    "solution": [
+      "There are 2 rows with 6 plots each.",
+      "One half is 12 ÷ 2 = 6 plots. Any 6 work."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 2,
+      "cols": 6
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-garden-5",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Fractions",
+    "type": "graphic",
+    "question": "A garden has 14 equal plots. Shade half of them for sunflowers.",
+    "answer": "7",
+    "hints": [
+      "Half means one of two equal parts.",
+      "Compare the two rows.",
+      "One complete row covers half the garden."
+    ],
+    "solution": [
+      "There are 2 rows with 7 plots each.",
+      "One half is 14 ÷ 2 = 7 plots. Any 7 work."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 2,
+      "cols": 7
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-frog-1",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Patterns",
+    "type": "graphic",
+    "question": "A frog makes equal jumps. It lands on 1, 3 and 5. Mark its next landing.",
+    "answer": "7",
+    "hints": [
+      "Look at the gaps between landings.",
+      "Subtract one landing from the next.",
+      "Each jump is 2 spaces long."
+    ],
+    "solution": [
+      "Both gaps are 2, so the frog adds 2 each time.",
+      "The next stop is 5 + 2 = 7."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 1,
+      "end": 9,
+      "step": 2,
+      "mark": 5
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-frog-2",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Patterns",
+    "type": "graphic",
+    "question": "A frog makes equal jumps. It lands on 2, 5 and 8. Mark its next landing.",
+    "answer": "11",
+    "hints": [
+      "Look at the gaps between landings.",
+      "Subtract one landing from the next.",
+      "Each jump is 3 spaces long."
+    ],
+    "solution": [
+      "Both gaps are 3, so the frog adds 3 each time.",
+      "The next stop is 8 + 3 = 11."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 2,
+      "end": 14,
+      "step": 3,
+      "mark": 8
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-frog-3",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Patterns",
+    "type": "graphic",
+    "question": "A frog makes equal jumps. It lands on 3, 7 and 11. Mark its next landing.",
+    "answer": "15",
+    "hints": [
+      "Look at the gaps between landings.",
+      "Subtract one landing from the next.",
+      "Each jump is 4 spaces long."
+    ],
+    "solution": [
+      "Both gaps are 4, so the frog adds 4 each time.",
+      "The next stop is 11 + 4 = 15."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 3,
+      "end": 19,
+      "step": 4,
+      "mark": 11
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-frog-4",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Patterns",
+    "type": "graphic",
+    "question": "A frog makes equal jumps. It lands on 4, 9 and 14. Mark its next landing.",
+    "answer": "19",
+    "hints": [
+      "Look at the gaps between landings.",
+      "Subtract one landing from the next.",
+      "Each jump is 5 spaces long."
+    ],
+    "solution": [
+      "Both gaps are 5, so the frog adds 5 each time.",
+      "The next stop is 14 + 5 = 19."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 4,
+      "end": 24,
+      "step": 5,
+      "mark": 14
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-frog-5",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Patterns",
+    "type": "graphic",
+    "question": "A frog makes equal jumps. It lands on 5, 11 and 17. Mark its next landing.",
+    "answer": "23",
+    "hints": [
+      "Look at the gaps between landings.",
+      "Subtract one landing from the next.",
+      "Each jump is 6 spaces long."
+    ],
+    "solution": [
+      "Both gaps are 6, so the frog adds 6 each time.",
+      "The next stop is 17 + 6 = 23."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 5,
+      "end": 29,
+      "step": 6,
+      "mark": 17
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-gate-1",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Geometry",
+    "type": "number",
+    "question": "A square pen has sides of 4 m. One whole side is a gate. How many meters of fence cover the other sides?",
+    "answer": "12",
+    "hints": [
+      "Think about the boundary of the square.",
+      "Leave the gate out of your count.",
+      "You need three equal lengths."
+    ],
+    "solution": [
+      "A square has 4 equal sides. Removing the gate leaves 4 − 1 = 3 sides.",
+      "The fence measures 3 × 4 = 12 m."
+    ],
+    "visual": {
+      "kind": "rect",
+      "width": 4,
+      "height": 4
+    },
+    "alternative": "Start with the perimeter of 16 m and subtract the 4 m gate.",
+    "choices": []
+  },
+  {
+    "id": "easy-gate-2",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Geometry",
+    "type": "number",
+    "question": "A square pen has sides of 6 m. One whole side is a gate. How many meters of fence cover the other sides?",
+    "answer": "18",
+    "hints": [
+      "Think about the boundary of the square.",
+      "Leave the gate out of your count.",
+      "You need three equal lengths."
+    ],
+    "solution": [
+      "A square has 4 equal sides. Removing the gate leaves 4 − 1 = 3 sides.",
+      "The fence measures 3 × 6 = 18 m."
+    ],
+    "visual": {
+      "kind": "rect",
+      "width": 6,
+      "height": 6
+    },
+    "alternative": "Start with the perimeter of 24 m and subtract the 6 m gate.",
+    "choices": []
+  },
+  {
+    "id": "easy-gate-3",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Geometry",
+    "type": "number",
+    "question": "A square pen has sides of 8 m. One whole side is a gate. How many meters of fence cover the other sides?",
+    "answer": "24",
+    "hints": [
+      "Think about the boundary of the square.",
+      "Leave the gate out of your count.",
+      "You need three equal lengths."
+    ],
+    "solution": [
+      "A square has 4 equal sides. Removing the gate leaves 4 − 1 = 3 sides.",
+      "The fence measures 3 × 8 = 24 m."
+    ],
+    "visual": {
+      "kind": "rect",
+      "width": 8,
+      "height": 8
+    },
+    "alternative": "Start with the perimeter of 32 m and subtract the 8 m gate.",
+    "choices": []
+  },
+  {
+    "id": "easy-gate-4",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Geometry",
+    "type": "number",
+    "question": "A square pen has sides of 10 m. One whole side is a gate. How many meters of fence cover the other sides?",
+    "answer": "30",
+    "hints": [
+      "Think about the boundary of the square.",
+      "Leave the gate out of your count.",
+      "You need three equal lengths."
+    ],
+    "solution": [
+      "A square has 4 equal sides. Removing the gate leaves 4 − 1 = 3 sides.",
+      "The fence measures 3 × 10 = 30 m."
+    ],
+    "visual": {
+      "kind": "rect",
+      "width": 10,
+      "height": 10
+    },
+    "alternative": "Start with the perimeter of 40 m and subtract the 10 m gate.",
+    "choices": []
+  },
+  {
+    "id": "easy-gate-5",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Geometry",
+    "type": "number",
+    "question": "A square pen has sides of 12 m. One whole side is a gate. How many meters of fence cover the other sides?",
+    "answer": "36",
+    "hints": [
+      "Think about the boundary of the square.",
+      "Leave the gate out of your count.",
+      "You need three equal lengths."
+    ],
+    "solution": [
+      "A square has 4 equal sides. Removing the gate leaves 4 − 1 = 3 sides.",
+      "The fence measures 3 × 12 = 36 m."
+    ],
+    "visual": {
+      "kind": "rect",
+      "width": 12,
+      "height": 12
+    },
+    "alternative": "Start with the perimeter of 48 m and subtract the 12 m gate.",
+    "choices": []
+  },
+  {
+    "id": "easy-lineup-1",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Logic",
+    "type": "choice",
+    "question": "Mia has 4 runners ahead of her and 7 behind her. How many runners are in the race?",
+    "answer": "12",
+    "hints": [
+      "Picture the line in three parts.",
+      "Count the runners on both sides first.",
+      "The two groups together contain 11 runners, excluding Mia."
+    ],
+    "solution": [
+      "There are 4 + 7 = 11 other runners.",
+      "Include Mia once to get 12 runners."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "12",
+      "13",
+      "11",
+      "14"
+    ]
+  },
+  {
+    "id": "easy-lineup-2",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Logic",
+    "type": "choice",
+    "question": "Mia has 5 runners ahead of her and 9 behind her. How many runners are in the race?",
+    "answer": "15",
+    "hints": [
+      "Picture the line in three parts.",
+      "Count the runners on both sides first.",
+      "The two groups together contain 14 runners, excluding Mia."
+    ],
+    "solution": [
+      "There are 5 + 9 = 14 other runners.",
+      "Include Mia once to get 15 runners."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "17",
+      "16",
+      "14",
+      "15"
+    ]
+  },
+  {
+    "id": "easy-lineup-3",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Logic",
+    "type": "choice",
+    "question": "Mia has 6 runners ahead of her and 11 behind her. How many runners are in the race?",
+    "answer": "18",
+    "hints": [
+      "Picture the line in three parts.",
+      "Count the runners on both sides first.",
+      "The two groups together contain 17 runners, excluding Mia."
+    ],
+    "solution": [
+      "There are 6 + 11 = 17 other runners.",
+      "Include Mia once to get 18 runners."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "17",
+      "19",
+      "18",
+      "20"
+    ]
+  },
+  {
+    "id": "easy-lineup-4",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Logic",
+    "type": "choice",
+    "question": "Mia has 7 runners ahead of her and 13 behind her. How many runners are in the race?",
+    "answer": "21",
+    "hints": [
+      "Picture the line in three parts.",
+      "Count the runners on both sides first.",
+      "The two groups together contain 20 runners, excluding Mia."
+    ],
+    "solution": [
+      "There are 7 + 13 = 20 other runners.",
+      "Include Mia once to get 21 runners."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "23",
+      "21",
+      "19",
+      "25"
+    ]
+  },
+  {
+    "id": "easy-lineup-5",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Logic",
+    "type": "choice",
+    "question": "Mia has 8 runners ahead of her and 15 behind her. How many runners are in the race?",
+    "answer": "24",
+    "hints": [
+      "Picture the line in three parts.",
+      "Count the runners on both sides first.",
+      "The two groups together contain 23 runners, excluding Mia."
+    ],
+    "solution": [
+      "There are 8 + 15 = 23 other runners.",
+      "Include Mia once to get 24 runners."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "24",
+      "25",
+      "23",
+      "26"
+    ]
+  },
+  {
+    "id": "easy-dozen-1",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Word problems",
+    "type": "number",
+    "question": "A bakery needs 33 rolls. It has 2 full boxes of a dozen. How many more rolls does it need?",
+    "answer": "9",
+    "hints": [
+      "A dozen is a group of 12.",
+      "Multiply 12 by the number of boxes.",
+      "The full boxes hold 24 rolls."
+    ],
+    "solution": [
+      "The bakery has 2 × 12 = 24 rolls.",
+      "Subtract from the order. 33 − 24 = 9 rolls."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-dozen-2",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Word problems",
+    "type": "number",
+    "question": "A bakery needs 44 rolls. It has 3 full boxes of a dozen. How many more rolls does it need?",
+    "answer": "8",
+    "hints": [
+      "A dozen is a group of 12.",
+      "Multiply 12 by the number of boxes.",
+      "The full boxes hold 36 rolls."
+    ],
+    "solution": [
+      "The bakery has 3 × 12 = 36 rolls.",
+      "Subtract from the order. 44 − 36 = 8 rolls."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-dozen-3",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Word problems",
+    "type": "number",
+    "question": "A bakery needs 55 rolls. It has 4 full boxes of a dozen. How many more rolls does it need?",
+    "answer": "7",
+    "hints": [
+      "A dozen is a group of 12.",
+      "Multiply 12 by the number of boxes.",
+      "The full boxes hold 48 rolls."
+    ],
+    "solution": [
+      "The bakery has 4 × 12 = 48 rolls.",
+      "Subtract from the order. 55 − 48 = 7 rolls."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-dozen-4",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Word problems",
+    "type": "number",
+    "question": "A bakery needs 66 rolls. It has 5 full boxes of a dozen. How many more rolls does it need?",
+    "answer": "6",
+    "hints": [
+      "A dozen is a group of 12.",
+      "Multiply 12 by the number of boxes.",
+      "The full boxes hold 60 rolls."
+    ],
+    "solution": [
+      "The bakery has 5 × 12 = 60 rolls.",
+      "Subtract from the order. 66 − 60 = 6 rolls."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-dozen-5",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Word problems",
+    "type": "number",
+    "question": "A bakery needs 77 rolls. It has 6 full boxes of a dozen. How many more rolls does it need?",
+    "answer": "5",
+    "hints": [
+      "A dozen is a group of 12.",
+      "Multiply 12 by the number of boxes.",
+      "The full boxes hold 72 rolls."
+    ],
+    "solution": [
+      "The bakery has 6 × 12 = 72 rolls.",
+      "Subtract from the order. 77 − 72 = 5 rolls."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-age-1",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Riddles",
+    "type": "choice",
+    "question": "In 2 years I will turn 12. How old was I two years ago?",
+    "answer": "8",
+    "hints": [
+      "Draw a timeline with today in the middle.",
+      "Go backward from the future birthday.",
+      "First subtract 2 years to get back to today."
+    ],
+    "solution": [
+      "My age now is 12 − 2 = 10.",
+      "Two years earlier I was 10 − 2 = 8."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "Go back 4 years in a single step from age 12.",
+    "choices": [
+      "8",
+      "9",
+      "7",
+      "10"
+    ]
+  },
+  {
+    "id": "easy-age-2",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Riddles",
+    "type": "choice",
+    "question": "In 3 years I will turn 14. How old was I two years ago?",
+    "answer": "9",
+    "hints": [
+      "Draw a timeline with today in the middle.",
+      "Go backward from the future birthday.",
+      "First subtract 3 years to get back to today."
+    ],
+    "solution": [
+      "My age now is 14 − 3 = 11.",
+      "Two years earlier I was 11 − 2 = 9."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "Go back 5 years in a single step from age 14.",
+    "choices": [
+      "11",
+      "10",
+      "8",
+      "9"
+    ]
+  },
+  {
+    "id": "easy-age-3",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Riddles",
+    "type": "choice",
+    "question": "In 4 years I will turn 16. How old was I two years ago?",
+    "answer": "10",
+    "hints": [
+      "Draw a timeline with today in the middle.",
+      "Go backward from the future birthday.",
+      "First subtract 4 years to get back to today."
+    ],
+    "solution": [
+      "My age now is 16 − 4 = 12.",
+      "Two years earlier I was 12 − 2 = 10."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "Go back 6 years in a single step from age 16.",
+    "choices": [
+      "9",
+      "11",
+      "10",
+      "12"
+    ]
+  },
+  {
+    "id": "easy-age-4",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Riddles",
+    "type": "choice",
+    "question": "In 2 years I will turn 15. How old was I two years ago?",
+    "answer": "11",
+    "hints": [
+      "Draw a timeline with today in the middle.",
+      "Go backward from the future birthday.",
+      "First subtract 2 years to get back to today."
+    ],
+    "solution": [
+      "My age now is 15 − 2 = 13.",
+      "Two years earlier I was 13 − 2 = 11."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "Go back 4 years in a single step from age 15.",
+    "choices": [
+      "12",
+      "11",
+      "10",
+      "13"
+    ]
+  },
+  {
+    "id": "easy-age-5",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Riddles",
+    "type": "choice",
+    "question": "In 3 years I will turn 17. How old was I two years ago?",
+    "answer": "12",
+    "hints": [
+      "Draw a timeline with today in the middle.",
+      "Go backward from the future birthday.",
+      "First subtract 3 years to get back to today."
+    ],
+    "solution": [
+      "My age now is 17 − 3 = 14.",
+      "Two years earlier I was 14 − 2 = 12."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "Go back 5 years in a single step from age 17.",
+    "choices": [
+      "12",
+      "13",
+      "11",
+      "14"
+    ]
+  },
+  {
+    "id": "easy-votes-1",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Statistics",
+    "type": "number",
+    "question": "Three teams received 7, 11 and 3 votes. How many votes separate first and last place?",
+    "answer": "8",
+    "hints": [
+      "Compare the tallest and shortest bars.",
+      "Find the largest and smallest totals.",
+      "Only 11 and 3 matter for this gap."
+    ],
+    "solution": [
+      "The winning team has 11 votes. The last team has 3.",
+      "The difference is 11 − 3 = 8 votes."
+    ],
+    "visual": {
+      "kind": "bars",
+      "values": [
+        7,
+        11,
+        3
+      ]
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-votes-2",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Statistics",
+    "type": "number",
+    "question": "Three teams received 8, 13 and 4 votes. How many votes separate first and last place?",
+    "answer": "9",
+    "hints": [
+      "Compare the tallest and shortest bars.",
+      "Find the largest and smallest totals.",
+      "Only 13 and 4 matter for this gap."
+    ],
+    "solution": [
+      "The winning team has 13 votes. The last team has 4.",
+      "The difference is 13 − 4 = 9 votes."
+    ],
+    "visual": {
+      "kind": "bars",
+      "values": [
+        8,
+        13,
+        4
+      ]
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-votes-3",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Statistics",
+    "type": "number",
+    "question": "Three teams received 9, 15 and 5 votes. How many votes separate first and last place?",
+    "answer": "10",
+    "hints": [
+      "Compare the tallest and shortest bars.",
+      "Find the largest and smallest totals.",
+      "Only 15 and 5 matter for this gap."
+    ],
+    "solution": [
+      "The winning team has 15 votes. The last team has 5.",
+      "The difference is 15 − 5 = 10 votes."
+    ],
+    "visual": {
+      "kind": "bars",
+      "values": [
+        9,
+        15,
+        5
+      ]
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-votes-4",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Statistics",
+    "type": "number",
+    "question": "Three teams received 10, 17 and 6 votes. How many votes separate first and last place?",
+    "answer": "11",
+    "hints": [
+      "Compare the tallest and shortest bars.",
+      "Find the largest and smallest totals.",
+      "Only 17 and 6 matter for this gap."
+    ],
+    "solution": [
+      "The winning team has 17 votes. The last team has 6.",
+      "The difference is 17 − 6 = 11 votes."
+    ],
+    "visual": {
+      "kind": "bars",
+      "values": [
+        10,
+        17,
+        6
+      ]
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-votes-5",
+    "difficulty": "easy",
+    "rank": 1,
+    "category": "Statistics",
+    "type": "number",
+    "question": "Three teams received 11, 19 and 7 votes. How many votes separate first and last place?",
+    "answer": "12",
+    "hints": [
+      "Compare the tallest and shortest bars.",
+      "Find the largest and smallest totals.",
+      "Only 19 and 7 matter for this gap."
+    ],
+    "solution": [
+      "The winning team has 19 votes. The last team has 7.",
+      "The difference is 19 − 7 = 12 votes."
+    ],
+    "visual": {
+      "kind": "bars",
+      "values": [
+        11,
+        19,
+        7
+      ]
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-time-1",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Time & distance",
+    "type": "graphic",
+    "question": "A train leaves at 9 o’clock. Select the hour it arrives after 4 hours.",
+    "answer": "1",
+    "hints": [
+      "The hour hand moves clockwise.",
+      "Move one tick per hour, wrapping after 12.",
+      "Count 3 hour marks to reach 12 from the start."
+    ],
+    "solution": [
+      "To get to 12, find 12 − 9 = 3 hours.",
+      "From 12, move ahead 4 − 3 = 1 hour. The train arrives at 1 o’clock."
+    ],
+    "visual": {
+      "kind": "clock",
+      "hour": 9,
+      "turns": 4
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-time-2",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Time & distance",
+    "type": "graphic",
+    "question": "A train leaves at 10 o’clock. Select the hour it arrives after 5 hours.",
+    "answer": "3",
+    "hints": [
+      "The hour hand moves clockwise.",
+      "Move one tick per hour, wrapping after 12.",
+      "Count 2 hour marks to reach 12 from the start."
+    ],
+    "solution": [
+      "To get to 12, find 12 − 10 = 2 hours.",
+      "From 12, move ahead 5 − 2 = 3 hours. The train arrives at 3 o’clock."
+    ],
+    "visual": {
+      "kind": "clock",
+      "hour": 10,
+      "turns": 5
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-time-3",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Time & distance",
+    "type": "graphic",
+    "question": "A train leaves at 11 o’clock. Select the hour it arrives after 6 hours.",
+    "answer": "5",
+    "hints": [
+      "The hour hand moves clockwise.",
+      "Move one tick per hour, wrapping after 12.",
+      "Count 1 hour mark to reach 12 from the start."
+    ],
+    "solution": [
+      "To get to 12, find 12 − 11 = 1 hour.",
+      "From 12, move ahead 6 − 1 = 5 hours. The train arrives at 5 o’clock."
+    ],
+    "visual": {
+      "kind": "clock",
+      "hour": 11,
+      "turns": 6
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-time-4",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Time & distance",
+    "type": "graphic",
+    "question": "A train leaves at 12 o’clock. Select the hour it arrives after 7 hours.",
+    "answer": "7",
+    "hints": [
+      "The hour hand moves clockwise.",
+      "Move one tick per hour, wrapping after 12.",
+      "Count 0 hour marks to reach 12 from the start."
+    ],
+    "solution": [
+      "To get to 12, find 12 − 12 = 0 hours.",
+      "From 12, move ahead 7 − 0 = 7 hours. The train arrives at 7 o’clock."
+    ],
+    "visual": {
+      "kind": "clock",
+      "hour": 12,
+      "turns": 7
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-time-5",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Time & distance",
+    "type": "graphic",
+    "question": "A train leaves at 9 o’clock. Select the hour it arrives after 8 hours.",
+    "answer": "5",
+    "hints": [
+      "The hour hand moves clockwise.",
+      "Move one tick per hour, wrapping after 12.",
+      "Count 3 hour marks to reach 12 from the start."
+    ],
+    "solution": [
+      "To get to 12, find 12 − 9 = 3 hours.",
+      "From 12, move ahead 8 − 3 = 5 hours. The train arrives at 5 o’clock."
+    ],
+    "visual": {
+      "kind": "clock",
+      "hour": 9,
+      "turns": 8
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-socks-1",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Logic",
+    "type": "choice",
+    "question": "A drawer has many socks in each of 3 colors. In the dark, how many must you take to be sure of a matching pair?",
+    "answer": "4",
+    "hints": [
+      "Imagine the least lucky draw.",
+      "Keep drawing a new color for as long as possible.",
+      "After 3 different colors, no new color is left."
+    ],
+    "solution": [
+      "The first 3 socks could all have different colors.",
+      "The next sock must match. You need 3 + 1 = 4 socks."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "4",
+      "5",
+      "3",
+      "6"
+    ]
+  },
+  {
+    "id": "easy-socks-2",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Logic",
+    "type": "choice",
+    "question": "A drawer has many socks in each of 4 colors. In the dark, how many must you take to be sure of a matching pair?",
+    "answer": "5",
+    "hints": [
+      "Imagine the least lucky draw.",
+      "Keep drawing a new color for as long as possible.",
+      "After 4 different colors, no new color is left."
+    ],
+    "solution": [
+      "The first 4 socks could all have different colors.",
+      "The next sock must match. You need 4 + 1 = 5 socks."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "7",
+      "6",
+      "4",
+      "5"
+    ]
+  },
+  {
+    "id": "easy-socks-3",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Logic",
+    "type": "choice",
+    "question": "A drawer has many socks in each of 5 colors. In the dark, how many must you take to be sure of a matching pair?",
+    "answer": "6",
+    "hints": [
+      "Imagine the least lucky draw.",
+      "Keep drawing a new color for as long as possible.",
+      "After 5 different colors, no new color is left."
+    ],
+    "solution": [
+      "The first 5 socks could all have different colors.",
+      "The next sock must match. You need 5 + 1 = 6 socks."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "5",
+      "7",
+      "6",
+      "8"
+    ]
+  },
+  {
+    "id": "easy-socks-4",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Logic",
+    "type": "choice",
+    "question": "A drawer has many socks in each of 6 colors. In the dark, how many must you take to be sure of a matching pair?",
+    "answer": "7",
+    "hints": [
+      "Imagine the least lucky draw.",
+      "Keep drawing a new color for as long as possible.",
+      "After 6 different colors, no new color is left."
+    ],
+    "solution": [
+      "The first 6 socks could all have different colors.",
+      "The next sock must match. You need 6 + 1 = 7 socks."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "8",
+      "7",
+      "6",
+      "9"
+    ]
+  },
+  {
+    "id": "easy-socks-5",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Logic",
+    "type": "choice",
+    "question": "A drawer has many socks in each of 7 colors. In the dark, how many must you take to be sure of a matching pair?",
+    "answer": "8",
+    "hints": [
+      "Imagine the least lucky draw.",
+      "Keep drawing a new color for as long as possible.",
+      "After 7 different colors, no new color is left."
+    ],
+    "solution": [
+      "The first 7 socks could all have different colors.",
+      "The next sock must match. You need 7 + 1 = 8 socks."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "8",
+      "9",
+      "7",
+      "10"
+    ]
+  },
+  {
+    "id": "easy-side-1",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Geometry",
+    "type": "number",
+    "question": "A rectangular mat has a perimeter of 24 cm. Its length is 9 cm. What is its width in cm?",
+    "answer": "3",
+    "hints": [
+      "Opposite edges are equal.",
+      "Half the perimeter is one length plus one width.",
+      "One length and one width total 12 cm."
+    ],
+    "solution": [
+      "Divide the perimeter by 2 to get 12 cm.",
+      "Take away the length. 12 − 9 = 3 cm."
+    ],
+    "visual": {
+      "kind": "rect",
+      "width": 9,
+      "height": "?"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-side-2",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Geometry",
+    "type": "number",
+    "question": "A rectangular mat has a perimeter of 30 cm. Its length is 10 cm. What is its width in cm?",
+    "answer": "5",
+    "hints": [
+      "Opposite edges are equal.",
+      "Half the perimeter is one length plus one width.",
+      "One length and one width total 15 cm."
+    ],
+    "solution": [
+      "Divide the perimeter by 2 to get 15 cm.",
+      "Take away the length. 15 − 10 = 5 cm."
+    ],
+    "visual": {
+      "kind": "rect",
+      "width": 10,
+      "height": "?"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-side-3",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Geometry",
+    "type": "number",
+    "question": "A rectangular mat has a perimeter of 36 cm. Its length is 11 cm. What is its width in cm?",
+    "answer": "7",
+    "hints": [
+      "Opposite edges are equal.",
+      "Half the perimeter is one length plus one width.",
+      "One length and one width total 18 cm."
+    ],
+    "solution": [
+      "Divide the perimeter by 2 to get 18 cm.",
+      "Take away the length. 18 − 11 = 7 cm."
+    ],
+    "visual": {
+      "kind": "rect",
+      "width": 11,
+      "height": "?"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-side-4",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Geometry",
+    "type": "number",
+    "question": "A rectangular mat has a perimeter of 42 cm. Its length is 12 cm. What is its width in cm?",
+    "answer": "9",
+    "hints": [
+      "Opposite edges are equal.",
+      "Half the perimeter is one length plus one width.",
+      "One length and one width total 21 cm."
+    ],
+    "solution": [
+      "Divide the perimeter by 2 to get 21 cm.",
+      "Take away the length. 21 − 12 = 9 cm."
+    ],
+    "visual": {
+      "kind": "rect",
+      "width": 12,
+      "height": "?"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-side-5",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Geometry",
+    "type": "number",
+    "question": "A rectangular mat has a perimeter of 48 cm. Its length is 13 cm. What is its width in cm?",
+    "answer": "11",
+    "hints": [
+      "Opposite edges are equal.",
+      "Half the perimeter is one length plus one width.",
+      "One length and one width total 24 cm."
+    ],
+    "solution": [
+      "Divide the perimeter by 2 to get 24 cm.",
+      "Take away the length. 24 − 13 = 11 cm."
+    ],
+    "visual": {
+      "kind": "rect",
+      "width": 13,
+      "height": "?"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-outfits-1",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Counting",
+    "type": "choice",
+    "question": "A puppet has 2 hats and 3 scarves, all different. How many outfits use exactly one of each?",
+    "answer": "6",
+    "hints": [
+      "Think of a tree of choices.",
+      "Pick a hat first and pair it with every scarf.",
+      "Each of the 2 hats starts a group of 3 outfits."
+    ],
+    "solution": [
+      "For one hat there are 3 ways to pick a scarf.",
+      "The groups do not overlap, so 2 × 3 = 6 outfits."
+    ],
+    "visual": {
+      "kind": "array",
+      "rows": 2,
+      "cols": 3
+    },
+    "alternative": "",
+    "choices": [
+      "6",
+      "7",
+      "5",
+      "8"
+    ]
+  },
+  {
+    "id": "easy-outfits-2",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Counting",
+    "type": "choice",
+    "question": "A puppet has 3 hats and 4 scarves, all different. How many outfits use exactly one of each?",
+    "answer": "12",
+    "hints": [
+      "Think of a tree of choices.",
+      "Pick a hat first and pair it with every scarf.",
+      "Each of the 3 hats starts a group of 4 outfits."
+    ],
+    "solution": [
+      "For one hat there are 4 ways to pick a scarf.",
+      "The groups do not overlap, so 3 × 4 = 12 outfits."
+    ],
+    "visual": {
+      "kind": "array",
+      "rows": 3,
+      "cols": 4
+    },
+    "alternative": "",
+    "choices": [
+      "14",
+      "13",
+      "11",
+      "12"
+    ]
+  },
+  {
+    "id": "easy-outfits-3",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Counting",
+    "type": "choice",
+    "question": "A puppet has 4 hats and 3 scarves, all different. How many outfits use exactly one of each?",
+    "answer": "12",
+    "hints": [
+      "Think of a tree of choices.",
+      "Pick a hat first and pair it with every scarf.",
+      "Each of the 4 hats starts a group of 3 outfits."
+    ],
+    "solution": [
+      "For one hat there are 3 ways to pick a scarf.",
+      "The groups do not overlap, so 4 × 3 = 12 outfits."
+    ],
+    "visual": {
+      "kind": "array",
+      "rows": 4,
+      "cols": 3
+    },
+    "alternative": "",
+    "choices": [
+      "11",
+      "13",
+      "12",
+      "14"
+    ]
+  },
+  {
+    "id": "easy-outfits-4",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Counting",
+    "type": "choice",
+    "question": "A puppet has 5 hats and 4 scarves, all different. How many outfits use exactly one of each?",
+    "answer": "20",
+    "hints": [
+      "Think of a tree of choices.",
+      "Pick a hat first and pair it with every scarf.",
+      "Each of the 5 hats starts a group of 4 outfits."
+    ],
+    "solution": [
+      "For one hat there are 4 ways to pick a scarf.",
+      "The groups do not overlap, so 5 × 4 = 20 outfits."
+    ],
+    "visual": {
+      "kind": "array",
+      "rows": 5,
+      "cols": 4
+    },
+    "alternative": "",
+    "choices": [
+      "21",
+      "20",
+      "19",
+      "22"
+    ]
+  },
+  {
+    "id": "easy-outfits-5",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Counting",
+    "type": "choice",
+    "question": "A puppet has 6 hats and 3 scarves, all different. How many outfits use exactly one of each?",
+    "answer": "18",
+    "hints": [
+      "Think of a tree of choices.",
+      "Pick a hat first and pair it with every scarf.",
+      "Each of the 6 hats starts a group of 3 outfits."
+    ],
+    "solution": [
+      "For one hat there are 3 ways to pick a scarf.",
+      "The groups do not overlap, so 6 × 3 = 18 outfits."
+    ],
+    "visual": {
+      "kind": "array",
+      "rows": 6,
+      "cols": 3
+    },
+    "alternative": "",
+    "choices": [
+      "18",
+      "20",
+      "16",
+      "22"
+    ]
+  },
+  {
+    "id": "easy-mirror-1",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "Point A is at (1, 1). Tap its mirror image across the dashed vertical line at x = 3.",
+    "answer": "(5, 1)",
+    "hints": [
+      "A mirror keeps distances to its surface equal.",
+      "Keep the second coordinate unchanged.",
+      "A is 2 units left of the line. Move that far to the right of it."
+    ],
+    "solution": [
+      "Measure the horizontal gap. 3 − 1 = 2.",
+      "The reflected x is 3 + 2 = 5, so the point is (5, 1)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          1,
+          1
+        ]
+      ],
+      "size": 6,
+      "mirror": 3
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-mirror-2",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "Point A is at (2, 2). Tap its mirror image across the dashed vertical line at x = 3.",
+    "answer": "(4, 2)",
+    "hints": [
+      "A mirror keeps distances to its surface equal.",
+      "Keep the second coordinate unchanged.",
+      "A is 1 unit left of the line. Move that far to the right of it."
+    ],
+    "solution": [
+      "Measure the horizontal gap. 3 − 2 = 1.",
+      "The reflected x is 3 + 1 = 4, so the point is (4, 2)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          2,
+          2
+        ]
+      ],
+      "size": 6,
+      "mirror": 3
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-mirror-3",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "Point A is at (1, 3). Tap its mirror image across the dashed vertical line at x = 3.",
+    "answer": "(5, 3)",
+    "hints": [
+      "A mirror keeps distances to its surface equal.",
+      "Keep the second coordinate unchanged.",
+      "A is 2 units left of the line. Move that far to the right of it."
+    ],
+    "solution": [
+      "Measure the horizontal gap. 3 − 1 = 2.",
+      "The reflected x is 3 + 2 = 5, so the point is (5, 3)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          1,
+          3
+        ]
+      ],
+      "size": 6,
+      "mirror": 3
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-mirror-4",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "Point A is at (2, 4). Tap its mirror image across the dashed vertical line at x = 3.",
+    "answer": "(4, 4)",
+    "hints": [
+      "A mirror keeps distances to its surface equal.",
+      "Keep the second coordinate unchanged.",
+      "A is 1 unit left of the line. Move that far to the right of it."
+    ],
+    "solution": [
+      "Measure the horizontal gap. 3 − 2 = 1.",
+      "The reflected x is 3 + 1 = 4, so the point is (4, 4)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          2,
+          4
+        ]
+      ],
+      "size": 6,
+      "mirror": 3
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-mirror-5",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "Point A is at (1, 5). Tap its mirror image across the dashed vertical line at x = 3.",
+    "answer": "(5, 5)",
+    "hints": [
+      "A mirror keeps distances to its surface equal.",
+      "Keep the second coordinate unchanged.",
+      "A is 2 units left of the line. Move that far to the right of it."
+    ],
+    "solution": [
+      "Measure the horizontal gap. 3 − 1 = 2.",
+      "The reflected x is 3 + 2 = 5, so the point is (5, 5)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          1,
+          5
+        ]
+      ],
+      "size": 6,
+      "mirror": 3
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-machine-1",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Riddles",
+    "type": "number",
+    "question": "A machine doubles my number and adds 7. The display reads 19. What went in?",
+    "answer": "6",
+    "hints": [
+      "Undo the operations in reverse order.",
+      "Undo the addition first.",
+      "The doubled number is 19 − 7."
+    ],
+    "solution": [
+      "Subtract 7 from 19 to get 12.",
+      "Undo doubling. 12 ÷ 2 = 6."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-machine-2",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Riddles",
+    "type": "number",
+    "question": "A machine doubles my number and adds 9. The display reads 23. What went in?",
+    "answer": "7",
+    "hints": [
+      "Undo the operations in reverse order.",
+      "Undo the addition first.",
+      "The doubled number is 23 − 9."
+    ],
+    "solution": [
+      "Subtract 9 from 23 to get 14.",
+      "Undo doubling. 14 ÷ 2 = 7."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-machine-3",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Riddles",
+    "type": "number",
+    "question": "A machine doubles my number and adds 11. The display reads 27. What went in?",
+    "answer": "8",
+    "hints": [
+      "Undo the operations in reverse order.",
+      "Undo the addition first.",
+      "The doubled number is 27 − 11."
+    ],
+    "solution": [
+      "Subtract 11 from 27 to get 16.",
+      "Undo doubling. 16 ÷ 2 = 8."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-machine-4",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Riddles",
+    "type": "number",
+    "question": "A machine doubles my number and adds 13. The display reads 31. What went in?",
+    "answer": "9",
+    "hints": [
+      "Undo the operations in reverse order.",
+      "Undo the addition first.",
+      "The doubled number is 31 − 13."
+    ],
+    "solution": [
+      "Subtract 13 from 31 to get 18.",
+      "Undo doubling. 18 ÷ 2 = 9."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-machine-5",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Riddles",
+    "type": "number",
+    "question": "A machine doubles my number and adds 15. The display reads 35. What went in?",
+    "answer": "10",
+    "hints": [
+      "Undo the operations in reverse order.",
+      "Undo the addition first.",
+      "The doubled number is 35 − 15."
+    ],
+    "solution": [
+      "Subtract 15 from 35 to get 20.",
+      "Undo doubling. 20 ÷ 2 = 10."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-marbles-1",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Fractions",
+    "type": "choice",
+    "question": "One quarter of 12 marbles are green. All others are blue. How many are blue?",
+    "answer": "9",
+    "hints": [
+      "Split the collection into four equal groups.",
+      "Only one group is green.",
+      "Each group has 3 marbles."
+    ],
+    "solution": [
+      "One quarter is 12 ÷ 4 = 3 marbles.",
+      "Blue takes the other three groups, so 3 × 3 = 9."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 4,
+      "cols": 3
+    },
+    "alternative": "Subtract the green marbles from the total. 12 − 3 = 9.",
+    "choices": [
+      "9",
+      "10",
+      "8",
+      "11"
+    ]
+  },
+  {
+    "id": "easy-marbles-2",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Fractions",
+    "type": "choice",
+    "question": "One quarter of 16 marbles are green. All others are blue. How many are blue?",
+    "answer": "12",
+    "hints": [
+      "Split the collection into four equal groups.",
+      "Only one group is green.",
+      "Each group has 4 marbles."
+    ],
+    "solution": [
+      "One quarter is 16 ÷ 4 = 4 marbles.",
+      "Blue takes the other three groups, so 3 × 4 = 12."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 4,
+      "cols": 4
+    },
+    "alternative": "Subtract the green marbles from the total. 16 − 4 = 12.",
+    "choices": [
+      "14",
+      "13",
+      "11",
+      "12"
+    ]
+  },
+  {
+    "id": "easy-marbles-3",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Fractions",
+    "type": "choice",
+    "question": "One quarter of 20 marbles are green. All others are blue. How many are blue?",
+    "answer": "15",
+    "hints": [
+      "Split the collection into four equal groups.",
+      "Only one group is green.",
+      "Each group has 5 marbles."
+    ],
+    "solution": [
+      "One quarter is 20 ÷ 4 = 5 marbles.",
+      "Blue takes the other three groups, so 3 × 5 = 15."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 4,
+      "cols": 5
+    },
+    "alternative": "Subtract the green marbles from the total. 20 − 5 = 15.",
+    "choices": [
+      "14",
+      "16",
+      "15",
+      "17"
+    ]
+  },
+  {
+    "id": "easy-marbles-4",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Fractions",
+    "type": "choice",
+    "question": "One quarter of 24 marbles are green. All others are blue. How many are blue?",
+    "answer": "18",
+    "hints": [
+      "Split the collection into four equal groups.",
+      "Only one group is green.",
+      "Each group has 6 marbles."
+    ],
+    "solution": [
+      "One quarter is 24 ÷ 4 = 6 marbles.",
+      "Blue takes the other three groups, so 3 × 6 = 18."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 4,
+      "cols": 6
+    },
+    "alternative": "Subtract the green marbles from the total. 24 − 6 = 18.",
+    "choices": [
+      "20",
+      "18",
+      "16",
+      "22"
+    ]
+  },
+  {
+    "id": "easy-marbles-5",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Fractions",
+    "type": "choice",
+    "question": "One quarter of 28 marbles are green. All others are blue. How many are blue?",
+    "answer": "21",
+    "hints": [
+      "Split the collection into four equal groups.",
+      "Only one group is green.",
+      "Each group has 7 marbles."
+    ],
+    "solution": [
+      "One quarter is 28 ÷ 4 = 7 marbles.",
+      "Blue takes the other three groups, so 3 × 7 = 21."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 4,
+      "cols": 7
+    },
+    "alternative": "Subtract the green marbles from the total. 28 − 7 = 21.",
+    "choices": [
+      "21",
+      "22",
+      "20",
+      "23"
+    ]
+  },
+  {
+    "id": "easy-posts-1",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Word problems",
+    "type": "number",
+    "question": "A straight path is 10 m long. There is a post at each end and one every 2 m along it. How many posts are there?",
+    "answer": "6",
+    "hints": [
+      "Think about the spaces between posts.",
+      "Divide the length by the spacing.",
+      "The path has 5 gaps. Remember the starting post."
+    ],
+    "solution": [
+      "There are 10 ÷ 2 = 5 gaps.",
+      "Each gap ends in one post. Add the first post for 6 posts."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 10,
+      "step": 2,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-posts-2",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Word problems",
+    "type": "number",
+    "question": "A straight path is 18 m long. There is a post at each end and one every 3 m along it. How many posts are there?",
+    "answer": "7",
+    "hints": [
+      "Think about the spaces between posts.",
+      "Divide the length by the spacing.",
+      "The path has 6 gaps. Remember the starting post."
+    ],
+    "solution": [
+      "There are 18 ÷ 3 = 6 gaps.",
+      "Each gap ends in one post. Add the first post for 7 posts."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 18,
+      "step": 3,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-posts-3",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Word problems",
+    "type": "number",
+    "question": "A straight path is 28 m long. There is a post at each end and one every 4 m along it. How many posts are there?",
+    "answer": "8",
+    "hints": [
+      "Think about the spaces between posts.",
+      "Divide the length by the spacing.",
+      "The path has 7 gaps. Remember the starting post."
+    ],
+    "solution": [
+      "There are 28 ÷ 4 = 7 gaps.",
+      "Each gap ends in one post. Add the first post for 8 posts."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 28,
+      "step": 4,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-posts-4",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Word problems",
+    "type": "number",
+    "question": "A straight path is 16 m long. There is a post at each end and one every 2 m along it. How many posts are there?",
+    "answer": "9",
+    "hints": [
+      "Think about the spaces between posts.",
+      "Divide the length by the spacing.",
+      "The path has 8 gaps. Remember the starting post."
+    ],
+    "solution": [
+      "There are 16 ÷ 2 = 8 gaps.",
+      "Each gap ends in one post. Add the first post for 9 posts."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 16,
+      "step": 2,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-posts-5",
+    "difficulty": "easy",
+    "rank": 2,
+    "category": "Word problems",
+    "type": "number",
+    "question": "A straight path is 27 m long. There is a post at each end and one every 3 m along it. How many posts are there?",
+    "answer": "10",
+    "hints": [
+      "Think about the spaces between posts.",
+      "Divide the length by the spacing.",
+      "The path has 9 gaps. Remember the starting post."
+    ],
+    "solution": [
+      "There are 27 ÷ 3 = 9 gaps.",
+      "Each gap ends in one post. Add the first post for 10 posts."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 0,
+      "end": 27,
+      "step": 3,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-magic-1",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Puzzles",
+    "type": "choice",
+    "question": "In this magic square, the row with 4, 9, 2 has the same sum as every other row. What number belongs in the empty cell?",
+    "answer": "8",
+    "hints": [
+      "Look for a complete row.",
+      "Add the numbers in row 3.",
+      "Each row must total 15."
+    ],
+    "solution": [
+      "The complete row gives 4 + 9 + 2 = 15.",
+      "The two known cells in the incomplete row total 7. The gap is 15 − 7 = 8."
+    ],
+    "visual": {
+      "kind": "matrix",
+      "cells": [
+        null,
+        1,
+        6,
+        3,
+        5,
+        7,
+        4,
+        9,
+        2
+      ]
+    },
+    "alternative": "",
+    "choices": [
+      "8",
+      "9",
+      "7",
+      "10"
+    ]
+  },
+  {
+    "id": "easy-magic-2",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Puzzles",
+    "type": "choice",
+    "question": "In this magic square, the row with 6, 11, 4 has the same sum as every other row. What number belongs in the empty cell?",
+    "answer": "8",
+    "hints": [
+      "Look for a complete row.",
+      "Add the numbers in row 3.",
+      "Each row must total 21."
+    ],
+    "solution": [
+      "The complete row gives 6 + 11 + 4 = 21.",
+      "The two known cells in the incomplete row total 13. The gap is 21 − 13 = 8."
+    ],
+    "visual": {
+      "kind": "matrix",
+      "cells": [
+        10,
+        3,
+        null,
+        5,
+        7,
+        9,
+        6,
+        11,
+        4
+      ]
+    },
+    "alternative": "",
+    "choices": [
+      "10",
+      "9",
+      "7",
+      "8"
+    ]
+  },
+  {
+    "id": "easy-magic-3",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Puzzles",
+    "type": "choice",
+    "question": "In this magic square, the row with 12, 5, 10 has the same sum as every other row. What number belongs in the empty cell?",
+    "answer": "9",
+    "hints": [
+      "Look for a complete row.",
+      "Add the numbers in row 1.",
+      "Each row must total 27."
+    ],
+    "solution": [
+      "The complete row gives 12 + 5 + 10 = 27.",
+      "The two known cells in the incomplete row total 18. The gap is 27 − 18 = 9."
+    ],
+    "visual": {
+      "kind": "matrix",
+      "cells": [
+        12,
+        5,
+        10,
+        7,
+        null,
+        11,
+        8,
+        13,
+        6
+      ]
+    },
+    "alternative": "",
+    "choices": [
+      "8",
+      "10",
+      "9",
+      "11"
+    ]
+  },
+  {
+    "id": "easy-magic-4",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Puzzles",
+    "type": "choice",
+    "question": "In this magic square, the row with 14, 7, 12 has the same sum as every other row. What number belongs in the empty cell?",
+    "answer": "15",
+    "hints": [
+      "Look for a complete row.",
+      "Add the numbers in row 1.",
+      "Each row must total 33."
+    ],
+    "solution": [
+      "The complete row gives 14 + 7 + 12 = 33.",
+      "The two known cells in the incomplete row total 18. The gap is 33 − 18 = 15."
+    ],
+    "visual": {
+      "kind": "matrix",
+      "cells": [
+        14,
+        7,
+        12,
+        9,
+        11,
+        13,
+        10,
+        null,
+        8
+      ]
+    },
+    "alternative": "",
+    "choices": [
+      "16",
+      "15",
+      "14",
+      "17"
+    ]
+  },
+  {
+    "id": "easy-magic-5",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Puzzles",
+    "type": "choice",
+    "question": "In this magic square, the row with 16, 9, 14 has the same sum as every other row. What number belongs in the empty cell?",
+    "answer": "15",
+    "hints": [
+      "Look for a complete row.",
+      "Add the numbers in row 1.",
+      "Each row must total 39."
+    ],
+    "solution": [
+      "The complete row gives 16 + 9 + 14 = 39.",
+      "The two known cells in the incomplete row total 24. The gap is 39 − 24 = 15."
+    ],
+    "visual": {
+      "kind": "matrix",
+      "cells": [
+        16,
+        9,
+        14,
+        11,
+        13,
+        null,
+        12,
+        17,
+        10
+      ]
+    },
+    "alternative": "",
+    "choices": [
+      "15",
+      "16",
+      "14",
+      "17"
+    ]
+  },
+  {
+    "id": "easy-jump-1",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Number theory",
+    "type": "graphic",
+    "question": "Mark the smallest multiple of 4 greater than 14.",
+    "answer": "16",
+    "hints": [
+      "Multiples come from equal jumps starting at 0.",
+      "Find a multiple just below the target.",
+      "Three jumps land at 12, still too low."
+    ],
+    "solution": [
+      "The third multiple is 3 × 4 = 12, less than 14.",
+      "One more jump reaches 4 × 4 = 16. It is the first multiple past 14."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 11,
+      "end": 19,
+      "step": 1,
+      "mark": 14
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-jump-2",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Number theory",
+    "type": "graphic",
+    "question": "Mark the smallest multiple of 5 greater than 18.",
+    "answer": "20",
+    "hints": [
+      "Multiples come from equal jumps starting at 0.",
+      "Find a multiple just below the target.",
+      "Three jumps land at 15, still too low."
+    ],
+    "solution": [
+      "The third multiple is 3 × 5 = 15, less than 18.",
+      "One more jump reaches 4 × 5 = 20. It is the first multiple past 18."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 15,
+      "end": 23,
+      "step": 1,
+      "mark": 18
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-jump-3",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Number theory",
+    "type": "graphic",
+    "question": "Mark the smallest multiple of 6 greater than 22.",
+    "answer": "24",
+    "hints": [
+      "Multiples come from equal jumps starting at 0.",
+      "Find a multiple just below the target.",
+      "Three jumps land at 18, still too low."
+    ],
+    "solution": [
+      "The third multiple is 3 × 6 = 18, less than 22.",
+      "One more jump reaches 4 × 6 = 24. It is the first multiple past 22."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 19,
+      "end": 27,
+      "step": 1,
+      "mark": 22
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-jump-4",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Number theory",
+    "type": "graphic",
+    "question": "Mark the smallest multiple of 7 greater than 26.",
+    "answer": "28",
+    "hints": [
+      "Multiples come from equal jumps starting at 0.",
+      "Find a multiple just below the target.",
+      "Three jumps land at 21, still too low."
+    ],
+    "solution": [
+      "The third multiple is 3 × 7 = 21, less than 26.",
+      "One more jump reaches 4 × 7 = 28. It is the first multiple past 26."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 23,
+      "end": 31,
+      "step": 1,
+      "mark": 26
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-jump-5",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Number theory",
+    "type": "graphic",
+    "question": "Mark the smallest multiple of 8 greater than 30.",
+    "answer": "32",
+    "hints": [
+      "Multiples come from equal jumps starting at 0.",
+      "Find a multiple just below the target.",
+      "Three jumps land at 24, still too low."
+    ],
+    "solution": [
+      "The third multiple is 3 × 8 = 24, less than 30.",
+      "One more jump reaches 4 × 8 = 32. It is the first multiple past 30."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 27,
+      "end": 35,
+      "step": 1,
+      "mark": 30
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-border-1",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Patterns",
+    "type": "number",
+    "question": "A 2 by 2 square grows to 3 by 3. How many unit tiles must be added?",
+    "answer": "5",
+    "hints": [
+      "Think about the area before and after.",
+      "Compare the two square numbers.",
+      "The old square holds 4 tiles."
+    ],
+    "solution": [
+      "The larger square has 9 tiles and the smaller has 4.",
+      "Subtract to get 9 − 4 = 5 new tiles."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 2,
+      "cols": 2
+    },
+    "alternative": "Add a row of 2 and then a column of 3, including the new corner.",
+    "choices": []
+  },
+  {
+    "id": "easy-border-2",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Patterns",
+    "type": "number",
+    "question": "A 3 by 3 square grows to 4 by 4. How many unit tiles must be added?",
+    "answer": "7",
+    "hints": [
+      "Think about the area before and after.",
+      "Compare the two square numbers.",
+      "The old square holds 9 tiles."
+    ],
+    "solution": [
+      "The larger square has 16 tiles and the smaller has 9.",
+      "Subtract to get 16 − 9 = 7 new tiles."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 3,
+      "cols": 3
+    },
+    "alternative": "Add a row of 3 and then a column of 4, including the new corner.",
+    "choices": []
+  },
+  {
+    "id": "easy-border-3",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Patterns",
+    "type": "number",
+    "question": "A 4 by 4 square grows to 5 by 5. How many unit tiles must be added?",
+    "answer": "9",
+    "hints": [
+      "Think about the area before and after.",
+      "Compare the two square numbers.",
+      "The old square holds 16 tiles."
+    ],
+    "solution": [
+      "The larger square has 25 tiles and the smaller has 16.",
+      "Subtract to get 25 − 16 = 9 new tiles."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 4,
+      "cols": 4
+    },
+    "alternative": "Add a row of 4 and then a column of 5, including the new corner.",
+    "choices": []
+  },
+  {
+    "id": "easy-border-4",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Patterns",
+    "type": "number",
+    "question": "A 5 by 5 square grows to 6 by 6. How many unit tiles must be added?",
+    "answer": "11",
+    "hints": [
+      "Think about the area before and after.",
+      "Compare the two square numbers.",
+      "The old square holds 25 tiles."
+    ],
+    "solution": [
+      "The larger square has 36 tiles and the smaller has 25.",
+      "Subtract to get 36 − 25 = 11 new tiles."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 5,
+      "cols": 5
+    },
+    "alternative": "Add a row of 5 and then a column of 6, including the new corner.",
+    "choices": []
+  },
+  {
+    "id": "easy-border-5",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Patterns",
+    "type": "number",
+    "question": "A 6 by 6 square grows to 7 by 7. How many unit tiles must be added?",
+    "answer": "13",
+    "hints": [
+      "Think about the area before and after.",
+      "Compare the two square numbers.",
+      "The old square holds 36 tiles."
+    ],
+    "solution": [
+      "The larger square has 49 tiles and the smaller has 36.",
+      "Subtract to get 49 − 36 = 13 new tiles."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 6,
+      "cols": 6
+    },
+    "alternative": "Add a row of 6 and then a column of 7, including the new corner.",
+    "choices": []
+  },
+  {
+    "id": "easy-shake-1",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Counting",
+    "type": "choice",
+    "question": "Each of 4 friends shakes hands with every other friend once. How many handshakes take place?",
+    "answer": "6",
+    "hints": [
+      "Both people share a single handshake.",
+      "Count from each person’s point of view.",
+      "Counting 3 for each person counts each pair twice."
+    ],
+    "solution": [
+      "Each friend meets 3 others. That gives 12 individual counts.",
+      "Divide by 2 for pairs. 12 ÷ 2 = 6."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "Add 3 + 2 + … + 1, counting only new partners each time.",
+    "choices": [
+      "6",
+      "7",
+      "5",
+      "8"
+    ]
+  },
+  {
+    "id": "easy-shake-2",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Counting",
+    "type": "choice",
+    "question": "Each of 5 friends shakes hands with every other friend once. How many handshakes take place?",
+    "answer": "10",
+    "hints": [
+      "Both people share a single handshake.",
+      "Count from each person’s point of view.",
+      "Counting 4 for each person counts each pair twice."
+    ],
+    "solution": [
+      "Each friend meets 4 others. That gives 20 individual counts.",
+      "Divide by 2 for pairs. 20 ÷ 2 = 10."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "Add 4 + 3 + … + 1, counting only new partners each time.",
+    "choices": [
+      "12",
+      "11",
+      "9",
+      "10"
+    ]
+  },
+  {
+    "id": "easy-shake-3",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Counting",
+    "type": "choice",
+    "question": "Each of 6 friends shakes hands with every other friend once. How many handshakes take place?",
+    "answer": "15",
+    "hints": [
+      "Both people share a single handshake.",
+      "Count from each person’s point of view.",
+      "Counting 5 for each person counts each pair twice."
+    ],
+    "solution": [
+      "Each friend meets 5 others. That gives 30 individual counts.",
+      "Divide by 2 for pairs. 30 ÷ 2 = 15."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "Add 5 + 4 + … + 1, counting only new partners each time.",
+    "choices": [
+      "14",
+      "16",
+      "15",
+      "17"
+    ]
+  },
+  {
+    "id": "easy-shake-4",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Counting",
+    "type": "choice",
+    "question": "Each of 7 friends shakes hands with every other friend once. How many handshakes take place?",
+    "answer": "21",
+    "hints": [
+      "Both people share a single handshake.",
+      "Count from each person’s point of view.",
+      "Counting 6 for each person counts each pair twice."
+    ],
+    "solution": [
+      "Each friend meets 6 others. That gives 42 individual counts.",
+      "Divide by 2 for pairs. 42 ÷ 2 = 21."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "Add 6 + 5 + … + 1, counting only new partners each time.",
+    "choices": [
+      "22",
+      "21",
+      "20",
+      "23"
+    ]
+  },
+  {
+    "id": "easy-shake-5",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Counting",
+    "type": "choice",
+    "question": "Each of 8 friends shakes hands with every other friend once. How many handshakes take place?",
+    "answer": "28",
+    "hints": [
+      "Both people share a single handshake.",
+      "Count from each person’s point of view.",
+      "Counting 7 for each person counts each pair twice."
+    ],
+    "solution": [
+      "Each friend meets 7 others. That gives 56 individual counts.",
+      "Divide by 2 for pairs. 56 ÷ 2 = 28."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "Add 7 + 6 + … + 1, counting only new partners each time.",
+    "choices": [
+      "28",
+      "29",
+      "27",
+      "30"
+    ]
+  },
+  {
+    "id": "easy-shells-1",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Logic",
+    "type": "number",
+    "question": "Two jars hold 19 shells. The red jar has 3 more than the blue jar. How many are in the red jar?",
+    "answer": "11",
+    "hints": [
+      "Equal groups are easier to count.",
+      "Set aside the extra red shells.",
+      "The equal parts together hold 16 shells."
+    ],
+    "solution": [
+      "Remove the extra 3. The two equal parts each contain 16 ÷ 2 = 8.",
+      "Put the extras back in the red jar. 8 + 3 = 11."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-shells-2",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Logic",
+    "type": "number",
+    "question": "Two jars hold 24 shells. The red jar has 4 more than the blue jar. How many are in the red jar?",
+    "answer": "14",
+    "hints": [
+      "Equal groups are easier to count.",
+      "Set aside the extra red shells.",
+      "The equal parts together hold 20 shells."
+    ],
+    "solution": [
+      "Remove the extra 4. The two equal parts each contain 20 ÷ 2 = 10.",
+      "Put the extras back in the red jar. 10 + 4 = 14."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-shells-3",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Logic",
+    "type": "number",
+    "question": "Two jars hold 29 shells. The red jar has 5 more than the blue jar. How many are in the red jar?",
+    "answer": "17",
+    "hints": [
+      "Equal groups are easier to count.",
+      "Set aside the extra red shells.",
+      "The equal parts together hold 24 shells."
+    ],
+    "solution": [
+      "Remove the extra 5. The two equal parts each contain 24 ÷ 2 = 12.",
+      "Put the extras back in the red jar. 12 + 5 = 17."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-shells-4",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Logic",
+    "type": "number",
+    "question": "Two jars hold 34 shells. The red jar has 6 more than the blue jar. How many are in the red jar?",
+    "answer": "20",
+    "hints": [
+      "Equal groups are easier to count.",
+      "Set aside the extra red shells.",
+      "The equal parts together hold 28 shells."
+    ],
+    "solution": [
+      "Remove the extra 6. The two equal parts each contain 28 ÷ 2 = 14.",
+      "Put the extras back in the red jar. 14 + 6 = 20."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-shells-5",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Logic",
+    "type": "number",
+    "question": "Two jars hold 39 shells. The red jar has 7 more than the blue jar. How many are in the red jar?",
+    "answer": "23",
+    "hints": [
+      "Equal groups are easier to count.",
+      "Set aside the extra red shells.",
+      "The equal parts together hold 32 shells."
+    ],
+    "solution": [
+      "Remove the extra 7. The two equal parts each contain 32 ÷ 2 = 16.",
+      "Put the extras back in the red jar. 16 + 7 = 23."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-mosaic-1",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Fractions",
+    "type": "graphic",
+    "question": "An artist wants two thirds of this 9-tile mosaic to be blue. Shade the correct number of tiles.",
+    "answer": "6",
+    "hints": [
+      "The denominator tells you how many equal parts to use.",
+      "Use the three rows as your equal parts.",
+      "One third of the mosaic has 3 tiles."
+    ],
+    "solution": [
+      "Divide 9 tiles into 3 equal rows of 3.",
+      "Two rows give 2 × 3 = 6 tiles. Any 6 tiles work."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 3,
+      "cols": 3
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-mosaic-2",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Fractions",
+    "type": "graphic",
+    "question": "An artist wants two thirds of this 12-tile mosaic to be blue. Shade the correct number of tiles.",
+    "answer": "8",
+    "hints": [
+      "The denominator tells you how many equal parts to use.",
+      "Use the three rows as your equal parts.",
+      "One third of the mosaic has 4 tiles."
+    ],
+    "solution": [
+      "Divide 12 tiles into 3 equal rows of 4.",
+      "Two rows give 2 × 4 = 8 tiles. Any 8 tiles work."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 3,
+      "cols": 4
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-mosaic-3",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Fractions",
+    "type": "graphic",
+    "question": "An artist wants two thirds of this 15-tile mosaic to be blue. Shade the correct number of tiles.",
+    "answer": "10",
+    "hints": [
+      "The denominator tells you how many equal parts to use.",
+      "Use the three rows as your equal parts.",
+      "One third of the mosaic has 5 tiles."
+    ],
+    "solution": [
+      "Divide 15 tiles into 3 equal rows of 5.",
+      "Two rows give 2 × 5 = 10 tiles. Any 10 tiles work."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 3,
+      "cols": 5
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-mosaic-4",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Fractions",
+    "type": "graphic",
+    "question": "An artist wants two thirds of this 18-tile mosaic to be blue. Shade the correct number of tiles.",
+    "answer": "12",
+    "hints": [
+      "The denominator tells you how many equal parts to use.",
+      "Use the three rows as your equal parts.",
+      "One third of the mosaic has 6 tiles."
+    ],
+    "solution": [
+      "Divide 18 tiles into 3 equal rows of 6.",
+      "Two rows give 2 × 6 = 12 tiles. Any 12 tiles work."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 3,
+      "cols": 6
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-mosaic-5",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Fractions",
+    "type": "graphic",
+    "question": "An artist wants two thirds of this 21-tile mosaic to be blue. Shade the correct number of tiles.",
+    "answer": "14",
+    "hints": [
+      "The denominator tells you how many equal parts to use.",
+      "Use the three rows as your equal parts.",
+      "One third of the mosaic has 7 tiles."
+    ],
+    "solution": [
+      "Divide 21 tiles into 3 equal rows of 7.",
+      "Two rows give 2 × 7 = 14 tiles. Any 14 tiles work."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 3,
+      "cols": 7
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-change-1",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Mental math",
+    "type": "choice",
+    "question": "You hand over 100 cents for two pencils at 23 cents each and one eraser at 8 cents. How much change in cents?",
+    "answer": "46",
+    "hints": [
+      "Find the total cost before the change.",
+      "Double only the pencil price.",
+      "The pencils together cost 46 cents."
+    ],
+    "solution": [
+      "Add the eraser for a total of 46 + 8 = 54 cents.",
+      "Subtract from 100. You get 46 cents back."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "46",
+      "47",
+      "45",
+      "48"
+    ]
+  },
+  {
+    "id": "easy-change-2",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Mental math",
+    "type": "choice",
+    "question": "You hand over 100 cents for two pencils at 26 cents each and one eraser at 9 cents. How much change in cents?",
+    "answer": "39",
+    "hints": [
+      "Find the total cost before the change.",
+      "Double only the pencil price.",
+      "The pencils together cost 52 cents."
+    ],
+    "solution": [
+      "Add the eraser for a total of 52 + 9 = 61 cents.",
+      "Subtract from 100. You get 39 cents back."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "47",
+      "43",
+      "35",
+      "39"
+    ]
+  },
+  {
+    "id": "easy-change-3",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Mental math",
+    "type": "choice",
+    "question": "You hand over 100 cents for two pencils at 29 cents each and one eraser at 10 cents. How much change in cents?",
+    "answer": "32",
+    "hints": [
+      "Find the total cost before the change.",
+      "Double only the pencil price.",
+      "The pencils together cost 58 cents."
+    ],
+    "solution": [
+      "Add the eraser for a total of 58 + 10 = 68 cents.",
+      "Subtract from 100. You get 32 cents back."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "31",
+      "33",
+      "32",
+      "34"
+    ]
+  },
+  {
+    "id": "easy-change-4",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Mental math",
+    "type": "choice",
+    "question": "You hand over 100 cents for two pencils at 32 cents each and one eraser at 11 cents. How much change in cents?",
+    "answer": "25",
+    "hints": [
+      "Find the total cost before the change.",
+      "Double only the pencil price.",
+      "The pencils together cost 64 cents."
+    ],
+    "solution": [
+      "Add the eraser for a total of 64 + 11 = 75 cents.",
+      "Subtract from 100. You get 25 cents back."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "28",
+      "25",
+      "22",
+      "31"
+    ]
+  },
+  {
+    "id": "easy-change-5",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Mental math",
+    "type": "choice",
+    "question": "You hand over 100 cents for two pencils at 35 cents each and one eraser at 12 cents. How much change in cents?",
+    "answer": "18",
+    "hints": [
+      "Find the total cost before the change.",
+      "Double only the pencil price.",
+      "The pencils together cost 70 cents."
+    ],
+    "solution": [
+      "Add the eraser for a total of 70 + 12 = 82 cents.",
+      "Subtract from 100. You get 18 cents back."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "18",
+      "19",
+      "17",
+      "20"
+    ]
+  },
+  {
+    "id": "easy-mean-1",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Statistics",
+    "type": "number",
+    "question": "Kai wants an average of 6 points over three rounds. He scored 3 and 7. What exact score does he need next?",
+    "answer": "8",
+    "hints": [
+      "Imagine sharing the points equally.",
+      "Multiply the target average by 3.",
+      "The total must be 18 points."
+    ],
+    "solution": [
+      "The first two scores add to 3 + 7 = 10.",
+      "The remaining score is 18 − 10 = 8."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "A deficit of 3 and a surplus of 1 leave a deficit of 2. Aim 2 above average.",
+    "choices": []
+  },
+  {
+    "id": "easy-mean-2",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Statistics",
+    "type": "number",
+    "question": "Kai wants an average of 7 points over three rounds. He scored 4 and 8. What exact score does he need next?",
+    "answer": "9",
+    "hints": [
+      "Imagine sharing the points equally.",
+      "Multiply the target average by 3.",
+      "The total must be 21 points."
+    ],
+    "solution": [
+      "The first two scores add to 4 + 8 = 12.",
+      "The remaining score is 21 − 12 = 9."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "A deficit of 3 and a surplus of 1 leave a deficit of 2. Aim 2 above average.",
+    "choices": []
+  },
+  {
+    "id": "easy-mean-3",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Statistics",
+    "type": "number",
+    "question": "Kai wants an average of 8 points over three rounds. He scored 5 and 9. What exact score does he need next?",
+    "answer": "10",
+    "hints": [
+      "Imagine sharing the points equally.",
+      "Multiply the target average by 3.",
+      "The total must be 24 points."
+    ],
+    "solution": [
+      "The first two scores add to 5 + 9 = 14.",
+      "The remaining score is 24 − 14 = 10."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "A deficit of 3 and a surplus of 1 leave a deficit of 2. Aim 2 above average.",
+    "choices": []
+  },
+  {
+    "id": "easy-mean-4",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Statistics",
+    "type": "number",
+    "question": "Kai wants an average of 9 points over three rounds. He scored 6 and 10. What exact score does he need next?",
+    "answer": "11",
+    "hints": [
+      "Imagine sharing the points equally.",
+      "Multiply the target average by 3.",
+      "The total must be 27 points."
+    ],
+    "solution": [
+      "The first two scores add to 6 + 10 = 16.",
+      "The remaining score is 27 − 16 = 11."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "A deficit of 3 and a surplus of 1 leave a deficit of 2. Aim 2 above average.",
+    "choices": []
+  },
+  {
+    "id": "easy-mean-5",
+    "difficulty": "easy",
+    "rank": 3,
+    "category": "Statistics",
+    "type": "number",
+    "question": "Kai wants an average of 10 points over three rounds. He scored 7 and 11. What exact score does he need next?",
+    "answer": "12",
+    "hints": [
+      "Imagine sharing the points equally.",
+      "Multiply the target average by 3.",
+      "The total must be 30 points."
+    ],
+    "solution": [
+      "The first two scores add to 7 + 11 = 18.",
+      "The remaining score is 30 − 18 = 12."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "A deficit of 3 and a surplus of 1 leave a deficit of 2. Aim 2 above average.",
+    "choices": []
+  },
+  {
+    "id": "easy-farm-1",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Logic",
+    "type": "number",
+    "question": "A farm has 9 animals, all chickens or rabbits. They have 24 legs in total. How many rabbits are there?",
+    "answer": "3",
+    "hints": [
+      "Try an imaginary all-chicken farm.",
+      "Count how many legs that farm would have.",
+      "Each swap from chicken to rabbit adds 2 legs."
+    ],
+    "solution": [
+      "With only chickens there would be 18 legs, leaving 6 extra.",
+      "Each rabbit accounts for 2 extra legs. 6 ÷ 2 = 3 rabbits."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-farm-2",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Logic",
+    "type": "number",
+    "question": "A farm has 11 animals, all chickens or rabbits. They have 30 legs in total. How many rabbits are there?",
+    "answer": "4",
+    "hints": [
+      "Try an imaginary all-chicken farm.",
+      "Count how many legs that farm would have.",
+      "Each swap from chicken to rabbit adds 2 legs."
+    ],
+    "solution": [
+      "With only chickens there would be 22 legs, leaving 8 extra.",
+      "Each rabbit accounts for 2 extra legs. 8 ÷ 2 = 4 rabbits."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-farm-3",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Logic",
+    "type": "number",
+    "question": "A farm has 13 animals, all chickens or rabbits. They have 36 legs in total. How many rabbits are there?",
+    "answer": "5",
+    "hints": [
+      "Try an imaginary all-chicken farm.",
+      "Count how many legs that farm would have.",
+      "Each swap from chicken to rabbit adds 2 legs."
+    ],
+    "solution": [
+      "With only chickens there would be 26 legs, leaving 10 extra.",
+      "Each rabbit accounts for 2 extra legs. 10 ÷ 2 = 5 rabbits."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-farm-4",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Logic",
+    "type": "number",
+    "question": "A farm has 15 animals, all chickens or rabbits. They have 42 legs in total. How many rabbits are there?",
+    "answer": "6",
+    "hints": [
+      "Try an imaginary all-chicken farm.",
+      "Count how many legs that farm would have.",
+      "Each swap from chicken to rabbit adds 2 legs."
+    ],
+    "solution": [
+      "With only chickens there would be 30 legs, leaving 12 extra.",
+      "Each rabbit accounts for 2 extra legs. 12 ÷ 2 = 6 rabbits."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-farm-5",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Logic",
+    "type": "number",
+    "question": "A farm has 17 animals, all chickens or rabbits. They have 48 legs in total. How many rabbits are there?",
+    "answer": "7",
+    "hints": [
+      "Try an imaginary all-chicken farm.",
+      "Count how many legs that farm would have.",
+      "Each swap from chicken to rabbit adds 2 legs."
+    ],
+    "solution": [
+      "With only chickens there would be 34 legs, leaving 14 extra.",
+      "Each rabbit accounts for 2 extra legs. 14 ÷ 2 = 7 rabbits."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-cycle-1",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Patterns",
+    "type": "choice",
+    "question": "A long ribbon repeats 3, 7, 2, 8 in that order. What number is in position 34, counting from 1?",
+    "answer": "7",
+    "hints": [
+      "Find the length of one whole cycle.",
+      "Set aside groups of four before the chosen spot.",
+      "There are 32 positions in those full groups."
+    ],
+    "solution": [
+      "Skip 8 groups of 4. The next group starts at 33.",
+      "Within it, position 2 shows 7."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "7",
+      "3",
+      "2",
+      "8"
+    ]
+  },
+  {
+    "id": "easy-cycle-2",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Patterns",
+    "type": "choice",
+    "question": "A long ribbon repeats 3, 7, 2, 8 in that order. What number is in position 41, counting from 1?",
+    "answer": "3",
+    "hints": [
+      "Find the length of one whole cycle.",
+      "Set aside groups of four before the chosen spot.",
+      "There are 40 positions in those full groups."
+    ],
+    "solution": [
+      "Skip 10 groups of 4. The next group starts at 41.",
+      "Within it, position 1 shows 3."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "8",
+      "7",
+      "2",
+      "3"
+    ]
+  },
+  {
+    "id": "easy-cycle-3",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Patterns",
+    "type": "choice",
+    "question": "A long ribbon repeats 3, 7, 2, 8 in that order. What number is in position 48, counting from 1?",
+    "answer": "8",
+    "hints": [
+      "Find the length of one whole cycle.",
+      "Set aside groups of four before the chosen spot.",
+      "There are 44 positions in those full groups."
+    ],
+    "solution": [
+      "Skip 11 groups of 4. The next group starts at 45.",
+      "Within it, position 4 shows 8."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "7",
+      "3",
+      "8",
+      "2"
+    ]
+  },
+  {
+    "id": "easy-cycle-4",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Patterns",
+    "type": "choice",
+    "question": "A long ribbon repeats 3, 7, 2, 8 in that order. What number is in position 55, counting from 1?",
+    "answer": "2",
+    "hints": [
+      "Find the length of one whole cycle.",
+      "Set aside groups of four before the chosen spot.",
+      "There are 52 positions in those full groups."
+    ],
+    "solution": [
+      "Skip 13 groups of 4. The next group starts at 53.",
+      "Within it, position 3 shows 2."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "3",
+      "2",
+      "7",
+      "8"
+    ]
+  },
+  {
+    "id": "easy-cycle-5",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Patterns",
+    "type": "choice",
+    "question": "A long ribbon repeats 3, 7, 2, 8 in that order. What number is in position 62, counting from 1?",
+    "answer": "7",
+    "hints": [
+      "Find the length of one whole cycle.",
+      "Set aside groups of four before the chosen spot.",
+      "There are 60 positions in those full groups."
+    ],
+    "solution": [
+      "Skip 15 groups of 4. The next group starts at 61.",
+      "Within it, position 2 shows 7."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "7",
+      "3",
+      "2",
+      "8"
+    ]
+  },
+  {
+    "id": "easy-clockwise-1",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "A pointer starts at 2 on a clock. Where does it point after 1 clockwise quarter-turn?",
+    "answer": "5",
+    "hints": [
+      "A full turn passes 12 equal spaces.",
+      "Divide those spaces by 4.",
+      "Each quarter-turn moves 3 hour marks."
+    ],
+    "solution": [
+      "Move 1 × 3 = 3 spaces clockwise.",
+      "Start at 2 and count 3 marks, wrapping after 12. You land on 5."
+    ],
+    "visual": {
+      "kind": "clock",
+      "hour": 2,
+      "turns": 3
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-clockwise-2",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "A pointer starts at 4 on a clock. Where does it point after 2 clockwise quarter-turns?",
+    "answer": "10",
+    "hints": [
+      "A full turn passes 12 equal spaces.",
+      "Divide those spaces by 4.",
+      "Each quarter-turn moves 3 hour marks."
+    ],
+    "solution": [
+      "Move 2 × 3 = 6 spaces clockwise.",
+      "Start at 4 and count 6 marks, wrapping after 12. You land on 10."
+    ],
+    "visual": {
+      "kind": "clock",
+      "hour": 4,
+      "turns": 6
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-clockwise-3",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "A pointer starts at 6 on a clock. Where does it point after 3 clockwise quarter-turns?",
+    "answer": "3",
+    "hints": [
+      "A full turn passes 12 equal spaces.",
+      "Divide those spaces by 4.",
+      "Each quarter-turn moves 3 hour marks."
+    ],
+    "solution": [
+      "Move 3 × 3 = 9 spaces clockwise.",
+      "Start at 6 and count 9 marks, wrapping after 12. You land on 3."
+    ],
+    "visual": {
+      "kind": "clock",
+      "hour": 6,
+      "turns": 9
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-clockwise-4",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "A pointer starts at 8 on a clock. Where does it point after 1 clockwise quarter-turn?",
+    "answer": "11",
+    "hints": [
+      "A full turn passes 12 equal spaces.",
+      "Divide those spaces by 4.",
+      "Each quarter-turn moves 3 hour marks."
+    ],
+    "solution": [
+      "Move 1 × 3 = 3 spaces clockwise.",
+      "Start at 8 and count 3 marks, wrapping after 12. You land on 11."
+    ],
+    "visual": {
+      "kind": "clock",
+      "hour": 8,
+      "turns": 3
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-clockwise-5",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Spatial reasoning",
+    "type": "graphic",
+    "question": "A pointer starts at 10 on a clock. Where does it point after 3 clockwise quarter-turns?",
+    "answer": "7",
+    "hints": [
+      "A full turn passes 12 equal spaces.",
+      "Divide those spaces by 4.",
+      "Each quarter-turn moves 3 hour marks."
+    ],
+    "solution": [
+      "Move 3 × 3 = 9 spaces clockwise.",
+      "Start at 10 and count 9 marks, wrapping after 12. You land on 7."
+    ],
+    "visual": {
+      "kind": "clock",
+      "hour": 10,
+      "turns": 9
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-consecutive-1",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Riddles",
+    "type": "number",
+    "question": "Five consecutive whole numbers add to 55. What is the largest of them?",
+    "answer": "13",
+    "hints": [
+      "Think about the number in the center.",
+      "Pair the outside numbers and compare their average with the middle.",
+      "The center equals the total divided by 5."
+    ],
+    "solution": [
+      "The differences around the middle cancel. The middle is 55 ÷ 5 = 11.",
+      "Count two places up to 13, the largest."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-consecutive-2",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Riddles",
+    "type": "number",
+    "question": "Five consecutive whole numbers add to 70. What is the largest of them?",
+    "answer": "16",
+    "hints": [
+      "Think about the number in the center.",
+      "Pair the outside numbers and compare their average with the middle.",
+      "The center equals the total divided by 5."
+    ],
+    "solution": [
+      "The differences around the middle cancel. The middle is 70 ÷ 5 = 14.",
+      "Count two places up to 16, the largest."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-consecutive-3",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Riddles",
+    "type": "number",
+    "question": "Five consecutive whole numbers add to 85. What is the largest of them?",
+    "answer": "19",
+    "hints": [
+      "Think about the number in the center.",
+      "Pair the outside numbers and compare their average with the middle.",
+      "The center equals the total divided by 5."
+    ],
+    "solution": [
+      "The differences around the middle cancel. The middle is 85 ÷ 5 = 17.",
+      "Count two places up to 19, the largest."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-consecutive-4",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Riddles",
+    "type": "number",
+    "question": "Five consecutive whole numbers add to 100. What is the largest of them?",
+    "answer": "22",
+    "hints": [
+      "Think about the number in the center.",
+      "Pair the outside numbers and compare their average with the middle.",
+      "The center equals the total divided by 5."
+    ],
+    "solution": [
+      "The differences around the middle cancel. The middle is 100 ÷ 5 = 20.",
+      "Count two places up to 22, the largest."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-consecutive-5",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Riddles",
+    "type": "number",
+    "question": "Five consecutive whole numbers add to 115. What is the largest of them?",
+    "answer": "25",
+    "hints": [
+      "Think about the number in the center.",
+      "Pair the outside numbers and compare their average with the middle.",
+      "The center equals the total divided by 5."
+    ],
+    "solution": [
+      "The differences around the middle cancel. The middle is 115 ÷ 5 = 23.",
+      "Count two places up to 25, the largest."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-work-1",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Time & work",
+    "type": "choice",
+    "question": "Four identical printers together print 24 pages in 2 minutes. How many pages can three of them print in 5 minutes at the same rate?",
+    "answer": "45",
+    "hints": [
+      "Find what one printer does in one minute.",
+      "Start by dividing the output equally among 4 printers.",
+      "One printer makes 6 pages in 2 minutes."
+    ],
+    "solution": [
+      "One printer makes 6 ÷ 2 = 3 pages per minute.",
+      "Three printers working for 5 minutes make 3 × 5 × 3 = 45 pages."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "45",
+      "46",
+      "44",
+      "47"
+    ]
+  },
+  {
+    "id": "easy-work-2",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Time & work",
+    "type": "choice",
+    "question": "Four identical printers together print 32 pages in 2 minutes. How many pages can three of them print in 5 minutes at the same rate?",
+    "answer": "60",
+    "hints": [
+      "Find what one printer does in one minute.",
+      "Start by dividing the output equally among 4 printers.",
+      "One printer makes 8 pages in 2 minutes."
+    ],
+    "solution": [
+      "One printer makes 8 ÷ 2 = 4 pages per minute.",
+      "Three printers working for 5 minutes make 3 × 5 × 4 = 60 pages."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "64",
+      "62",
+      "58",
+      "60"
+    ]
+  },
+  {
+    "id": "easy-work-3",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Time & work",
+    "type": "choice",
+    "question": "Four identical printers together print 40 pages in 2 minutes. How many pages can three of them print in 5 minutes at the same rate?",
+    "answer": "75",
+    "hints": [
+      "Find what one printer does in one minute.",
+      "Start by dividing the output equally among 4 printers.",
+      "One printer makes 10 pages in 2 minutes."
+    ],
+    "solution": [
+      "One printer makes 10 ÷ 2 = 5 pages per minute.",
+      "Three printers working for 5 minutes make 3 × 5 × 5 = 75 pages."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "67",
+      "83",
+      "75",
+      "91"
+    ]
+  },
+  {
+    "id": "easy-work-4",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Time & work",
+    "type": "choice",
+    "question": "Four identical printers together print 48 pages in 2 minutes. How many pages can three of them print in 5 minutes at the same rate?",
+    "answer": "90",
+    "hints": [
+      "Find what one printer does in one minute.",
+      "Start by dividing the output equally among 4 printers.",
+      "One printer makes 12 pages in 2 minutes."
+    ],
+    "solution": [
+      "One printer makes 12 ÷ 2 = 6 pages per minute.",
+      "Three printers working for 5 minutes make 3 × 5 × 6 = 90 pages."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "91",
+      "90",
+      "89",
+      "92"
+    ]
+  },
+  {
+    "id": "easy-work-5",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Time & work",
+    "type": "choice",
+    "question": "Four identical printers together print 56 pages in 2 minutes. How many pages can three of them print in 5 minutes at the same rate?",
+    "answer": "105",
+    "hints": [
+      "Find what one printer does in one minute.",
+      "Start by dividing the output equally among 4 printers.",
+      "One printer makes 14 pages in 2 minutes."
+    ],
+    "solution": [
+      "One printer makes 14 ÷ 2 = 7 pages per minute.",
+      "Three printers working for 5 minutes make 3 × 5 × 7 = 105 pages."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "105",
+      "107",
+      "103",
+      "109"
+    ]
+  },
+  {
+    "id": "easy-squares-1",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Geometry",
+    "type": "number",
+    "question": "How many squares of all sizes have sides along the lines of this 2 by 3 grid?",
+    "answer": "8",
+    "hints": [
+      "Group the squares by side length.",
+      "Count unit squares and then larger squares.",
+      "A 2 by 2 window can start in any column except the last."
+    ],
+    "solution": [
+      "There are 2 × 3 = 6 unit squares and 2 squares of side 2.",
+      "No larger square fits. The total is 6 + 2 = 8."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 2,
+      "cols": 3
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-squares-2",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Geometry",
+    "type": "number",
+    "question": "How many squares of all sizes have sides along the lines of this 2 by 4 grid?",
+    "answer": "11",
+    "hints": [
+      "Group the squares by side length.",
+      "Count unit squares and then larger squares.",
+      "A 2 by 2 window can start in any column except the last."
+    ],
+    "solution": [
+      "There are 2 × 4 = 8 unit squares and 3 squares of side 2.",
+      "No larger square fits. The total is 8 + 3 = 11."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 2,
+      "cols": 4
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-squares-3",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Geometry",
+    "type": "number",
+    "question": "How many squares of all sizes have sides along the lines of this 2 by 5 grid?",
+    "answer": "14",
+    "hints": [
+      "Group the squares by side length.",
+      "Count unit squares and then larger squares.",
+      "A 2 by 2 window can start in any column except the last."
+    ],
+    "solution": [
+      "There are 2 × 5 = 10 unit squares and 4 squares of side 2.",
+      "No larger square fits. The total is 10 + 4 = 14."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 2,
+      "cols": 5
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-squares-4",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Geometry",
+    "type": "number",
+    "question": "How many squares of all sizes have sides along the lines of this 2 by 6 grid?",
+    "answer": "17",
+    "hints": [
+      "Group the squares by side length.",
+      "Count unit squares and then larger squares.",
+      "A 2 by 2 window can start in any column except the last."
+    ],
+    "solution": [
+      "There are 2 × 6 = 12 unit squares and 5 squares of side 2.",
+      "No larger square fits. The total is 12 + 5 = 17."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 2,
+      "cols": 6
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-squares-5",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Geometry",
+    "type": "number",
+    "question": "How many squares of all sizes have sides along the lines of this 2 by 7 grid?",
+    "answer": "20",
+    "hints": [
+      "Group the squares by side length.",
+      "Count unit squares and then larger squares.",
+      "A 2 by 2 window can start in any column except the last."
+    ],
+    "solution": [
+      "There are 2 × 7 = 14 unit squares and 6 squares of side 2.",
+      "No larger square fits. The total is 14 + 6 = 20."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 2,
+      "cols": 7
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-moves-1",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Counting",
+    "type": "graphic",
+    "question": "Start at A (1, 1). Move 2 steps right and 1 up. Then move one step left. Mark the finish.",
+    "answer": "(2, 2)",
+    "hints": [
+      "Horizontal and vertical moves are independent.",
+      "Cancel the left step against one right step.",
+      "The net move is 1 right and 1 up."
+    ],
+    "solution": [
+      "The new x is 1 + 2 − 1 = 2.",
+      "The new y is 1 + 1 = 2. Finish at (2, 2)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          1,
+          1
+        ]
+      ],
+      "size": 6
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-moves-2",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Counting",
+    "type": "graphic",
+    "question": "Start at A (2, 2). Move 3 steps right and 2 up. Then move one step left. Mark the finish.",
+    "answer": "(4, 4)",
+    "hints": [
+      "Horizontal and vertical moves are independent.",
+      "Cancel the left step against one right step.",
+      "The net move is 2 right and 2 up."
+    ],
+    "solution": [
+      "The new x is 2 + 3 − 1 = 4.",
+      "The new y is 2 + 2 = 4. Finish at (4, 4)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          2,
+          2
+        ]
+      ],
+      "size": 6
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-moves-3",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Counting",
+    "type": "graphic",
+    "question": "Start at A (3, 1). Move 2 steps right and 3 up. Then move one step left. Mark the finish.",
+    "answer": "(4, 4)",
+    "hints": [
+      "Horizontal and vertical moves are independent.",
+      "Cancel the left step against one right step.",
+      "The net move is 1 right and 3 up."
+    ],
+    "solution": [
+      "The new x is 3 + 2 − 1 = 4.",
+      "The new y is 1 + 3 = 4. Finish at (4, 4)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          3,
+          1
+        ]
+      ],
+      "size": 6
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-moves-4",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Counting",
+    "type": "graphic",
+    "question": "Start at A (1, 2). Move 3 steps right and 1 up. Then move one step left. Mark the finish.",
+    "answer": "(3, 3)",
+    "hints": [
+      "Horizontal and vertical moves are independent.",
+      "Cancel the left step against one right step.",
+      "The net move is 2 right and 1 up."
+    ],
+    "solution": [
+      "The new x is 1 + 3 − 1 = 3.",
+      "The new y is 2 + 1 = 3. Finish at (3, 3)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          1,
+          2
+        ]
+      ],
+      "size": 6
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-moves-5",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Counting",
+    "type": "graphic",
+    "question": "Start at A (2, 1). Move 2 steps right and 2 up. Then move one step left. Mark the finish.",
+    "answer": "(3, 3)",
+    "hints": [
+      "Horizontal and vertical moves are independent.",
+      "Cancel the left step against one right step.",
+      "The net move is 1 right and 2 up."
+    ],
+    "solution": [
+      "The new x is 2 + 2 − 1 = 3.",
+      "The new y is 1 + 2 = 3. Finish at (3, 3)."
+    ],
+    "visual": {
+      "kind": "plane",
+      "points": [
+        [
+          2,
+          1
+        ]
+      ],
+      "size": 6
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-club-1",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Word problems",
+    "type": "choice",
+    "question": "In a class of 17 students, 12 play chess and 9 play tennis. Everyone plays at least one. How many play both?",
+    "answer": "4",
+    "hints": [
+      "A student can appear on both lists.",
+      "Add the two list sizes.",
+      "Every extra name above the class size is a second appearance."
+    ],
+    "solution": [
+      "The lists contain 12 + 9 = 21 names altogether.",
+      "Remove one count for every student. 21 − 17 = 4 students appear twice."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "4",
+      "5",
+      "3",
+      "6"
+    ]
+  },
+  {
+    "id": "easy-club-2",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Word problems",
+    "type": "choice",
+    "question": "In a class of 19 students, 14 play chess and 10 play tennis. Everyone plays at least one. How many play both?",
+    "answer": "5",
+    "hints": [
+      "A student can appear on both lists.",
+      "Add the two list sizes.",
+      "Every extra name above the class size is a second appearance."
+    ],
+    "solution": [
+      "The lists contain 14 + 10 = 24 names altogether.",
+      "Remove one count for every student. 24 − 19 = 5 students appear twice."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "7",
+      "6",
+      "4",
+      "5"
+    ]
+  },
+  {
+    "id": "easy-club-3",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Word problems",
+    "type": "choice",
+    "question": "In a class of 21 students, 16 play chess and 11 play tennis. Everyone plays at least one. How many play both?",
+    "answer": "6",
+    "hints": [
+      "A student can appear on both lists.",
+      "Add the two list sizes.",
+      "Every extra name above the class size is a second appearance."
+    ],
+    "solution": [
+      "The lists contain 16 + 11 = 27 names altogether.",
+      "Remove one count for every student. 27 − 21 = 6 students appear twice."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "5",
+      "7",
+      "6",
+      "8"
+    ]
+  },
+  {
+    "id": "easy-club-4",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Word problems",
+    "type": "choice",
+    "question": "In a class of 23 students, 18 play chess and 12 play tennis. Everyone plays at least one. How many play both?",
+    "answer": "7",
+    "hints": [
+      "A student can appear on both lists.",
+      "Add the two list sizes.",
+      "Every extra name above the class size is a second appearance."
+    ],
+    "solution": [
+      "The lists contain 18 + 12 = 30 names altogether.",
+      "Remove one count for every student. 30 − 23 = 7 students appear twice."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "8",
+      "7",
+      "6",
+      "9"
+    ]
+  },
+  {
+    "id": "easy-club-5",
+    "difficulty": "easy",
+    "rank": 4,
+    "category": "Word problems",
+    "type": "choice",
+    "question": "In a class of 25 students, 20 play chess and 13 play tennis. Everyone plays at least one. How many play both?",
+    "answer": "8",
+    "hints": [
+      "A student can appear on both lists.",
+      "Add the two list sizes.",
+      "Every extra name above the class size is a second appearance."
+    ],
+    "solution": [
+      "The lists contain 20 + 13 = 33 names altogether.",
+      "Remove one count for every student. 33 − 25 = 8 students appear twice."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "8",
+      "9",
+      "7",
+      "10"
+    ]
+  },
+  {
+    "id": "easy-reverse-1",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Number theory",
+    "type": "number",
+    "question": "My two digits sum to 5. Reversing them makes me 27 smaller. What number am I?",
+    "answer": "41",
+    "hints": [
+      "Swapping two digits changes their place values.",
+      "Each unit of difference between digits changes the number by 9 when reversed.",
+      "The tens digit exceeds the ones digit by 3."
+    ],
+    "solution": [
+      "Remove the difference from the sum. 5 − 3 = 2, twice the ones digit.",
+      "The ones digit is 1 and the tens digit is 4. The number is 41."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-reverse-2",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Number theory",
+    "type": "number",
+    "question": "My two digits sum to 7. Reversing them makes me 27 smaller. What number am I?",
+    "answer": "52",
+    "hints": [
+      "Swapping two digits changes their place values.",
+      "Each unit of difference between digits changes the number by 9 when reversed.",
+      "The tens digit exceeds the ones digit by 3."
+    ],
+    "solution": [
+      "Remove the difference from the sum. 7 − 3 = 4, twice the ones digit.",
+      "The ones digit is 2 and the tens digit is 5. The number is 52."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-reverse-3",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Number theory",
+    "type": "number",
+    "question": "My two digits sum to 9. Reversing them makes me 27 smaller. What number am I?",
+    "answer": "63",
+    "hints": [
+      "Swapping two digits changes their place values.",
+      "Each unit of difference between digits changes the number by 9 when reversed.",
+      "The tens digit exceeds the ones digit by 3."
+    ],
+    "solution": [
+      "Remove the difference from the sum. 9 − 3 = 6, twice the ones digit.",
+      "The ones digit is 3 and the tens digit is 6. The number is 63."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-reverse-4",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Number theory",
+    "type": "number",
+    "question": "My two digits sum to 8. Reversing them makes me 54 smaller. What number am I?",
+    "answer": "71",
+    "hints": [
+      "Swapping two digits changes their place values.",
+      "Each unit of difference between digits changes the number by 9 when reversed.",
+      "The tens digit exceeds the ones digit by 6."
+    ],
+    "solution": [
+      "Remove the difference from the sum. 8 − 6 = 2, twice the ones digit.",
+      "The ones digit is 1 and the tens digit is 7. The number is 71."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-reverse-5",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Number theory",
+    "type": "number",
+    "question": "My two digits sum to 10. Reversing them makes me 54 smaller. What number am I?",
+    "answer": "82",
+    "hints": [
+      "Swapping two digits changes their place values.",
+      "Each unit of difference between digits changes the number by 9 when reversed.",
+      "The tens digit exceeds the ones digit by 6."
+    ],
+    "solution": [
+      "Remove the difference from the sum. 10 − 6 = 4, twice the ones digit.",
+      "The ones digit is 2 and the tens digit is 8. The number is 82."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-paths-1",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Counting",
+    "type": "choice",
+    "question": "A robot must go 3 blocks east and 2 blocks north, one block per move. How many shortest routes are possible on an open grid?",
+    "answer": "10",
+    "hints": [
+      "A shortest route has no backward moves.",
+      "Choose which moves will go north.",
+      "There are 5 choices for one north step, then 4 for the other."
+    ],
+    "solution": [
+      "The 5 moves contain just two north steps. Choosing their positions in order gives 20 pairs.",
+      "Swapping these two choices gives the same route. Divide by 2 to get 10."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 2,
+      "cols": 3
+    },
+    "alternative": "",
+    "choices": [
+      "10",
+      "11",
+      "9",
+      "12"
+    ]
+  },
+  {
+    "id": "easy-paths-2",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Counting",
+    "type": "choice",
+    "question": "A robot must go 4 blocks east and 2 blocks north, one block per move. How many shortest routes are possible on an open grid?",
+    "answer": "15",
+    "hints": [
+      "A shortest route has no backward moves.",
+      "Choose which moves will go north.",
+      "There are 6 choices for one north step, then 5 for the other."
+    ],
+    "solution": [
+      "The 6 moves contain just two north steps. Choosing their positions in order gives 30 pairs.",
+      "Swapping these two choices gives the same route. Divide by 2 to get 15."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 2,
+      "cols": 4
+    },
+    "alternative": "",
+    "choices": [
+      "17",
+      "16",
+      "14",
+      "15"
+    ]
+  },
+  {
+    "id": "easy-paths-3",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Counting",
+    "type": "choice",
+    "question": "A robot must go 5 blocks east and 2 blocks north, one block per move. How many shortest routes are possible on an open grid?",
+    "answer": "21",
+    "hints": [
+      "A shortest route has no backward moves.",
+      "Choose which moves will go north.",
+      "There are 7 choices for one north step, then 6 for the other."
+    ],
+    "solution": [
+      "The 7 moves contain just two north steps. Choosing their positions in order gives 42 pairs.",
+      "Swapping these two choices gives the same route. Divide by 2 to get 21."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 2,
+      "cols": 5
+    },
+    "alternative": "",
+    "choices": [
+      "19",
+      "23",
+      "21",
+      "25"
+    ]
+  },
+  {
+    "id": "easy-paths-4",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Counting",
+    "type": "choice",
+    "question": "A robot must go 6 blocks east and 2 blocks north, one block per move. How many shortest routes are possible on an open grid?",
+    "answer": "28",
+    "hints": [
+      "A shortest route has no backward moves.",
+      "Choose which moves will go north.",
+      "There are 8 choices for one north step, then 7 for the other."
+    ],
+    "solution": [
+      "The 8 moves contain just two north steps. Choosing their positions in order gives 56 pairs.",
+      "Swapping these two choices gives the same route. Divide by 2 to get 28."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 2,
+      "cols": 6
+    },
+    "alternative": "",
+    "choices": [
+      "29",
+      "28",
+      "27",
+      "30"
+    ]
+  },
+  {
+    "id": "easy-paths-5",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Counting",
+    "type": "choice",
+    "question": "A robot must go 7 blocks east and 2 blocks north, one block per move. How many shortest routes are possible on an open grid?",
+    "answer": "36",
+    "hints": [
+      "A shortest route has no backward moves.",
+      "Choose which moves will go north.",
+      "There are 9 choices for one north step, then 8 for the other."
+    ],
+    "solution": [
+      "The 9 moves contain just two north steps. Choosing their positions in order gives 72 pairs.",
+      "Swapping these two choices gives the same route. Divide by 2 to get 36."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 2,
+      "cols": 7
+    },
+    "alternative": "",
+    "choices": [
+      "36",
+      "38",
+      "34",
+      "40"
+    ]
+  },
+  {
+    "id": "easy-remainder-1",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Fractions",
+    "type": "graphic",
+    "question": "A baker sells half of 8 buns, then half of what is left. Shade all the buns sold.",
+    "answer": "6",
+    "hints": [
+      "The second half refers to the smaller pile.",
+      "Use four rows to show the original collection.",
+      "After selling two rows, half of the remaining two rows is one row."
+    ],
+    "solution": [
+      "The first sale is 4 buns. The second is 4 ÷ 2 = 2.",
+      "Together that is 4 + 2 = 6 buns sold."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 4,
+      "cols": 2
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-remainder-2",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Fractions",
+    "type": "graphic",
+    "question": "A baker sells half of 12 buns, then half of what is left. Shade all the buns sold.",
+    "answer": "9",
+    "hints": [
+      "The second half refers to the smaller pile.",
+      "Use four rows to show the original collection.",
+      "After selling two rows, half of the remaining two rows is one row."
+    ],
+    "solution": [
+      "The first sale is 6 buns. The second is 6 ÷ 2 = 3.",
+      "Together that is 6 + 3 = 9 buns sold."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 4,
+      "cols": 3
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-remainder-3",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Fractions",
+    "type": "graphic",
+    "question": "A baker sells half of 16 buns, then half of what is left. Shade all the buns sold.",
+    "answer": "12",
+    "hints": [
+      "The second half refers to the smaller pile.",
+      "Use four rows to show the original collection.",
+      "After selling two rows, half of the remaining two rows is one row."
+    ],
+    "solution": [
+      "The first sale is 8 buns. The second is 8 ÷ 2 = 4.",
+      "Together that is 8 + 4 = 12 buns sold."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 4,
+      "cols": 4
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-remainder-4",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Fractions",
+    "type": "graphic",
+    "question": "A baker sells half of 20 buns, then half of what is left. Shade all the buns sold.",
+    "answer": "15",
+    "hints": [
+      "The second half refers to the smaller pile.",
+      "Use four rows to show the original collection.",
+      "After selling two rows, half of the remaining two rows is one row."
+    ],
+    "solution": [
+      "The first sale is 10 buns. The second is 10 ÷ 2 = 5.",
+      "Together that is 10 + 5 = 15 buns sold."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 4,
+      "cols": 5
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-remainder-5",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Fractions",
+    "type": "graphic",
+    "question": "A baker sells half of 24 buns, then half of what is left. Shade all the buns sold.",
+    "answer": "18",
+    "hints": [
+      "The second half refers to the smaller pile.",
+      "Use four rows to show the original collection.",
+      "After selling two rows, half of the remaining two rows is one row."
+    ],
+    "solution": [
+      "The first sale is 12 buns. The second is 12 ÷ 2 = 6.",
+      "Together that is 12 + 6 = 18 buns sold."
+    ],
+    "visual": {
+      "kind": "tiles",
+      "rows": 4,
+      "cols": 6
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-bridge-1",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Time & distance",
+    "type": "number",
+    "question": "Two hikers start 32 km apart and walk toward each other at 3 and 5 km per hour. How many hours until they meet?",
+    "answer": "4",
+    "hints": [
+      "Watch the gap between the hikers.",
+      "They both help close the gap each hour.",
+      "The distance shrinks by 8 km per hour."
+    ],
+    "solution": [
+      "Add the speeds. 3 + 5 = 8 km per hour.",
+      "Divide the starting gap by this rate. 32 ÷ 8 = 4 hours."
+    ],
+    "visual": {
+      "kind": "track",
+      "a": 3,
+      "b": 5,
+      "opposite": true
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-bridge-2",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Time & distance",
+    "type": "number",
+    "question": "Two hikers start 50 km apart and walk toward each other at 4 and 6 km per hour. How many hours until they meet?",
+    "answer": "5",
+    "hints": [
+      "Watch the gap between the hikers.",
+      "They both help close the gap each hour.",
+      "The distance shrinks by 10 km per hour."
+    ],
+    "solution": [
+      "Add the speeds. 4 + 6 = 10 km per hour.",
+      "Divide the starting gap by this rate. 50 ÷ 10 = 5 hours."
+    ],
+    "visual": {
+      "kind": "track",
+      "a": 4,
+      "b": 6,
+      "opposite": true
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-bridge-3",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Time & distance",
+    "type": "number",
+    "question": "Two hikers start 72 km apart and walk toward each other at 5 and 7 km per hour. How many hours until they meet?",
+    "answer": "6",
+    "hints": [
+      "Watch the gap between the hikers.",
+      "They both help close the gap each hour.",
+      "The distance shrinks by 12 km per hour."
+    ],
+    "solution": [
+      "Add the speeds. 5 + 7 = 12 km per hour.",
+      "Divide the starting gap by this rate. 72 ÷ 12 = 6 hours."
+    ],
+    "visual": {
+      "kind": "track",
+      "a": 5,
+      "b": 7,
+      "opposite": true
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-bridge-4",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Time & distance",
+    "type": "number",
+    "question": "Two hikers start 98 km apart and walk toward each other at 6 and 8 km per hour. How many hours until they meet?",
+    "answer": "7",
+    "hints": [
+      "Watch the gap between the hikers.",
+      "They both help close the gap each hour.",
+      "The distance shrinks by 14 km per hour."
+    ],
+    "solution": [
+      "Add the speeds. 6 + 8 = 14 km per hour.",
+      "Divide the starting gap by this rate. 98 ÷ 14 = 7 hours."
+    ],
+    "visual": {
+      "kind": "track",
+      "a": 6,
+      "b": 8,
+      "opposite": true
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-bridge-5",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Time & distance",
+    "type": "number",
+    "question": "Two hikers start 128 km apart and walk toward each other at 7 and 9 km per hour. How many hours until they meet?",
+    "answer": "8",
+    "hints": [
+      "Watch the gap between the hikers.",
+      "They both help close the gap each hour.",
+      "The distance shrinks by 16 km per hour."
+    ],
+    "solution": [
+      "Add the speeds. 7 + 9 = 16 km per hour.",
+      "Divide the starting gap by this rate. 128 ÷ 16 = 8 hours."
+    ],
+    "visual": {
+      "kind": "track",
+      "a": 7,
+      "b": 9,
+      "opposite": true
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-tens-1",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Puzzles",
+    "type": "choice",
+    "question": "A book has pages numbered 1 through 25. How many times does the digit 2 appear in its page numbers?",
+    "answer": "9",
+    "hints": [
+      "Count the ones and tens places separately.",
+      "Remember that page 22 contributes twice.",
+      "In the ones place, start at 2 and keep adding 10."
+    ],
+    "solution": [
+      "The ones digit is 2 on 2, 12, 22, giving 3 appearances.",
+      "The tens digit is 2 from 20 to 25. Add 6 more to get 9."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "9",
+      "10",
+      "8",
+      "11"
+    ]
+  },
+  {
+    "id": "easy-tens-2",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Puzzles",
+    "type": "choice",
+    "question": "A book has pages numbered 1 through 35. How many times does the digit 2 appear in its page numbers?",
+    "answer": "14",
+    "hints": [
+      "Count the ones and tens places separately.",
+      "Remember that page 22 contributes twice.",
+      "In the ones place, start at 2 and keep adding 10."
+    ],
+    "solution": [
+      "The ones digit is 2 on 2, 12, 22, 32, giving 4 appearances.",
+      "The tens digit is 2 from 20 to 29. Add 10 more to get 14."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "16",
+      "15",
+      "13",
+      "14"
+    ]
+  },
+  {
+    "id": "easy-tens-3",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Puzzles",
+    "type": "choice",
+    "question": "A book has pages numbered 1 through 45. How many times does the digit 2 appear in its page numbers?",
+    "answer": "15",
+    "hints": [
+      "Count the ones and tens places separately.",
+      "Remember that page 22 contributes twice.",
+      "In the ones place, start at 2 and keep adding 10."
+    ],
+    "solution": [
+      "The ones digit is 2 on 2, 12, 22, 32, 42, giving 5 appearances.",
+      "The tens digit is 2 from 20 to 29. Add 10 more to get 15."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "14",
+      "16",
+      "15",
+      "17"
+    ]
+  },
+  {
+    "id": "easy-tens-4",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Puzzles",
+    "type": "choice",
+    "question": "A book has pages numbered 1 through 55. How many times does the digit 2 appear in its page numbers?",
+    "answer": "16",
+    "hints": [
+      "Count the ones and tens places separately.",
+      "Remember that page 22 contributes twice.",
+      "In the ones place, start at 2 and keep adding 10."
+    ],
+    "solution": [
+      "The ones digit is 2 on 2, 12, 22, 32, 42, 52, giving 6 appearances.",
+      "The tens digit is 2 from 20 to 29. Add 10 more to get 16."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "18",
+      "16",
+      "14",
+      "20"
+    ]
+  },
+  {
+    "id": "easy-tens-5",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Puzzles",
+    "type": "choice",
+    "question": "A book has pages numbered 1 through 65. How many times does the digit 2 appear in its page numbers?",
+    "answer": "17",
+    "hints": [
+      "Count the ones and tens places separately.",
+      "Remember that page 22 contributes twice.",
+      "In the ones place, start at 2 and keep adding 10."
+    ],
+    "solution": [
+      "The ones digit is 2 on 2, 12, 22, 32, 42, 52, 62, giving 7 appearances.",
+      "The tens digit is 2 from 20 to 29. Add 10 more to get 17."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": [
+      "17",
+      "18",
+      "16",
+      "19"
+    ]
+  },
+  {
+    "id": "easy-odds-1",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Patterns",
+    "type": "graphic",
+    "question": "The pattern 1, 4, 9, 16, … grows by consecutive odd numbers. Mark term 5 on the line.",
+    "answer": "25",
+    "hints": [
+      "Look for familiar shapes in the numbers.",
+      "Write the first terms as 1 × 1, 2 × 2 and 3 × 3.",
+      "Term 4 is 16. The next gap is 9."
+    ],
+    "solution": [
+      "The odd gaps build squares. Term 5 is a square of side 5.",
+      "Add the next border. 16 + 9 = 25."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 23,
+      "end": 31,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-odds-2",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Patterns",
+    "type": "graphic",
+    "question": "The pattern 1, 4, 9, 16, … grows by consecutive odd numbers. Mark term 6 on the line.",
+    "answer": "36",
+    "hints": [
+      "Look for familiar shapes in the numbers.",
+      "Write the first terms as 1 × 1, 2 × 2 and 3 × 3.",
+      "Term 5 is 25. The next gap is 11."
+    ],
+    "solution": [
+      "The odd gaps build squares. Term 6 is a square of side 6.",
+      "Add the next border. 25 + 11 = 36."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 33,
+      "end": 41,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-odds-3",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Patterns",
+    "type": "graphic",
+    "question": "The pattern 1, 4, 9, 16, … grows by consecutive odd numbers. Mark term 7 on the line.",
+    "answer": "49",
+    "hints": [
+      "Look for familiar shapes in the numbers.",
+      "Write the first terms as 1 × 1, 2 × 2 and 3 × 3.",
+      "Term 6 is 36. The next gap is 13."
+    ],
+    "solution": [
+      "The odd gaps build squares. Term 7 is a square of side 7.",
+      "Add the next border. 36 + 13 = 49."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 45,
+      "end": 53,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-odds-4",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Patterns",
+    "type": "graphic",
+    "question": "The pattern 1, 4, 9, 16, … grows by consecutive odd numbers. Mark term 8 on the line.",
+    "answer": "64",
+    "hints": [
+      "Look for familiar shapes in the numbers.",
+      "Write the first terms as 1 × 1, 2 × 2 and 3 × 3.",
+      "Term 7 is 49. The next gap is 15."
+    ],
+    "solution": [
+      "The odd gaps build squares. Term 8 is a square of side 8.",
+      "Add the next border. 49 + 15 = 64."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 59,
+      "end": 67,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-odds-5",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Patterns",
+    "type": "graphic",
+    "question": "The pattern 1, 4, 9, 16, … grows by consecutive odd numbers. Mark term 9 on the line.",
+    "answer": "81",
+    "hints": [
+      "Look for familiar shapes in the numbers.",
+      "Write the first terms as 1 × 1, 2 × 2 and 3 × 3.",
+      "Term 8 is 64. The next gap is 17."
+    ],
+    "solution": [
+      "The odd gaps build squares. Term 9 is a square of side 9.",
+      "Add the next border. 64 + 17 = 81."
+    ],
+    "visual": {
+      "kind": "line",
+      "start": 75,
+      "end": 83,
+      "step": 1,
+      "mark": null
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-bags-1",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Logic",
+    "type": "number",
+    "question": "There are 3 flavors of candy with plenty of each. How many candies must you draw blindly to guarantee 4 of a single flavor?",
+    "answer": "10",
+    "hints": [
+      "Think of a draw that just misses the goal.",
+      "For each flavor, try stopping one short of the target.",
+      "You can have 3 of each flavor and still fall short."
+    ],
+    "solution": [
+      "At most 3 × 3 = 9 candies can avoid a group of 4.",
+      "One more forces some flavor to reach 4. The guarantee is 10."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-bags-2",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Logic",
+    "type": "number",
+    "question": "There are 4 flavors of candy with plenty of each. How many candies must you draw blindly to guarantee 5 of a single flavor?",
+    "answer": "17",
+    "hints": [
+      "Think of a draw that just misses the goal.",
+      "For each flavor, try stopping one short of the target.",
+      "You can have 4 of each flavor and still fall short."
+    ],
+    "solution": [
+      "At most 4 × 4 = 16 candies can avoid a group of 5.",
+      "One more forces some flavor to reach 5. The guarantee is 17."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-bags-3",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Logic",
+    "type": "number",
+    "question": "There are 5 flavors of candy with plenty of each. How many candies must you draw blindly to guarantee 4 of a single flavor?",
+    "answer": "16",
+    "hints": [
+      "Think of a draw that just misses the goal.",
+      "For each flavor, try stopping one short of the target.",
+      "You can have 3 of each flavor and still fall short."
+    ],
+    "solution": [
+      "At most 5 × 3 = 15 candies can avoid a group of 4.",
+      "One more forces some flavor to reach 4. The guarantee is 16."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-bags-4",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Logic",
+    "type": "number",
+    "question": "There are 6 flavors of candy with plenty of each. How many candies must you draw blindly to guarantee 5 of a single flavor?",
+    "answer": "25",
+    "hints": [
+      "Think of a draw that just misses the goal.",
+      "For each flavor, try stopping one short of the target.",
+      "You can have 4 of each flavor and still fall short."
+    ],
+    "solution": [
+      "At most 6 × 4 = 24 candies can avoid a group of 5.",
+      "One more forces some flavor to reach 5. The guarantee is 25."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-bags-5",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Logic",
+    "type": "number",
+    "question": "There are 7 flavors of candy with plenty of each. How many candies must you draw blindly to guarantee 4 of a single flavor?",
+    "answer": "22",
+    "hints": [
+      "Think of a draw that just misses the goal.",
+      "For each flavor, try stopping one short of the target.",
+      "You can have 3 of each flavor and still fall short."
+    ],
+    "solution": [
+      "At most 7 × 3 = 21 candies can avoid a group of 4.",
+      "One more forces some flavor to reach 4. The guarantee is 22."
+    ],
+    "visual": {
+      "kind": "steps"
+    },
+    "alternative": "",
+    "choices": []
+  },
+  {
+    "id": "easy-cut-1",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Geometry",
+    "type": "choice",
+    "question": "Cut a 2 cm square from one corner of a 9 cm by 6 cm rectangle. What is the perimeter of the L-shaped piece in cm?",
+    "answer": "30",
+    "hints": [
+      "Trace the edges before and after the cut.",
+      "Compare removed edges with newly exposed edges.",
+      "Two lengths of 2 cm disappear and two equal lengths appear."
+    ],
+    "solution": [
+      "The original perimeter is 2 × (9 + 6) = 30 cm.",
+      "The cut removes 4 cm and adds back 4 cm. The perimeter stays 30 cm."
+    ],
+    "visual": {
+      "kind": "rect",
+      "width": 9,
+      "height": 6,
+      "cut": 2
+    },
+    "alternative": "",
+    "choices": [
+      "30",
+      "31",
+      "29",
+      "32"
+    ]
+  },
+  {
+    "id": "easy-cut-2",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Geometry",
+    "type": "choice",
+    "question": "Cut a 3 cm square from one corner of a 10 cm by 7 cm rectangle. What is the perimeter of the L-shaped piece in cm?",
+    "answer": "34",
+    "hints": [
+      "Trace the edges before and after the cut.",
+      "Compare removed edges with newly exposed edges.",
+      "Two lengths of 3 cm disappear and two equal lengths appear."
+    ],
+    "solution": [
+      "The original perimeter is 2 × (10 + 7) = 34 cm.",
+      "The cut removes 6 cm and adds back 6 cm. The perimeter stays 34 cm."
+    ],
+    "visual": {
+      "kind": "rect",
+      "width": 10,
+      "height": 7,
+      "cut": 3
+    },
+    "alternative": "",
+    "choices": [
+      "36",
+      "35",
+      "33",
+      "34"
+    ]
+  },
+  {
+    "id": "easy-cut-3",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Geometry",
+    "type": "choice",
+    "question": "Cut a 4 cm square from one corner of a 11 cm by 8 cm rectangle. What is the perimeter of the L-shaped piece in cm?",
+    "answer": "38",
+    "hints": [
+      "Trace the edges before and after the cut.",
+      "Compare removed edges with newly exposed edges.",
+      "Two lengths of 4 cm disappear and two equal lengths appear."
+    ],
+    "solution": [
+      "The original perimeter is 2 × (11 + 8) = 38 cm.",
+      "The cut removes 8 cm and adds back 8 cm. The perimeter stays 38 cm."
+    ],
+    "visual": {
+      "kind": "rect",
+      "width": 11,
+      "height": 8,
+      "cut": 4
+    },
+    "alternative": "",
+    "choices": [
+      "36",
+      "40",
+      "38",
+      "42"
+    ]
+  },
+  {
+    "id": "easy-cut-4",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Geometry",
+    "type": "choice",
+    "question": "Cut a 5 cm square from one corner of a 12 cm by 9 cm rectangle. What is the perimeter of the L-shaped piece in cm?",
+    "answer": "42",
+    "hints": [
+      "Trace the edges before and after the cut.",
+      "Compare removed edges with newly exposed edges.",
+      "Two lengths of 5 cm disappear and two equal lengths appear."
+    ],
+    "solution": [
+      "The original perimeter is 2 × (12 + 9) = 42 cm.",
+      "The cut removes 10 cm and adds back 10 cm. The perimeter stays 42 cm."
+    ],
+    "visual": {
+      "kind": "rect",
+      "width": 12,
+      "height": 9,
+      "cut": 5
+    },
+    "alternative": "",
+    "choices": [
+      "46",
+      "42",
+      "38",
+      "50"
+    ]
+  },
+  {
+    "id": "easy-cut-5",
+    "difficulty": "easy",
+    "rank": 5,
+    "category": "Geometry",
+    "type": "choice",
+    "question": "Cut a 6 cm square from one corner of a 13 cm by 10 cm rectangle. What is the perimeter of the L-shaped piece in cm?",
+    "answer": "46",
+    "hints": [
+      "Trace the edges before and after the cut.",
+      "Compare removed edges with newly exposed edges.",
+      "Two lengths of 6 cm disappear and two equal lengths appear."
+    ],
+    "solution": [
+      "The original perimeter is 2 × (13 + 10) = 46 cm.",
+      "The cut removes 12 cm and adds back 12 cm. The perimeter stays 46 cm."
+    ],
+    "visual": {
+      "kind": "rect",
+      "width": 13,
+      "height": 10,
+      "cut": 6
+    },
+    "alternative": "",
+    "choices": [
+      "46",
+      "51",
+      "41",
+      "56"
+    ]
+  }
+]
