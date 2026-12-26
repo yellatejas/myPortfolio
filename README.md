@@ -4,6 +4,7 @@
 
 Play directly in your browser without a download or installation.
 
+- **[Science Olympiad Challenge](https://yellatejas.github.io/myPortfolio/projects/mini-games/science-olympiad/)** — Solve visual science challenges at three school levels and experiment freely in a virtual lab.
 - **[Math Olympiad Challenge](https://yellatejas.github.io/myPortfolio/projects/mini-games/math-olympiad/)** — Earn medals across three school levels or practice at your own pace with interactive diagrams and worked solutions.
 - **[Echo Strike](https://yellatejas.github.io/myPortfolio/projects/mini-games/echo-strike/)** — Battle bots in three first-person modes, complete six missions and earn coins to unlock weapons.
 - **[Cybertruck: Beyond the Road](https://yellatejas.github.io/myPortfolio/projects/mini-games/Cybertruck-Game/)** — Race rivals across five worlds, collect 150 stars in 50 races or chase your best score in Infinite Rush.
