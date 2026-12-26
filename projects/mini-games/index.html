@@ -3,84 +3,219 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mini Games | My Portfolio</title>
-  <link rel="stylesheet" href="../../styles.css?v=3">
+  <meta name="description" content="Explore Tejas’s browser games. Race a Cybertruck, duel the Bow Master, try a science experiment or solve a puzzle.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#fcfaf4">
+  <title>Mini Games | Tejas</title>
+  <link rel="icon" href="../../assets/avatar.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../home.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="gallery.js"></script>
 </head>
-<body>
-  <div class="portfolio">
-    <header class="site-header">
-      <a class="brand" href="../../index.html">My Portfolio</a>
-      <nav aria-label="Main navigation">
-        <a href="../../index.html#projects">All Projects</a>
-      </nav>
-    </header>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+    <symbol id="dice" viewBox="0 0 26 26">
+      <g transform="rotate(-14 13 13)">
+        <rect x="3.5" y="3.5" width="19" height="19" rx="4"/>
+        <path d="M8.5 8.5h.1m8.9 0h.1m-4.65 4.5h.1m-4.55 4.5h.1m8.9 0h.1" stroke-width="3.2"/>
+      </g>
+    </symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.5a1.5 1.5 0 0 1 2.3-1.3l12 7.5a1.5 1.5 0 0 1 0 2.6l-12 7.5A1.5 1.5 0 0 1 6 19.5Z"/></symbol>
+  </svg>
+  <a href="#games" class="skip">Skip to the games</a>
+  <header class="mast wrap">
+    <a class="brand" href="../../index.html" aria-label="Tejas, homepage">
+      <img src="../../assets/avatar.svg" width="45" height="45" alt="">
+      <span>Tejas<span class="blue">.</span></span>
+    </a>
+    <nav aria-label="Portfolio">
+      <a href="../../index.html#about">About me</a>
+      <a href="#top" aria-current="page">Games</a>
+      <a href="../../index.html#projects">Projects</a>
+    </nav>
+    <button class="lucky" type="button" aria-label="Play a random game" title="Play a random game" hidden>
+      <svg class="ico" aria-hidden="true"><use href="#dice"/></svg>Random game
+    </button>
+  </header>
 
-    <main>
-      <div class="hero">
-        <div>
-          <h1>Mini Games</h1>
-          <p>Learning programming</p>
-        </div>
+  <main class="wrap">
+    <div class="gallery-heading">
+      <h1>Mini <span class="blue">Games<svg class="stroke" viewBox="0 0 355 34" preserveAspectRatio="none" aria-hidden="true"><path d="M5 26C66 2 252-5 348 12q9 2 3 9C220 10 111 16 8 33c-7 1-10-5-3-7Z"/><path d="M77 29q114-18 228-5l-2 4c-83-6-146-6-221 5Z"/></svg></span>
+        <svg class="controller" viewBox="0 0 139 110" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 36 3 31m19-5L13 15m21 5-2-11" stroke="#304fee" stroke-width="5"/>
+          <path d="M111 3q1 14 15 15-13 2-15 16-2-14-15-16 13-1 15-15Zm18 28q1 8 8 9-7 2-8 10-2-8-9-10 7-1 9-9Z" fill="#ffce38" stroke-width="2.7"/>
+          <g transform="rotate(-15 71 65)">
+            <defs><path id="shell" d="M49 33c-14-1-21 5-25 21l-6 27c-5 25 14 29 25 16l13-15h30l13 15c11 13 30 9 25-16l-6-27c-4-16-11-22-25-21l-12 3H61Z"/></defs>
+            <use href="#shell" fill="#91b9ff" stroke="#fff" stroke-width="12"/>
+            <path d="M18 78q6 17 21 6l13-12h38l13 12q15 11 21-6c6 28-13 33-25 19L86 82H56L43 97C31 111 12 106 18 78Z" fill="#4068ed" stroke="none"/>
+            <path d="M32 55q4-16 20-14m12 3h11" stroke="#e8f4ff" stroke-width="5"/>
+            <use href="#shell" fill="none" stroke-width="4"/>
+            <path d="M40 48h9v8h8v9h-8v8h-9v-8h-8v-9h8Z" fill="#fdfbf5" stroke-width="3.6"/>
+            <circle cx="93" cy="65" r="6" fill="#ffce38" stroke-width="3.5"/>
+            <circle cx="105" cy="53" r="6" fill="#ff705a" stroke-width="3.5"/>
+            <path d="M66 67h2m7 0h2" stroke-width="4.5"/>
+          </g>
+        </svg>
+      </h1>
+      <div class="search" role="search" hidden>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg>
+        <input type="search" id="search" aria-label="Search games" aria-controls="games" placeholder="Search games" maxlength="64" autocomplete="off" spellcheck="false">
+        <button type="button" class="clear" aria-label="Clear search" hidden>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
       </div>
-      <div class="content projects">
-        <div class="project-grid">
-          <a class="project-card" href="samurai-bow/index.html">
-            <h2>Samurai Bow</h2>
-            <p>Duel samurai across a mountain valley, shoot down incoming arrows and face the Bow Master. Or chase bullseyes in a 60-second Target Rush.</p>
-          </a>
-          <a class="project-card" href="science-olympiad/index.html">
-            <h2>Science Olympiad Challenge</h2>
-            <p>Investigate six science subjects in five-question rounds, or try 24 hands-on experiments in the Virtual Science Lab.</p>
-          </a>
-          <a class="project-card" href="math-olympiad/index.html">
-            <h2>Math Olympiad Challenge</h2>
-            <p>Explore three worlds of math puzzles. Race the clock for a gold medal or practice at your own pace with hints and illustrated solutions.</p>
-          </a>
-          <a class="project-card" href="echo-strike/index.html">
-            <h2>Echo Strike</h2>
-            <p>Fight alongside bots in Team Deathmatch or Capture the Flag, go solo in Free for All, or take on six timed missions across three arenas.</p>
-          </a>
-          <a class="project-card" href="Cybertruck-Game/index.html">
-            <h2>Cybertruck: Beyond the Road</h2>
-            <p>Race AI rivals across five worlds. Can you earn all 150 stars in 50 races? Try Infinite Rush to see how far you can drive on one life.</p>
-          </a>
-          <a class="project-card" href="2048/index.html">
-            <h2>Summit 2048</h2>
-            <p>Play Classic 2048, dodge a dragon’s fire, drop tiles into gravity combos or race to defuse ticking bombs.</p>
-          </a>
-          <a class="project-card" href="mini-soccer/index.html">
-            <h2>Mini-Football</h2>
-            <p>Play 1v1 to 4v4 with goalkeepers against the computer or a friend. Can you win three matches in a row to lift the World Cup?</p>
-          </a>
-          <a class="project-card" href="one-percent-challenge/index.html">
-            <h2>The 1% Challenge</h2>
-            <p>Take on 99 contestants in 15 rounds of puzzles. Can you beat the final 1% question and win a share of the virtual $1 million?</p>
-          </a>
-          <a class="project-card" href="mystery-reveal/index.html">
-            <h2>Mystery Reveal</h2>
-            <p>Each puzzle uncovers a piece of a hidden portrait. Can you name the mystery face in two minutes?</p>
-          </a>
-          <a class="project-card" href="word-rush/index.html">
-            <h2>Word Rush</h2>
-            <p>How many synonyms and antonyms can you match in three minutes? Choose from three levels and 650 words.</p>
-          </a>
-          <a class="project-card" href="ping-pong/index.html">
-            <h2>Ping Pong</h2>
-            <p>Take on the computer at three difficulty levels or share a keyboard for a split-screen match with a friend.</p>
-          </a>
-          <a class="project-card" href="math-quiz-challenge/index.html">
-            <h2>Math Quiz Challenge</h2>
-            <p>Race the clock with mental math, or try solving two linear equations in one minute on Insane mode.</p>
-          </a>
-          <a class="project-card" href="word-scramble/index.html">
-            <h2>Play Word Scramble</h2>
-            <p>Rearrange the letters before time runs out. Try five letters in 15 seconds or a longer word in 25.</p>
-          </a>
-        </div>
-      </div>
-    </main>
+    </div>
 
-    <footer>My Portfolio · <a href="../../privacy.html">Privacy &amp; saved games</a></footer>
-  </div>
+    <div class="browse" hidden>
+      <div class="filters" role="group" aria-label="Filter by category">
+        <button type="button" data-filter="all" aria-pressed="true">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>All games
+        </button>
+        <button type="button" data-filter="action" aria-pressed="false">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></svg>Action
+        </button>
+        <button type="button" data-filter="puzzles" aria-pressed="false">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5H4a1 1 0 0 0-1 1v4.5a3 3 0 1 1 0 5V20a1 1 0 0 0 1 1h6a3 3 0 1 1 5 0h4a1 1 0 0 0 1-1v-5a3 3 0 1 0 0-5V6a1 1 0 0 0-1-1h-5.5a3 3 0 1 0-5 0Z"/></svg>Puzzles
+        </button>
+        <button type="button" data-filter="sports" aria-pressed="false">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M5.3 5.3 18.7 18.7M5.3 18.7 18.7 5.3M11 2.6A9 9 0 0 0 21.4 13M2.6 11A9 9 0 0 1 13 21.4"/></svg>Sports
+        </button>
+        <button type="button" data-filter="words" aria-pressed="false">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v13H10l-5 4v-4H3ZM7 10h10m-10 4h6"/></svg>Words
+        </button>
+        <button type="button" data-filter="learning" aria-pressed="false">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m1 9 11-5 11 5-11 5ZM6 12v5q6 5 12 0v-5M22 10v7"/></svg>Learning
+        </button>
+      </div>
+      <span class="count" role="status"></span>
+    </div>
+
+    <div class="project-grid" id="games" tabindex="-1">
+      <a class="project-card" href="samurai-bow/index.html" data-category="action" data-keywords="archery arrows">
+        <span class="cover bow" aria-hidden="true">
+          <span class="go"><svg><use href="#play"/></svg></span>
+        </span>
+        <h2>Samurai Bow</h2>
+        <p>Duel the Bow Master or hit as many bullseyes as you can in 60 seconds.</p>
+      </a>
+      <a class="project-card" href="science-olympiad/index.html" data-category="learning">
+        <span class="cover science" aria-hidden="true">
+          <svg viewBox="0 0 360 190">
+            <g fill="none" stroke="#cec5fc" stroke-width="1.3" opacity=".6">
+              <ellipse rx="201" ry="40" cx="182" cy="102" transform="rotate(-23 182 102)"/>
+              <ellipse rx="242" ry="73" cx="179" cy="99" transform="rotate(-23 179 99)"/>
+            </g>
+            <g fill="#fff5e1">
+              <path d="M40 65q2 12 11 13-9 1-11 13-1-12-11-13 10-1 11-13M281 120q2 8 8 9-6 1-8 9-1-8-8-9 7-1 8-9M92 34l2 6 5 1-5 2-2 6-2-6-5-2 5-1Z"/>
+              <circle cx="305" cy="48" r="3"/><circle cx="74" cy="114" r="2"/>
+            </g>
+          </svg>
+          <span class="piece"></span>
+          <span class="go"><svg><use href="#play"/></svg></span>
+        </span>
+        <h2>Science Olympiad Challenge</h2>
+        <p>Build a circuit, explore a cell or try one of 24 experiments in the virtual lab.</p>
+      </a>
+      <a class="project-card" href="math-olympiad/index.html" data-category="learning">
+        <span class="cover math" aria-hidden="true">
+          <span class="math-sums"><span>π</span><span>√x</span><span>∑</span><span>x²</span></span>
+          <span class="piece"></span>
+          <span class="go"><svg><use href="#play"/></svg></span>
+        </span>
+        <h2>Math Olympiad Challenge</h2>
+        <p>Solve five puzzles for gold or practice at your own pace with illustrated hints.</p>
+      </a>
+      <a class="project-card" href="echo-strike/index.html" data-category="action" data-keywords="fps shooter capture the flag">
+        <span class="cover echo" aria-hidden="true">
+          <span class="go"><svg><use href="#play"/></svg></span>
+        </span>
+        <h2>Echo Strike</h2>
+        <p>Capture the flag with a bot squad or take on six solo missions across three arenas.</p>
+      </a>
+      <a class="project-card" href="Cybertruck-Game/index.html" data-category="action" data-keywords="cars driving racing">
+        <span class="cover truck" aria-hidden="true">
+          <span class="go"><svg><use href="#play"/></svg></span>
+        </span>
+        <h2>Cybertruck: Beyond the Road</h2>
+        <p>Race rivals across 50 courses or see how far you can drive in Infinite Rush.</p>
+      </a>
+      <a class="project-card" href="2048/index.html" data-category="puzzles">
+        <span class="cover summit" aria-hidden="true">
+          <span>2048</span>
+          <span class="go"><svg><use href="#play"/></svg></span>
+        </span>
+        <h2>Summit 2048</h2>
+        <p>Merge tiles to defeat a dragon, defuse ticking bombs or play classic 2048.</p>
+      </a>
+      <a class="project-card" href="mini-soccer/index.html" data-category="sports" data-keywords="soccer two player">
+        <span class="cover football" aria-hidden="true">
+          <span class="piece"></span>
+          <span class="go"><svg><use href="#play"/></svg></span>
+        </span>
+        <h2>Mini-Football</h2>
+        <p>Play a friend in a quick match or lead your team to the World Cup.</p>
+      </a>
+      <a class="project-card" href="one-percent-challenge/index.html" data-category="puzzles" data-keywords="one percent quiz">
+        <span class="cover percent" aria-hidden="true">
+          <span>1%</span>
+          <span class="go"><svg><use href="#play"/></svg></span>
+        </span>
+        <h2>The 1% Challenge</h2>
+        <p>Outthink 99 contestants in 15 rounds of puzzles to reach the final 1% question.</p>
+      </a>
+      <a class="project-card" href="mystery-reveal/index.html" data-category="puzzles" data-keywords="picture puzzle">
+        <span class="cover mystery" aria-hidden="true">
+          <span class="piece"></span>
+          <span class="go"><svg><use href="#play"/></svg></span>
+        </span>
+        <h2>Mystery Reveal</h2>
+        <p>Uncover a hidden portrait one tile at a time. Can you name the face in two minutes?</p>
+      </a>
+      <a class="project-card" href="word-rush/index.html" data-category="words" data-keywords="vocabulary">
+        <span class="cover words" aria-hidden="true">
+          <span class="piece"></span>
+          <span class="go"><svg><use href="#play"/></svg></span>
+        </span>
+        <h2>Word Rush</h2>
+        <p>Match as many synonyms and antonyms as you can in three minutes.</p>
+      </a>
+      <a class="project-card" href="ping-pong/index.html" data-category="sports" data-keywords="table tennis two player">
+        <span class="cover ping" aria-hidden="true">
+          <span class="piece"></span>
+          <span class="go"><svg><use href="#play"/></svg></span>
+        </span>
+        <h2>Ping Pong</h2>
+        <p>Try to beat the computer on Hard or share a keyboard and challenge a friend.</p>
+      </a>
+      <a class="project-card" href="math-quiz-challenge/index.html" data-category="learning" data-keywords="arithmetic">
+        <span class="cover quiz" aria-hidden="true">
+          <span>8 × 7</span>
+          <span class="go"><svg><use href="#play"/></svg></span>
+        </span>
+        <h2>Math Quiz Challenge</h2>
+        <p>Race the clock with mental math or solve two equations in a minute on Insane.</p>
+      </a>
+      <a class="project-card" href="word-scramble/index.html" data-category="words" data-keywords="anagram spelling">
+        <span class="cover scramble" aria-hidden="true">
+          <span class="piece"></span>
+          <span class="go"><svg><use href="#play"/></svg></span>
+        </span>
+        <h2>Word Scramble</h2>
+        <p>Rearrange five letters in 15 seconds or take on a longer word for an extra challenge.</p>
+      </a>
+    </div>
+
+    <div class="empty" hidden>
+      <h2>No games found</h2>
+      <p>Try another search or clear the filters.</p>
+      <button type="button" class="play">Show all games</button>
+    </div>
+  </main>
+  <footer class="wrap">
+    <span>Made by Tejas <span aria-hidden="true" class="blue">✦</span></span>
+    <a href="../../privacy.html">Privacy &amp; saved games</a>
+    <a class="plain" href="#top">Back to top<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
 </body>
 </html>
