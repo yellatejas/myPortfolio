@@ -50,7 +50,7 @@ h1 {
   justify-content: center;
   align-items: center;
   gap: .12em;
-  margin: 0 auto .6em;
+  margin: 0 auto .3em;
   letter-spacing: -.03em;
   text-shadow: 0 .07em #5757ad, 0 .14em #080d2c;
 }
@@ -90,6 +90,13 @@ h1 small::before, h1 small::after {
 }
 
 p, fieldset { margin: 0; }
+
+.instructions {
+  text-align: center;
+  text-wrap: balance;
+  color: #dce1ff;
+  margin-bottom: 1.5rem;
+}
 
 .toolbar, fieldset, label span, .score, button, .countdown, form, footer {
   display: flex;
@@ -171,7 +178,7 @@ svg {
 }
 
 .countdown.urgent { color: #ff8383; }
-#time-left { min-width: 2.1em; }
+#time-left { min-width: 2.55em; }
 
 .track {
   flex: 1;
@@ -284,6 +291,8 @@ footer {
 
 footer button { padding: .7em .4em; }
 #new-question svg { color: var(--aqua); }
+#new-question.replay { background: var(--aqua); color: #0a102a; padding-inline: .85em; }
+#new-question.replay svg { color: inherit; }
 
 #confetti {
   position: absolute;
@@ -301,16 +310,11 @@ footer button { padding: .7em .4em; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  #equation.solved { animation: fade-out .65s ease-in 1.85s forwards; }
-  #equation:not(.solved) { animation: fade-in .35s ease-out; }
+  #equation:not(.solved) { animation: fade-in .2s ease-out; }
 }
 
 @keyframes fade-in {
   from { opacity: 0; translate: 0 8px; }
-}
-
-@keyframes fade-out {
-  to { opacity: 0; translate: 0 -8px; }
 }
 
 @media (max-width: 580px) {

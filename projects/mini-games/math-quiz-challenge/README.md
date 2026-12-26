@@ -2,24 +2,25 @@
 
 **[Play Math Quiz Challenge in your browser](https://yellatejas.github.io/myPortfolio/projects/mini-games/math-quiz-challenge/)**
 
-Pick a difficulty and race the clock. Open [index.html](index.html) in a browser to play locally. All game files, artwork, and fonts work offline.
+How many problems can you solve in one minute? Open [index.html](index.html) in a browser to play locally. All game files, artwork, and fonts work offline.
 
 ![Insane mode with a 60-second timer and two linear equations to solve for x.](screenshots/insane.png)
 
-| Mode | Time per question | Challenge |
-| --- | --- | --- |
-| Easy | 15 seconds | Add or subtract whole numbers. |
-| Hard | 25 seconds | Multiply or divide using factors from 2 to 12. |
-| Insane | 60 seconds | Solve two simultaneous linear equations for the requested variable. |
+| Mode | Challenge |
+| --- | --- |
+| Easy | Add or subtract whole numbers. |
+| Hard | Multiply or divide using factors from 2 to 12. |
+| Insane | Solve two simultaneous linear equations for the requested variable. |
 
 ## How to play
 
-Enter a number and press **Enter** or select **Check**. In Insane mode, enter only the value of the requested variable. For example, type **9** for **x = 9**.
+The first round starts when you open the game. Changing difficulty starts a fresh minute with a score of zero. Enter a number and press **Enter** or select **Check**. In Insane mode, enter only the value of the requested variable. For example, type **9** for **x = 9**.
 
 - **Show hint** suggests a strategy without using an attempt. Try again as long as time remains.
-- **Attempts** counts numeric guesses for this question. **Solved** counts wins across all three modes until you reload.
-- A correct answer starts the next question after 2.5 seconds. If time runs out, the answer appears and the game waits for **New question**.
-- In Insane mode, select **Show steps** after a win or timeout to review the solution. This pauses automatic advancement. Select **New question** to continue.
+- **Attempts** counts numeric guesses for this question. **Solved** counts correct answers in the current minute.
+- A correct answer earns one point. The next question appears after one second. Select **New question** to skip ahead. The same clock keeps running either way.
+- In Insane mode, choose **Show steps** after a correct answer to review the solution. The clock keeps running while you read. Select **New question** to continue.
+- At **0:00**, the game shows your score and the last answer. You can still review the steps in Insane mode. Select **Play again** when you're ready for another minute.
 
 | Get a hint | Score a point |
 | --- | --- |
@@ -50,8 +51,8 @@ The quiz uses HTML, CSS, and plain JavaScript. It builds on Word Scramble’s ro
 
 - [index.html](index.html) defines the difficulty controls, timer, equation area, and answer form.
 - [styles.css](styles.css) sets the layout, colors, and animations. The background and logo are drawn in [skyline.svg](skyline.svg) and [bolt.svg](bolt.svg). The [fonts folder](fonts/) contains Russo One and its license.
-- [game.js](game.js) starts with the controls and time limits. Look for `startRound()` to follow a round, `makeQuestion()` for arithmetic, `makeSystem()` for linear equations, and `checkGuess()` for scoring.
+- [game.js](game.js) starts with the controls and round length. Look for `startRound()` to follow a round, `makeQuestion()` for arithmetic, `makeSystem()` for linear equations, and `checkGuess()` for scoring.
 
 The algebra generator picks the solution first. It scales the first equation’s coefficients and increases one coefficient by a nonzero amount. It then calculates each right-hand side from the chosen solution. This ensures elimination always leaves one variable with a nonzero coefficient, so the solution is unique.
 
-To change the time limits, edit `roundSeconds` near the top of [game.js](game.js) and reload the page.
+To change the round length, edit `roundSeconds` near the top of [game.js](game.js) and reload the page.

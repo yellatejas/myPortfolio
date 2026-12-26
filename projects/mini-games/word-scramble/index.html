@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Word Scramble</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <script src="words.js" defer></script>
-  <script src="game.js" defer></script>
+  <script src="game.js?v=2" defer></script>
 </head>
 <body>
   <main>
@@ -15,7 +15,7 @@
         <img src="star.svg" alt="">
         Word <span>Scramble</span>
       </h1>
-      <p>Rearrange the letters to find the hidden word!</p>
+      <p>How many words can you unscramble in one minute?</p>
     </header>
 
     <section class="game" aria-label="Word puzzle">
@@ -34,7 +34,7 @@
         <p>Attempts <strong id="attempts">0</strong></p>
       </div>
 
-      <div class="countdown" role="timer" aria-label="Time remaining">
+      <div class="countdown" role="timer" aria-label="Round time remaining">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="13" r="9"/>
           <path d="M10 2h4m-2 6v5l3 2"/>
@@ -86,7 +86,7 @@
           Solved <strong id="solved">0</strong>
         </p>
         <button type="button" id="new-word">
-          New word
+          <span>New word</span>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="m5 6 6 6-6 6m8-12 6 6-6 6"/>
           </svg>

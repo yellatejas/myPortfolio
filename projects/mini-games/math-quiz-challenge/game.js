@@ -15,12 +15,12 @@ const timeLeft = document.querySelector("#time-left");
 const timeBar = document.querySelector("#time-bar");
 const confetti = document.querySelector("#confetti");
 
-const roundSeconds = { easy: 15, hard: 25, insane: 60 };
-const nextRoundDelay = 2500;
+const roundSeconds = 60;
+const duration = roundSeconds * 1000;
+const nextQuestionDelay = 1000;
 let timerId;
-let nextRoundId;
 let deadline;
-let duration;
+let nextQuestionAt;
 
 let question;
 let attempts = 0;
@@ -144,9 +144,19 @@ function showHint(visible) {
 }
 
 function startRound() {
-  // A manual skip or difficulty change cancels the previous round's callbacks.
   clearInterval(timerId);
-  clearTimeout(nextRoundId);
+  solved = 0;
+  solvedDisplay.textContent = solved;
+  newQuestionButton.querySelector("span").textContent = "New question";
+  newQuestionButton.classList.remove("replay");
+  deadline = performance.now() + duration;
+  showQuestion();
+  timerId = setInterval(updateTimer, 100);
+  updateTimer();
+}
+
+function showQuestion() {
+  nextQuestionAt = null;
   confetti.replaceChildren();
   equation.classList.remove("solved");
   const level = difficulty.querySelector("input:checked").value;
@@ -166,15 +176,9 @@ function startRound() {
   hint.textContent = question.hint;
   showHint(false);
   displayEquation();
-
-  duration = roundSeconds[level] * 1000;
-  deadline = performance.now() + duration;
-  updateTimer();
-  timerId = setInterval(updateTimer, 100);
 }
 
-function lockRound() {
-  clearInterval(timerId);
+function lockQuestion() {
   guess.disabled = true;
   checkButton.disabled = true;
   if (question.steps) {
@@ -190,18 +194,30 @@ function lockRound() {
 }
 
 function updateTimer() {
-  // Measure from a fixed deadline so a delayed browser update doesn't add time.
-  const remaining = Math.max(0, deadline - performance.now());
-  timeLeft.textContent = Math.ceil(remaining / 1000) + "s";
+  if (timerId === null) return;
+  const now = performance.now();
+  const remaining = Math.max(0, deadline - now);
+  const seconds = Math.ceil(remaining / 1000);
+  timeLeft.textContent = Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
   timeBar.style.transform = `scaleX(${remaining / duration})`;
   countdown.classList.toggle("urgent", remaining <= 5000);
 
+  // Check the round deadline before advancing, even after a delayed timer tick.
   if (remaining === 0) {
-    lockRound();
-    feedback.textContent = question.variable
-      ? `Time’s up! ${question.variable} = ${question.answer}. Select Show steps to see why.`
-      : `Time’s up! The answer was ${question.answer}.`;
+    clearInterval(timerId);
+    timerId = null;
+    if (!guess.disabled) lockQuestion();
+    const answer = question.variable
+      ? `${question.variable} = ${question.answer}. Select Show steps to see why.`
+      : `The answer was ${question.answer}.`;
+    feedback.classList.remove("success");
+    feedback.textContent = `Time’s up! You solved ${solved} ${solved === 1 ? "problem" : "problems"}. ${answer}`;
+    newQuestionButton.querySelector("span").textContent = "Play again";
+    newQuestionButton.classList.add("replay");
     newQuestionButton.focus({ preventScroll: true });
+  } else if (nextQuestionAt !== null && now >= nextQuestionAt) {
+    showQuestion();
+    guess.focus();
   }
 }
 
@@ -258,28 +274,28 @@ function checkGuess(event) {
     : `Correct! You solved it in ${attempts} ${unit}.`;
   feedback.classList.add("success");
 
-  lockRound();
+  lockQuestion();
   displayEquation(question.answer);
   equation.classList.add("solved");
   celebrate();
-  nextRoundId = setTimeout(playNextQuestion, nextRoundDelay);
-}
-
-function playNextQuestion() {
-  startRound();
-  guess.focus();
+  nextQuestionAt = performance.now() + nextQuestionDelay;
 }
 
 difficulty.addEventListener("change", startRound);
 hintButton.addEventListener("click", () => {
-  // Give players time to read a worked solution after a win.
-  if (guess.disabled && question.steps) {
-    clearTimeout(nextRoundId);
-    equation.classList.remove("solved");
-  }
+  // Leave the worked solution open without stopping the round clock.
+  if (guess.disabled && question.steps) nextQuestionAt = null;
   showHint(hint.hidden);
 });
 form.addEventListener("submit", checkGuess);
-newQuestionButton.addEventListener("click", playNextQuestion);
+newQuestionButton.addEventListener("click", () => {
+  if (timerId === null) {
+    startRound();
+    guess.focus();
+  } else {
+    nextQuestionAt = performance.now();
+    updateTimer();
+  }
+});
 
 startRound();

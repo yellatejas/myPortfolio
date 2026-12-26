@@ -56,6 +56,7 @@ h1 span, footer button {
 }
 
 header p {
+  text-wrap: balance;
   margin: .7rem 0 2rem;
   font-size: clamp(1rem, 3vw, 1.3rem);
   color: #56516b;
@@ -135,7 +136,7 @@ strong {
 }
 
 #time-left {
-  min-width: 2em;
+  min-width: 2.4em;
   text-align: left;
 }
 
@@ -182,25 +183,13 @@ strong {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  #letters.solved {
-    animation: fade-out .65s ease-in 1.85s forwards;
-  }
-
   #letters:not(.solved) {
-    animation: fade-in .35s ease-out;
+    animation: fade-in .2s ease-out;
   }
 }
 
-/* Separate names restart the animation when the player solves a word. */
 @keyframes fade-in {
   from {
-    opacity: 0;
-    translate: 0 8px;
-  }
-}
-
-@keyframes fade-out {
-  to {
     opacity: 0;
     translate: 0 8px;
   }
@@ -344,6 +333,13 @@ footer {
   margin-top: 1.75rem;
   padding-top: .9rem;
   border-top: 2px dashed var(--line);
+}
+
+#new-word.replay {
+  background: var(--purple);
+  color: white;
+  border-radius: 12px;
+  padding-inline: .85em;
 }
 
 @media (max-width: 520px) {

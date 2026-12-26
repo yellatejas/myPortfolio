@@ -17,12 +17,12 @@ const timeLeft = document.querySelector("#time-left");
 const timeBar = document.querySelector("#time-bar");
 const confetti = document.querySelector("#confetti");
 
-const roundSeconds = { easy: 15, hard: 25 };
-const nextRoundDelay = 2500;
+const roundSeconds = 60;
+const duration = roundSeconds * 1000;
+const nextWordDelay = 1000;
 let timerId;
-let nextRoundId;
 let deadline;
-let duration;
+let nextWordAt;
 
 let currentWord;
 let scramble = "";
@@ -74,9 +74,19 @@ function showHint(visible) {
 }
 
 function startRound() {
-  // A manual skip or difficulty change cancels the previous round's callbacks.
   clearInterval(timerId);
-  clearTimeout(nextRoundId);
+  solved = 0;
+  solvedDisplay.textContent = solved;
+  newWordButton.querySelector("span").textContent = "New word";
+  newWordButton.classList.remove("replay");
+  deadline = performance.now() + duration;
+  showWord();
+  timerId = setInterval(updateTimer, 100);
+  updateTimer();
+}
+
+function showWord() {
+  nextWordAt = null;
   confetti.replaceChildren();
   letters.classList.remove("solved");
   const level = difficulty.querySelector("input:checked").value;
@@ -94,31 +104,36 @@ function startRound() {
   hint.textContent = currentWord.hint;
   showHint(false);
   shuffleLetters();
-
-  duration = roundSeconds[level] * 1000;
-  deadline = performance.now() + duration;
-  updateTimer();
-  timerId = setInterval(updateTimer, 100);
 }
 
-function lockRound() {
-  clearInterval(timerId);
+function lockWord() {
   guess.disabled = true;
   checkButton.disabled = true;
   shuffleButton.disabled = true;
 }
 
 function updateTimer() {
-  // Measure from a fixed deadline so a delayed browser update doesn't add time.
-  const remaining = Math.max(0, deadline - performance.now());
-  timeLeft.textContent = Math.ceil(remaining / 1000) + "s";
+  if (timerId === null) return;
+  const now = performance.now();
+  const remaining = Math.max(0, deadline - now);
+  const seconds = Math.ceil(remaining / 1000);
+  timeLeft.textContent = Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
   timeBar.style.transform = `scaleX(${remaining / duration})`;
   countdown.classList.toggle("urgent", remaining <= 5000);
 
+  // Check the round deadline before advancing, even after a delayed timer tick.
   if (remaining === 0) {
-    lockRound();
-    feedback.textContent = `Time’s up! The word was ${currentWord.answer.toUpperCase()}.`;
+    clearInterval(timerId);
+    timerId = null;
+    lockWord();
+    feedback.classList.remove("success");
+    feedback.textContent = `Time’s up! You solved ${solved} ${solved === 1 ? "word" : "words"}. The word was ${currentWord.answer.toUpperCase()}.`;
+    newWordButton.querySelector("span").textContent = "Play again";
+    newWordButton.classList.add("replay");
     newWordButton.focus({ preventScroll: true });
+  } else if (nextWordAt !== null && now >= nextWordAt) {
+    showWord();
+    guess.focus();
   }
 }
 
@@ -173,23 +188,26 @@ function checkGuess(event) {
   feedback.textContent = `Correct! You solved it in ${attempts} ${unit}.`;
   feedback.classList.add("success");
 
-  lockRound();
+  lockWord();
   displayLetters(currentWord.answer);
   spokenLetters.textContent = currentWord.answer;
   letters.classList.add("solved");
   celebrate();
-  nextRoundId = setTimeout(playNextWord, nextRoundDelay);
-}
-
-function playNextWord() {
-  startRound();
-  guess.focus();
+  nextWordAt = performance.now() + nextWordDelay;
 }
 
 difficulty.addEventListener("change", startRound);
 shuffleButton.addEventListener("click", shuffleLetters);
 hintButton.addEventListener("click", () => showHint(hint.hidden));
 form.addEventListener("submit", checkGuess);
-newWordButton.addEventListener("click", playNextWord);
+newWordButton.addEventListener("click", () => {
+  if (timerId === null) {
+    startRound();
+    guess.focus();
+  } else {
+    nextWordAt = performance.now();
+    updateTimer();
+  }
+});
 
 startRound();

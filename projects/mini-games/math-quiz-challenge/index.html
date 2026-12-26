@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Math Quiz Challenge</title>
   <link rel="icon" href="bolt.svg">
-  <link rel="stylesheet" href="styles.css">
-  <script src="game.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="game.js?v=2" defer></script>
 </head>
 <body>
   <main>
@@ -14,6 +14,7 @@
       <img src="bolt.svg" alt="">
       <span>Math Quiz <small>Challenge</small></span>
     </h1>
+    <p class="instructions">How many problems can you solve in one minute?</p>
 
     <section class="game" aria-label="Math quiz">
       <div class="toolbar">
@@ -40,7 +41,7 @@
         </p>
       </div>
 
-      <div class="countdown" role="timer" aria-label="Time remaining">
+      <div class="countdown" role="timer" aria-label="Round time remaining">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="14" r="8"/>
           <path d="M10 2h4m-2 4V2m6 6 2-2m-8 8 3-4"/>
@@ -77,7 +78,7 @@
         </button>
         <p>Attempts <strong id="attempts">0</strong></p>
         <button type="button" id="new-question">
-          New question
+          <span>New question</span>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="m5 6 6 6-6 6m8-12 6 6-6 6"/>
           </svg>
