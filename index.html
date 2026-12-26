@@ -4,100 +4,211 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Play Samurai Bow and explore Tejas’s browser games, web projects, robotics and science experiments.">
-  <title>Tejas | My Portfolio</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#fcfaf4">
+  <title>Tejas | Browser games and projects</title>
+  <link rel="icon" href="assets/avatar.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="home.css">
+  <script defer src="home.js"></script>
 </head>
-<body>
-  <div class="portfolio" id="home">
-    <header class="site-header">
-      <a class="brand" href="#home">Tejas</a>
-      <nav aria-label="Main navigation">
-        <a href="#home">Home</a>
-        <span aria-hidden="true">·</span>
-        <a href="#about">About</a>
-        <span aria-hidden="true">·</span>
-        <a href="#projects">Projects</a>
-      </nav>
-    </header>
+<body id="home">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+    <symbol id="jump" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></symbol>
+    <symbol id="gamepad" viewBox="0 0 28 24">
+      <path d="M9 5.4C4.8 4.5 3.4 7.1 2.3 12.9c-1 5.6-.6 7.3 1.5 7.4 1.9.1 4.3-3.8 5.9-4h8.6c1.6.2 4 4.1 5.9 4 2.1-.1 2.5-1.8 1.5-7.4-1.1-5.8-2.5-8.4-6.7-7.5l-2.5.5h-5Z"/>
+      <path d="M7 10.9h4.6M9.3 8.6v4.6M18 12.1h.1M20.7 9.5h.1"/>
+    </symbol>
+    <symbol id="dice" viewBox="0 0 26 26">
+      <g transform="rotate(-14 13 13)"><rect x="3.5" y="3.5" width="19" height="19" rx="4"/>
+        <path d="M8.5 8.5h.1m8.9 0h.1m-4.65 4.5h.1m-4.55 4.5h.1m8.9 0h.1" stroke-width="3.2"/>
+      </g>
+    </symbol>
+    <symbol id="turn" viewBox="0 0 30 24"><path d="M5 10C6.2 3.3 20.1.3 25 9m0 0V3.8M25 9l-5 .5M25 14C24 21 9 24 5 15m0 0v5m0-5 5-.4"/></symbol>
+    <symbol id="star" viewBox="0 0 62 70"><path fill="#ffce38" stroke="#19223b" stroke-width="3.4" stroke-linejoin="round" d="M32 2c1.5 22 6.2 28.7 27 32-20 5-24.7 9.2-28.3 34C27 44.4 25 40 2 35 24 30 28.2 24 32 2Z"/></symbol>
+  </svg>
+  <a href="#intro" class="skip">Skip to my introduction</a>
+  <header class="mast wrap">
+    <a class="brand" href="#home" aria-label="Tejas, back to top"><img src="assets/avatar.svg" width="47" height="47" alt=""><span>Tejas<span class="blue">.</span></span></a>
+    <nav aria-label="Portfolio">
+      <a href="#about" aria-current="location">About me</a>
+      <a href="#games">Games</a>
+      <a href="#projects">Projects</a>
+    </nav>
+    <button class="lucky" aria-label="Play a random game" type="button" title="Play a randomly chosen game"><svg class="ico" aria-hidden="true"><use href="#dice"/></svg>Random game</button>
+  </header>
 
-    <main>
-      <section class="hero" aria-labelledby="intro-title">
-        <div>
-          <p class="eyebrow">Welcome to my website</p>
-          <h1 id="intro-title">Student. Creator. Innovator.</h1>
-          <p>I enjoy learning about technology, building creative projects and exploring new ideas.</p>
-          <a class="button" href="#projects">Explore my projects</a>
+  <main id="about">
+    <section class="hero wrap" aria-labelledby="intro">
+      <div class="copy">
+        <h1 id="intro">
+          <span class="hello">Hey, I’m<svg class="rays" viewBox="0 0 75 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><path d="M9 29Q13 18 16 6m11 35Q39 26 51 17m-9 42q12-5 25-7"/></g></svg></span>
+          <span class="name">Tejas!<svg aria-hidden="true" class="stroke" viewBox="0 0 355 34" preserveAspectRatio="none"><path d="M5 26C66 2 252-5 348 12q9 2 3 9C220 10 111 16 8 33c-7 1-10-5-3-7Z"/><path d="M77 29q114-18 228-5l-2 4c-83-6-146-6-221 5Z"/></svg></span>
+        </h1>
+        <p>I’m a student who builds browser games, solves math puzzles, and takes table tennis pretty seriously.</p>
+        <div class="cta">
+          <a class="play" href="#games"><svg class="ico" aria-hidden="true"><use href="#gamepad"/></svg>Play my games</a>
+          <a class="plain" href="#projects">My projects <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
-        <a class="featured-game" href="projects/mini-games/samurai-bow/index.html">
-          <img src="projects/mini-games/samurai-bow/art/cover.webp" alt="" width="1000" height="544" fetchpriority="high">
-          <span>Play Samurai Bow
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-              <path fill="currentColor" d="M5 4a1 1 0 0 1 1.5-.86l14 8a1 1 0 0 1 0 1.72l-14 8A1 1 0 0 1 5 20Z"/>
-            </svg>
-          </span>
-        </a>
-      </section>
-
-      <div class="content">
-        <section class="about" id="about" aria-labelledby="about-title">
-          <h2 id="about-title">About Me</h2>
-          <div class="about-layout">
-            <img class="about-photo" src="assets/table-tennis.svg" alt="An illustrated table tennis paddle, ball and gold medal" width="480" height="540" decoding="async">
-            <div class="about-copy">
-              <p>Hi, I’m Tejas! I’m a student who loves coding, designing games and solving math puzzles.</p>
-              <p>In my free time, I enjoy playing table tennis and video games, especially Geometry Dash. I love challenging myself, thinking creatively, and learning how things work.</p>
-              <p>I also enjoy traveling. Exploring new places gives me ideas for the worlds I build in my games.</p>
-              <p>I created this website to showcase my hobby projects, share my interests, and document my journey in coding and technology. I look forward to building exciting projects and turning my ideas into reality!</p>
-              <section class="ai-adventures" aria-labelledby="ai-adventures-title">
-                <h3 id="ai-adventures-title">Check out my recent AI adventures!</h3>
-                <p>I’ve been learning to code with AI by building these browser games.</p>
-                <ul>
-                  <li><a href="projects/mini-games/samurai-bow/index.html">Samurai Bow</a> — Block incoming arrows, beat the Bow Master or chase bullseyes in Target Rush.</li>
-                  <li><a href="projects/mini-games/science-olympiad/index.html">Science Olympiad Challenge</a> — Explore a cell, build a circuit, or race the clock in five science challenges.</li>
-                  <li><a href="projects/mini-games/math-olympiad/index.html">Math Olympiad Challenge</a> — Solve five math puzzles with 60 seconds per question. Can you earn gold?</li>
-                  <li><a href="projects/mini-games/echo-strike/index.html">Echo Strike</a> — Capture the flag with a bot squad or go solo in Free for All.</li>
-                  <li><a href="projects/mini-games/Cybertruck-Game/index.html">Cybertruck: Beyond the Road</a> — Take on AI rivals in 50 races across five worlds.</li>
-                  <li><a href="projects/mini-games/2048/index.html">Summit 2048</a> — Merge tiles to defeat a dragon or defuse ticking bombs.</li>
-                  <li><a href="projects/mini-games/mini-soccer/index.html">Mini-Football</a> — Challenge a friend or take on the AI in the World Cup.</li>
-                  <li><a href="projects/mini-games/one-percent-challenge/index.html">The 1% Challenge</a> — Face 99 virtual contestants in a 15-round quiz show.</li>
-                  <li><a href="projects/mini-games/mystery-reveal/index.html">Mystery Reveal</a> — Uncover a famous face one tile at a time.</li>
-                  <li><a href="projects/mini-games/word-rush/index.html">Word Rush</a> — Match synonyms or antonyms in three minutes.</li>
-                  <li><a href="projects/mini-games/ping-pong/index.html">Ping Pong</a> — Can you beat my AI opponent on Hard?</li>
-                </ul>
-              </section>
-            </div>
-          </div>
-        </section>
-
-        <section class="projects" id="projects" aria-labelledby="projects-title">
-          <h2 id="projects-title">My Projects</h2>
-          <div class="project-grid">
-            <a class="project-card" href="projects/web-development/index.html">
-              <div class="icon" aria-hidden="true"><span class="globe"></span></div>
-              <h3>My First Website</h3>
-              <p>Learning web development</p>
-            </a>
-            <a class="project-card" href="projects/robotics/index.html">
-              <div class="icon" aria-hidden="true"><span class="robot"></span></div>
-              <h3>Robotics Project</h3>
-              <p>Exploring engineering</p>
-            </a>
-            <a class="project-card" href="projects/mini-games/index.html">
-              <div class="icon" aria-hidden="true"><span class="controller"></span></div>
-              <h3>Mini Games</h3>
-              <p>Play Samurai Bow, Science Olympiad Challenge, Math Olympiad Challenge, Echo Strike, Cybertruck: Beyond the Road, Summit 2048, Mini-Football, The 1% Challenge, Mystery Reveal, Word Rush, Ping Pong, Math Quiz Challenge, and Word Scramble</p>
-            </a>
-            <a class="project-card" href="projects/science/index.html">
-              <div class="icon" aria-hidden="true"><span class="flask"></span></div>
-              <h3>Science Project</h3>
-              <p>Experimenting with new ideas</p>
-            </a>
-          </div>
-        </section>
       </div>
-    </main>
 
-    <footer>My Portfolio · <a href="privacy.html">Privacy &amp; saved games</a></footer>
-  </div>
+      <div class="collage">
+        <div class="graph" aria-hidden="true"></div>
+        <button class="snapshot" type="button" aria-label="Flip my photo for fun facts" aria-pressed="false" aria-describedby="portrait-caption" aria-controls="facts">
+          <span class="faces">
+            <span class="front">
+              <img id="portrait-caption" src="assets/tejas-table-tennis.jpg" width="656" height="832" fetchpriority="high" alt="Tejas wearing a medal and holding a red table tennis paddle">
+              <span class="caption"><span>Flip for fun facts</span><svg class="ico"><use href="#turn"/></svg></span>
+            </span>
+            <span class="back" id="facts" aria-hidden="true">
+              <strong>A few favorites</strong>
+              <span><b>At the table</b>Table tennis. I even made my own Ping Pong game.</span>
+              <span><b>On my screen</b>Geometry Dash. One more try…</span>
+              <span><b>On the road</b>I get ideas for game worlds when I travel.</span>
+              <span class="caption">Back to my photo <svg class="ico"><use href="#turn"/></svg></span>
+            </span>
+          </span>
+          <span class="tape" aria-hidden="true"></span>
+        </button>
+        <svg class="sparkles" viewBox="0 0 102 114" aria-hidden="true">
+          <use href="#star" x="4" y="11" width="63" height="72"/>
+          <use href="#star" x="61" y="65" width="34" height="40"/>
+          <path fill="none" stroke="#202a40" stroke-width="3.5" stroke-linecap="round" d="m72 19 10-12m-1 24 13-4"/>
+        </svg>
+        <svg class="arc" viewBox="0 0 198 202" fill="none" aria-hidden="true">
+          <path d="M7 7C6 61 66 111 89 76 111 41 40 22 46 89c4 46 60 77 117 68" stroke="#303954" stroke-width="3.4" stroke-dasharray="8 10.5" stroke-linecap="round"/>
+          <circle cx="164" cy="156" r="17.5" fill="#fff" stroke="#172239" stroke-width="3.5"/>
+          <path d="M162 167c4 1 10-3 12-9" stroke="#c7d7ee" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+        <svg class="paddle" viewBox="0 0 158 166" fill="none" aria-hidden="true">
+          <g transform="rotate(36 76 86)" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M59 105C34 97 16 62 30 34 45 4 90 1 112 25c27 29 8 71-19 81l5 41c-1 9-38 10-41 2Z" stroke="white" stroke-width="16" fill="white"/>
+            <path d="M59 105C34 97 16 62 30 34 45 4 90 1 112 25c27 29 8 71-19 81l5 41c-1 9-38 10-41 2Z" stroke="#162037" stroke-width="4.8" fill="#eaaa62"/>
+            <path d="M65 106C36 98 20 68 27 43 35 12 69 2 95 14c33 16 33 64-2 86l-9 4Z" fill="#ef503d" stroke="#162037" stroke-width="4.7"/>
+            <path d="M34 48q3-17 21-24" stroke="#ff9c84" stroke-width="5.6"/>
+            <path d="M53 98l5-7 34-1 6 7-14 9 5 41q-14 5-27 1l3-43Z" fill="#ffcf6e" stroke="#162037" stroke-width="4.5"/>
+            <path d="m75 106 1.3 36" stroke="#17223b" stroke-width="5"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section id="games" class="ai-adventures wrap" aria-labelledby="games-title">
+      <div class="section-head">
+        <div><h2 id="games-title">Games I’ve built<svg class="little" aria-hidden="true" viewBox="0 0 40 36"><path d="M6 17 9 3m6 19L29 8m-8 22 15-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4.5"/></svg></h2>
+          <p>I’m learning to code with AI, one browser game at a time.</p>
+        </div>
+        <div class="tools">
+          <a class="plain all" href="projects/mini-games/index.html">All 13 games<svg class="ico" aria-hidden="true"><use href="#jump"/></svg></a>
+          <div class="stepper" role="group" aria-label="Browse games">
+            <button type="button" data-dir="-1" aria-label="Previous games" aria-controls="shelf" disabled><svg class="ico"><use href="#arrow"/></svg></button>
+            <button type="button" data-dir="1" aria-label="Next games" aria-controls="shelf"><svg class="ico"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <ul id="shelf" aria-label="Playable games, newest first">
+        <li><a href="projects/mini-games/samurai-bow/index.html">
+          <span class="cover bow" aria-hidden="true"><span class="go"><svg class="ico"><use href="#jump"/></svg></span></span>
+          <h3>Samurai Bow</h3>
+          <p>Duel the Bow Master or race the clock.</p>
+        </a></li>
+        <li><a href="projects/mini-games/science-olympiad/index.html">
+          <span class="cover science" aria-hidden="true"><svg viewBox="0 0 360 190"><g fill="none" stroke="#cec5fc" stroke-width="1.3" opacity=".6"><ellipse rx="201" ry="40" cx="182" cy="102" transform="rotate(-23 182 102)"/><ellipse rx="242" ry="73" cx="179" cy="99" transform="rotate(-23 179 99)"/></g><g fill="#fff5e1"><path d="M40 65q2 12 11 13-9 1-11 13-1-12-11-13 10-1 11-13M281 120q2 8 8 9-6 1-8 9-1-8-8-9 7-1 8-9M92 34l2 6 5 1-5 2-2 6-2-6-5-2 5-1Z"/><circle cx="305" cy="48" r="3"/><circle cx="74" cy="114" r="2"/></g></svg><span class="piece"></span><span class="go"><svg class="ico"><use href="#jump"/></svg></span></span>
+          <h3>Science Olympiad Challenge</h3>
+          <p>Build a circuit or explore a cell.</p>
+        </a></li>
+        <li><a href="projects/mini-games/math-olympiad/index.html">
+          <span class="cover math" aria-hidden="true"><span class="math-sums"><span>π</span><span>√x</span><span>∑</span><span>x²</span></span><span class="piece"></span><span class="go"><svg class="ico"><use href="#jump"/></svg></span></span>
+          <h3>Math Olympiad Challenge</h3>
+          <p>Take on five puzzles and go for gold.</p>
+        </a></li>
+        <li><a href="projects/mini-games/echo-strike/index.html">
+          <span class="cover echo" aria-hidden="true"><span class="go"><svg class="ico"><use href="#jump"/></svg></span></span>
+          <h3>Echo Strike</h3>
+          <p>Team up with bots or try a solo mission.</p>
+        </a></li>
+        <li><a href="projects/mini-games/Cybertruck-Game/index.html">
+          <span class="cover truck" aria-hidden="true"><span class="go"><svg class="ico"><use href="#jump"/></svg></span></span>
+          <h3>Cybertruck: Beyond the Road</h3>
+          <p>Race through five worlds and 50 courses.</p>
+        </a></li>
+        <li><a href="projects/mini-games/2048/index.html">
+          <span class="cover summit" aria-hidden="true"><span>2048</span><span class="go"><svg class="ico"><use href="#jump"/></svg></span></span>
+          <h3>Summit 2048</h3>
+          <p>Merge tiles to defeat a dragon.</p>
+        </a></li>
+        <li><a href="projects/mini-games/mini-soccer/index.html">
+          <span class="cover football" aria-hidden="true"><span class="piece"></span><span class="go"><svg class="ico"><use href="#jump"/></svg></span></span>
+          <h3>Mini-Football</h3>
+          <p>Lead your team to the World Cup.</p>
+        </a></li>
+        <li><a href="projects/mini-games/one-percent-challenge/index.html">
+          <span class="cover percent" aria-hidden="true"><span>1%</span><span class="go"><svg class="ico"><use href="#jump"/></svg></span></span>
+          <h3>The 1% Challenge</h3>
+          <p>Outthink 99 contestants across 15 rounds.</p>
+        </a></li>
+        <li><a href="projects/mini-games/mystery-reveal/index.html">
+          <span class="cover mystery" aria-hidden="true"><span class="piece"></span><span class="go"><svg class="ico"><use href="#jump"/></svg></span></span>
+          <h3>Mystery Reveal</h3>
+          <p>Uncover a familiar face one clue at a time.</p>
+        </a></li>
+        <li><a href="projects/mini-games/word-rush/index.html">
+          <span class="cover words" aria-hidden="true"><span class="piece"></span><span class="go"><svg class="ico"><use href="#jump"/></svg></span></span>
+          <h3>Word Rush</h3>
+          <p>Match synonyms and antonyms in three minutes.</p>
+        </a></li>
+        <li><a href="projects/mini-games/ping-pong/index.html">
+          <span class="cover ping" aria-hidden="true"><span class="piece"></span><span class="go"><svg class="ico"><use href="#jump"/></svg></span></span>
+          <h3>Ping Pong</h3>
+          <p>Face a friend or challenge the computer.</p>
+        </a></li>
+        <li><a href="projects/mini-games/math-quiz-challenge/index.html">
+          <span class="cover quiz" aria-hidden="true"><span>8 × 7</span><span class="go"><svg class="ico"><use href="#jump"/></svg></span></span>
+          <h3>Math Quiz Challenge</h3>
+          <p>Try a quick round of mental math.</p>
+        </a></li>
+        <li><a href="projects/mini-games/word-scramble/index.html">
+          <span class="cover scramble" aria-hidden="true"><span class="piece"></span><span class="go"><svg class="ico"><use href="#jump"/></svg></span></span>
+          <h3>Word Scramble</h3>
+          <p>How quickly can you untangle a word?</p>
+        </a></li>
+      </ul>
+    </section>
+
+    <section id="projects" class="more wrap" aria-labelledby="project-title">
+      <h2 id="project-title">Beyond games</h2>
+      <div class="other">
+        <a class="project" href="projects/web-development/my-first-website.html">
+          <svg class="stamp" viewBox="0 0 60 60" aria-hidden="true">
+            <rect x="5" y="9" width="50" height="42" rx="6" fill="#a5c9ff"/><path d="M5 20h50m-43-5h1m5 0h1m5 0h1m-5 14-7 6 7 6m18-12 7 6-7 6m-5-16-7 20"/>
+          </svg>
+          <span><strong>My first website</strong><small>How I built this portfolio</small></span>
+          <svg class="ico" aria-hidden="true"><use href="#jump"/></svg>
+        </a>
+        <a class="project" href="projects/robotics/index.html">
+          <svg class="stamp" viewBox="0 0 60 60" aria-hidden="true">
+            <path d="M30 18V9M7 28H3v11h4m46-11h4v11h-4"/><circle cx="30" cy="6" r="3.4" fill="#ff944f"/><rect x="8" y="16" width="44" height="35" rx="9" fill="#ffca49"/>
+            <path d="M21 27v5m18-5v5m-16 8c4 4 10 4 14 0"/>
+          </svg>
+          <span><strong>Robotics</strong><small>Projects coming soon</small></span>
+          <svg class="ico" aria-hidden="true"><use href="#jump"/></svg>
+        </a>
+        <a class="project" href="projects/science/index.html">
+          <svg class="stamp" viewBox="0 0 60 60" aria-hidden="true">
+            <path d="M23 8v15L9 45c-3 5 0 9 5 9h32c5 0 8-4 5-9L37 23V8" fill="#e2f6ff"/>
+            <path d="M16 34q6-4 14-1t14 0l7 12c3 5 0 9-5 9H14c-5 0-8-4-5-9Z" fill="#65d7a9"/>
+            <path d="M19 8h22M22 43h1m10-4h1m4 8h1"/>
+          </svg>
+          <span><strong>Science</strong><small>Experiments coming soon</small></span>
+          <svg class="ico" aria-hidden="true"><use href="#jump"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Made by Tejas <span aria-hidden="true" class="blue">✦</span></span>
+    <a href="privacy.html">Privacy &amp; saved games</a>
+    <a class="plain" href="#home">Back to top<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
 </body>
 </html>

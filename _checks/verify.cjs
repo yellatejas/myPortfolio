@@ -59,11 +59,16 @@ for (const file of files) {
   }
 }
 const folder = 'projects/mini-games/';
-const firstCard = read(folder + 'index.html').match(/class="project-card" href="([^"]+)"/);
-const firstAbout = read('index.html').match(/id="about"[\s\S]*?class="ai-adventures"[\s\S]*?<ul>\s*<li><a href="([^"]+)"/);
-assert.ok(firstCard && firstAbout, 'Missing game links');
-assert.equal(firstAbout[1], path.join(folder, firstCard[1]), 'The newest game must also be first in About Me');
-console.log('Checked files, links, local assets, Three.js and the newest game listing.');
+const catalog = [...read(folder + 'index.html').matchAll(/class="project-card" href="([^"]+)"/g)]
+  .map(([, href]) => path.join(folder, href));
+const home = read('index.html');
+const shelf = home.match(/id="about"[\s\S]*?class="[^"]*\bai-adventures\b[^"]*"[\s\S]*?<ul\b[^>]*>([\s\S]*?)<\/ul>/);
+assert.ok(catalog.length && shelf, 'Missing game links');
+const games = [...shelf[1].matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href);
+assert.deepEqual(games, catalog, 'About Me must match the Mini Games catalog, newest game first');
+assert.equal(new Set(games).size, games.length, 'Duplicate game in About Me');
+assert.ok(home.includes('All ' + games.length + ' games'), 'Update the game count on the homepage');
+console.log('Checked files, links, local assets, Three.js and all homepage game listings.');
 assert.ok(tests.length, 'Missing test files');
 const result = spawnSync(process.execPath, ['--test', ...tests.sort()], {stdio: 'inherit'});
 if (result.error) throw result.error;
