@@ -121,7 +121,8 @@ const Olympiad = (() => {
   function grade(p,value,hints,practice,elapsed){
     const expired=!practice&&elapsed>=60000;
     const correct=!expired&&(p.type==='number'?sameNumber(value,p.answer):value===p.answer);
-    return {id:p.id,category:p.category,value,correct,expired,hints,
+    // An unfinished response is never part of the saved review.
+    return {id:p.id,category:p.category,value:expired?'':value,correct,expired,hints,
       ms:Math.round(expired?60000:Math.max(0,elapsed)),marks:correct?remaining(hints,practice):0};
   }
   function stats(answers){

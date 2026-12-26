@@ -4,6 +4,8 @@ Open [index.html](index.html) in a current browser, or serve the portfolio on Gi
 
 ## Start exploring
 
+On a shared device, choose **Settings → Play as guest** before starting. Guest progress ends when you leave guest mode or reload. **Clear history** removes completed sets. **Clear progress** also resets personal bests and the question deck. Both keep settings. When copying the game for offline play, include its sibling `shared/` folder.
+
 - **Tutorial** gives you a practice drive with a rover. The sample leaves your records untouched.
 - **Easy, Medium and Hard** offer elementary, middle school and high school challenges. Each set starts with an observation and builds toward a virtual experiment.
 - **Practice Mode** removes the time limit and hint costs.

@@ -82,7 +82,7 @@ function menu() {
   game = null;
   cup = null;
   drill = -1;
-  $("new").hidden = !!recalled("played");
+  $("new").hidden = recalled("played") === "yes";
 }
 
 // Small vector flags look the same on computers without flag emoji.

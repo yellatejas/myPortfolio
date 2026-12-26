@@ -341,9 +341,11 @@ const Arena=(()=>{
       }
       if(foe&&g.random()>.23)a.patrol=point(foe.x,foe.y);
       else{
-        let x,y;
-        do{x=1.5+Math.floor(g.random()*(W-2));y=1.5+Math.floor(g.random()*(H-2))}while(!open(g,x,y));
-        a.patrol=point(x,y);
+        a.patrol=point(a.x,a.y);
+        for(let attempt=0;attempt<32;attempt++){
+          const x=1.5+Math.floor(g.random()*(W-2)),y=1.5+Math.floor(g.random()*(H-2));
+          if(open(g,x,y)){a.patrol=point(x,y);break}
+        }
       }
       a.until=g.time+3+g.random()*3;
     }

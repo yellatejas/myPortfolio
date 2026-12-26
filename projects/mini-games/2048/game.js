@@ -20,22 +20,26 @@ const rules = {
 };
 
 function load() {
-  try {
-    // Keep the old version intact. Only Classic has compatible rules.
-    return JSON.parse(localStorage.getItem(saveKey)) ||
-      JSON.parse(localStorage.getItem("summit2048-v2")) || {};
-  } catch { return {}; }
+  // A damaged current file should not hide a compatible Classic backup.
+  for (const key of [saveKey, "summit2048-v2"]) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key));
+      if (value && typeof value === "object" && !Array.isArray(value)) return value;
+    } catch { /* Storage can be disabled or a saved value may be incomplete. */ }
+  }
+  return {};
 }
 
 const saved = load();
 const runs = {};
 for (const mode of Climb.MODES) {
   const run = saved.runs?.[mode];
-  const valid = entry => Climb.valid(entry) && entry.mode === mode;
-  if (!valid(run?.state)) continue;
-  const past = mode !== "bombs" && Array.isArray(run.past) ? run.past.filter(valid).slice(-12) : [];
+  const current = Climb.restore(run?.state, mode);
+  if (!current) continue;
+  const past = mode !== "bombs" && Array.isArray(run.past) ?
+    run.past.slice(-12).map(entry => Climb.restore(entry, mode)).filter(Boolean) : [];
   const best = Number.isSafeInteger(run.best) && run.best >= 0 ? run.best : 0;
-  runs[mode] = {state: run.state, past, best};
+  runs[mode] = {state: current, past, best};
 }
 
 let state = null, past = [], best = 0;
@@ -65,7 +69,7 @@ function remember(next) {
 }
 
 function setStyle(scene, type) {
-  if (!Object.hasOwn(scenes, scene)) scene = "sunset";
+  if (typeof scene !== "string" || !Object.hasOwn(scenes, scene)) scene = "sunset";
   if (!["pixel", "bold", "mono"].includes(type)) type = "pixel";
   root.dataset.scene = scene;
   root.dataset.type = type;

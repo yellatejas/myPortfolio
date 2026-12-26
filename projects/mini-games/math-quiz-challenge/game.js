@@ -151,9 +151,10 @@ function startRound() {
   equation.classList.remove("solved");
   const level = difficulty.querySelector("input:checked").value;
   const previous = question?.expression.join(" ");
-  do {
+  for (let attempt = 0; attempt < 16; attempt++) {
     question = makeQuestion(level);
-  } while (question.expression.join(" ") === previous);
+    if (question.expression.join(" ") !== previous) break;
+  }
 
   attempts = 0;
   attemptsDisplay.textContent = attempts;
@@ -234,7 +235,7 @@ function checkGuess(event) {
   }
   const entry = guess.value.trim();
 
-  if (!/^\d+$/.test(entry)) {
+  if (entry.length > 16 || !/^\d+$/.test(entry)) {
     feedback.textContent = "Enter a whole number.";
     guess.focus();
     return;

@@ -4,11 +4,10 @@ const Game = (() => {
   const fmt=n=>numbers.format(Math.floor(n));
   const mi=n=>(n/R.MILE).toFixed(2)+' mi';
   const key='beyond-the-road.v1';
-  const defaults={unlocked:0,won:false,high:{rush:0,adventure:0},level:1,miles:0,
-    sound:true,renderer:'Lite',graphics:'Eco',reduce:matchMedia('(prefers-reduced-motion: reduce)').matches,camera:0};
-  let data=defaults;
-  try{data={...defaults,...JSON.parse(localStorage.getItem(key))}}catch{}
-  const book=data.campaign=C.load(data);
+  let stored;
+  try{stored=JSON.parse(localStorage.getItem(key))}catch{}
+  const data=C.restoreProfile(stored,matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const book=data.campaign;
   let selected=book.selected;
   function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{}}
   const panel=$('panel');
@@ -16,7 +15,6 @@ const Game = (() => {
   // Canvas renderer. WebGL is opt-in and has its own quality settings.
   const lite=()=>data.renderer!=='3D';
   const budget=new RenderBudget.Budget(lite()?'Lite':data.graphics);
-  delete data.quality;
   let world=null,blocked=false,frameId=0,resizeId=0;
   let canvas=$('world'),engine=null;
   function load3D(){

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Privacy &amp; saved games | Tejas</title>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script defer src="privacy.js"></script>
+</head>
+<body>
+  <div class="portfolio">
+    <header class="site-header">
+      <a class="brand" href="index.html">Tejas</a>
+      <nav aria-label="Main navigation"><a href="projects/mini-games/index.html">Mini Games</a></nav>
+    </header>
+    <main class="project-guide privacy">
+      <h1>Privacy &amp; saved games</h1>
+      <p>Play without an account. The games here have no ads or analytics and never ask for your name, school, email or location. Only type your game answers.</p>
+
+      <h2>Sharing a computer?</h2>
+      <p>Anyone using this browser profile can see saved progress. In Math Olympiad and Science Olympiad, open <strong>Settings → Play as guest</strong> before you start. Guest play keeps your results separate until you leave guest mode or reload. Close the tab when you’re done.</p>
+
+      <h2>What stays in this browser?</h2>
+      <p>Some games remember scores, settings, boards, race results or earned items. Each Olympiad remembers question progress and up to 100 completed sets, including dates, answers, hints and times. The games don’t send these saves to a server.</p>
+      <p>In either Olympiad, <strong>Clear history</strong> removes past sets and answers. <strong>Clear progress</strong> also resets best scores and question progress. Both keep your settings.</p>
+
+      <section class="save-reset" aria-labelledby="reset-title">
+        <h2 id="reset-title">Remove one game’s data</h2>
+        <p>Close other game tabs first so they can’t save old progress again. This removes all progress and settings for the selected game in this browser. Only remove your own saves.</p>
+        <div id="reset-controls" hidden>
+          <label for="saved-game">Choose a game</label>
+          <div class="reset-row">
+            <select id="saved-game"><option value="">Select a game</option></select>
+            <button id="reset" type="button" disabled>Remove data…</button>
+          </div>
+        </div>
+        <p id="reset-status" role="status">For a downloaded copy, use the game’s own settings or your browser’s site data controls. Clearing site data may erase saves for other games too.</p>
+      </section>
+
+      <h2>When does information leave my device?</h2>
+      <p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a> hosts this site and logs visitors’ IP addresses for security. Word Rush’s speaker button prefers a local voice. Depending on your browser and device, a speech service may receive the displayed word. You can play without using the speaker.</p>
+      <p>Some credits and tutorials link to other websites. They have their own privacy rules. Check with a parent or teacher before following those links.</p>
+    </main>
+    <footer><a href="projects/mini-games/index.html">Back to Mini Games</a></footer>
+  </div>
+</body>
+</html>

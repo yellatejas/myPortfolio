@@ -6,7 +6,9 @@ const levels = ["Easy", "Medium", "Hard"];
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let best = 0;
 try {
-  best = Number(localStorage.getItem(bestKey)) || 0;
+  const score = Number(localStorage.getItem(bestKey));
+  const maximum = tileCount * 10 + 100 + 2 * roundLength / 1000;
+  if (Number.isSafeInteger(score) && score >= 0 && score <= maximum) best = score;
 } catch {
   // Private browsers can still keep a best score for this page session.
 }

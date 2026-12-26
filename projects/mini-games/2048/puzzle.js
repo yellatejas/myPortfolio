@@ -176,5 +176,22 @@ const Climb = (() => {
     return true;
   }
 
-  return { SIZE, GOAL, MODES, EDGES, EDGE_NAMES, start, slide, landing, drop, elapse, status, valid };
+  // Only carry fields used by the current mode into later saves and undo states.
+  function restore(entry, mode) {
+    if (entry?.mode !== mode || !valid(entry)) return null;
+    const {board, seed, score, moves, reached} = entry;
+    const state = {mode, board, seed, score, moves, reached};
+    if (mode === "dragon") {
+      const {hearts, edge, countdown} = entry;
+      return {...state, hearts, edge, countdown};
+    }
+    if (mode === "drop") return {...state, hand: entry.hand};
+    if (mode === "bombs") {
+      const bombs = entry.bombs.map(({index, total, left}) => ({index, total, left}));
+      return {...state, bombs, defused: entry.defused};
+    }
+    return state;
+  }
+
+  return { SIZE, GOAL, MODES, EDGES, EDGE_NAMES, start, slide, landing, drop, elapse, status, valid, restore };
 })();

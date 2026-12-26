@@ -168,9 +168,11 @@ function wordPuzzle([word, similar, opposite, other, extra]) {
 
 function scramblePuzzle([answer, hint]) {
   let letters;
-  do {
+  for (let attempt = 0; attempt < 16; attempt++) {
     letters = shuffled(answer).join("");
-  } while (letters === answer);
+    if (letters !== answer) break;
+  }
+  if (letters === answer) letters = answer.slice(1) + answer[0];
   return { category: "Word scramble", question: "Unscramble the letters", letters, hint, answer };
 }
 

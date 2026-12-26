@@ -33,7 +33,9 @@ let timer;
 function bestScore() {
   const key = "word-rush-best-" + level;
   try {
-    return Math.max(sessionBests[level] || 0, Number(localStorage.getItem(key)) || 0);
+    const score = Number(localStorage.getItem(key));
+    const valid = Number.isSafeInteger(score) && score >= 0 && score <= Math.ceil(gameLength / correctAnswerDelay);
+    return Math.max(sessionBests[level] || 0, valid ? score : 0);
   } catch {
     return sessionBests[level] || 0;
   }
@@ -126,7 +128,11 @@ function pronounceWord() {
   }
 
   const speech = new SpeechSynthesisUtterance(current.word);
-  speech.lang = "en-US";
+  const voices = window.speechSynthesis.getVoices?.() || [];
+  const local = voices.find(v => v.localService && v.lang === "en-US") ||
+    voices.find(v => v.localService && /^en([-_]|$)/i.test(v.lang));
+  if (local) speech.voice = local;
+  speech.lang = local?.lang || "en-US";
   speech.rate = 0.85;
   pronunciation = speech;
   speaker.classList.add("speaking");

@@ -5,7 +5,8 @@ const Game=(()=>{
   const $=sel=>document.querySelector(sel);
   const app=$('#app'),dialog=$('#dialog');
   const storageKey='math-olympiad.v1';
-  const data={decks:{},history:[],best:{},prefs:{sound:true,motion:matchMedia('(prefers-reduced-motion: reduce)').matches,large:false}};
+  const profile=OlympiadProfile.open(storageKey,matchMedia('(prefers-reduced-motion: reduce)').matches,warning);
+  let data=profile.data;
   const banks={},loading={};
   let scene,session,viewIndex=0,timer=0,audio,origin='results',busy=false;
   const current=()=>session.questions[viewIndex];
@@ -17,19 +18,7 @@ const Game=(()=>{
     $('#notice').hidden=false;
     $('#notice').textContent='Browser storage is unavailable. Progress in this tab will last until you reload.';
   }
-  try{
-    const stored=JSON.parse(localStorage.getItem(storageKey));
-    if(stored){
-      if(Array.isArray(stored.history))data.history=stored.history;
-      if(stored.best)data.best=stored.best;
-      if(stored.decks)data.decks=stored.decks;
-      Object.assign(data.prefs,stored.prefs);
-    }
-  }catch{warning()}
-  function save(){
-    try{localStorage.setItem(storageKey,JSON.stringify(data))}
-    catch{warning()}
-  }
+  function save(){profile.save()}
   function chime(kind){
     if(!data.prefs.sound)return;
     try{
@@ -64,7 +53,9 @@ const Game=(()=>{
       const r=await fetch('questions/'+level+'.json');
       if(!r.ok)throw Error('Question file missing');
       const list=await r.json();
-      if(!list.length||list.some(p=>p.difficulty!==level))throw Error('Invalid question bank');
+      if(!Array.isArray(list)||list.length<5||list.some(p=>!p||p.difficulty!==level||!p.visual||
+        !Array.isArray(p.choices)||p.hints?.length!==3||!Array.isArray(p.solution))||
+        new Set(list.map(p=>p.id)).size!==list.length)throw Error('Invalid question bank');
       return banks[level]=list;
     })().catch(e=>{delete loading[level];throw e});
   }
@@ -103,9 +94,12 @@ const Game=(()=>{
     try{
       const bank=await loadBank(level);
       if(record){
-        const questions=record.answers.map(a=>bank.find(p=>p.id===a.id));
-        if(questions.includes(undefined))throw Error('Question not found');
-        session={...record,questions};
+        const restored=OlympiadProfile.review(record,bank,engine);
+        if(!restored){
+          showDialog(modal('Set unavailable','<p>Some questions in this set are no longer available. You can still review your other sets.</p>'));
+          return;
+        }
+        session=restored;
         results('history');
         return;
       }
@@ -328,7 +322,8 @@ const Game=(()=>{
   }
   const handlers={
     menu,exit,close,history:()=>history(),practice:()=>showDialog(View.practice()),
-    settings:()=>showDialog(View.settings(data.prefs)),tutorial:()=>showDialog(View.tutorial()),sample,
+    ...OlympiadProfile.actions(profile,View,showDialog,()=>{data=profile.data;prefs();menu()}),
+    tutorial:()=>showDialog(View.tutorial()),sample,
     submit,clear:()=>{session.value='';session.cells.clear();updateSelection()},
     experiment:()=>{$('#diagram').innerHTML=Diagrams.experiment(current().visual,true);$('[data-action="experiment"]').focus({preventScroll:true})},
     next:()=>viewIndex===4?results('results'):ask(viewIndex+1),
@@ -367,7 +362,7 @@ const Game=(()=>{
   });
   dialog.addEventListener('change',e=>{
     const k=e.target.dataset.pref;
-    if(!k)return;
+    if(!Object.hasOwn(data.prefs,k))return;
     data.prefs[k]=e.target.checked;
     prefs();save();
     if(k==='sound'&&data.prefs.sound)chime('right');

@@ -189,6 +189,32 @@ a.project-card:hover :is(h2, h3) { text-decoration: underline; text-underline-of
 .project-guide h2 { margin-bottom: .25rem; font-size: 1.2rem; }
 .project-guide p { font-size: 1.05rem; }
 .project-guide a { color: var(--blue); }
+.privacy h2 { margin-top: 1.7rem; }
+.privacy p + p { margin-top: .7rem; }
+.save-reset {
+  padding: 1.25rem;
+  margin-top: 1.5rem;
+  background: #eef3fa;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.save-reset h2 { margin-top: 0; }
+.save-reset label { display: block; margin: 1rem 0 .4rem; font-weight: 600; }
+.reset-row { display: flex; flex-wrap: wrap; gap: .6rem; }
+.reset-row :is(select, button) {
+  padding: .75rem;
+  min-height: 44px;
+  border: 1px solid var(--muted);
+  border-radius: .55rem;
+  background: white;
+  color: var(--navy);
+  font: inherit;
+}
+.reset-row select { min-width: 0; flex: 1 1 15rem; }
+.reset-row button { font-weight: 600; cursor: pointer; }
+.reset-row button:enabled { color: #9d2533; border-color: currentColor; }
+.reset-row button:disabled { color: var(--muted); cursor: default; }
+#reset-status:not(:empty) { margin-top: .8rem; font-weight: 550; }
 .guide-steps { margin: 1.5rem 0 0; padding-inline-start: 1.6rem; }
 .guide-steps li + li { margin-top: 1rem; }
 .guide-steps li::marker { color: var(--blue); font-weight: 700; }
@@ -350,6 +376,7 @@ body:has(.archery-game.is-expanded) { overflow: hidden; }
 
 .flask::after { inset: 63% 18% auto; border-top: .18rem solid; }
 
+footer a { color: inherit; text-underline-offset: .15em; }
 footer {
   padding: 1.4rem 1rem;
   background: var(--navy);

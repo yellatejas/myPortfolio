@@ -111,11 +111,28 @@ const Campaign = (() => {
   }));
   // Older five-stage saves keep access to the first race of each unlocked
   // world. New races and stars are only counted after playing them.
+  const index=(n,length,fallback=0)=>Number.isInteger(n)&&n>=0&&n<length?n:fallback;
+  const amount=n=>Number.isFinite(n)&&n>=0&&n<=Number.MAX_SAFE_INTEGER;
   function load(save){
-    const oldWorld=Math.max(0,Math.min(4,Math.floor(Number(save.unlocked)||0)));
-    const prev=save.campaign;
-    return {legacy:save.won?4:oldWorld,records:prev?.records||{},
-      selected:Math.min(49,Math.max(0,prev?.selected??(save.won?40:oldWorld*10)))};
+    const legacy=save?.won===true?worlds.length-1:index(save?.unlocked,worlds.length);
+    const prev=save?.campaign,records={};
+    for(const {id,rivals} of races){
+      const r=prev?.records?.[id];
+      if(!r||!amount(r.time)||!Number.isInteger(r.place)||r.place<1||r.place>rivals+1)continue;
+      records[id]={mask:index(r.mask,8),time:r.time,place:r.place};
+    }
+    return {legacy,records,selected:index(prev?.selected,races.length,legacy*10)};
+  }
+  function restoreProfile(save,reducedMotion){
+    const score=n=>amount(n)?n:0;
+    return {
+      unlocked:index(save?.unlocked,worlds.length),won:save?.won===true,campaign:load(save),
+      high:{rush:score(save?.high?.rush),adventure:score(save?.high?.adventure)},
+      level:index(save?.level,11)||1,miles:score(save?.miles),sound:save?.sound!==false,
+      renderer:save?.renderer==='3D'?'3D':'Lite',
+      graphics:['Battery saver','Eco','Smooth'].includes(save?.graphics)?save.graphics:'Eco',
+      reduce:typeof save?.reduce==='boolean'?save.reduce:reducedMotion,camera:index(save?.camera,3)
+    };
   }
   const available=(book,id)=>!!races[id]&&(
     (id%10===0&&id/10<=book.legacy)||!!book.records[id-1]||!!book.records[id]);
@@ -142,6 +159,6 @@ const Campaign = (() => {
     list.splice(g.place-1,0,{name:'You',time:g.p.s>=g.finish?g.time:0,left:Math.ceil(g.finish-g.p.s)});
     return list;
   }
-  return {worlds,races,ordinal,clock,load,available,finish,totals,stars,standings};
+  return {worlds,races,ordinal,clock,load,restoreProfile,available,finish,totals,stars,standings};
 })();
 if(typeof module!=='undefined')module.exports=Campaign;

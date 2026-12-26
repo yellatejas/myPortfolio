@@ -66,7 +66,7 @@ const Arsenal=(()=>{
   const natural=n=>Number.isSafeInteger(n)&&n>0?n:0;
   function restore(p){
     p.coins=natural(p.coins);
-    const owned=Array.isArray(p.owned)?p.owned.filter(id=>Number.isInteger(id)&&catalog[id]):[];
+    const owned=Array.isArray(p.owned)?p.owned.slice(0,catalog.length).filter(id=>Number.isInteger(id)&&catalog[id]):[];
     p.owned=[...new Set([...starters,...owned])];
     p.loadout=starters.map((fallback,slot)=>{
       const id=p.loadout?.[slot];
@@ -75,6 +75,20 @@ const Arsenal=(()=>{
     p.quest=Object.fromEntries(quests.map(q=>[q.id,natural(p.quest?.[q.id])]));
     p.claims=natural(p.claims);
     return p;
+  }
+  function restoreProfile(raw,arena){
+    const s=raw??{};
+    const index=(n,items,fallback=0)=>Number.isInteger(n)&&n>=0&&n<items.length?n:fallback;
+    const p={
+      sound:s.sound!==false,hints:s.hints!==false,reduce:s.reduce===true,invert:s.invert===true,
+      tier:index(s.tier,arena.difficulty,1),map:index(s.map,arena.maps),mode:index(s.mode,arena.modes),
+      sensitivity:Number.isFinite(s.sensitivity)&&s.sensitivity>=.3&&s.sensitivity<=2.4?s.sensitivity:1,
+      done:Array.isArray(s.done)?[...new Set(s.done.slice(0,arena.missions.length)
+        .filter(id=>index(id,arena.missions,-1)!==-1))]:[],
+      coins:s.coins,owned:s.owned,loadout:s.loadout,quest:s.quest,claims:s.claims
+    };
+    for(const k of ['xp','played','wins','kills','deaths','best','flags','headshots'])p[k]=natural(s[k]);
+    return restore(p);
   }
   function equip(p,id){
     if(!p.owned.includes(id)||!catalog[id])return false;
@@ -109,6 +123,6 @@ const Arsenal=(()=>{
     // Bank overflow so extra progress survives a late visit to the quest board.
     p.quest[id]-=q.target;p.coins+=q.reward;p.claims++;return q.reward;
   }
-  return {slots,rarities,colors,starters,catalog,quests,rewards,killCoins,restore,equip,buy,award,victory,ready,claim};
+  return {slots,rarities,colors,starters,catalog,quests,rewards,killCoins,restore,restoreProfile,equip,buy,award,victory,ready,claim};
 })();
 if(typeof module!=='undefined')module.exports=Arsenal;

@@ -63,13 +63,13 @@ const View=(()=>{
       <div class="practice-levels">${levels.map(l=>`<button class="${l}" data-practice="${l}"><span class="island"></span>
         <span><b>${grades[l][0]}</b>${grades[l][1]}</span>${icon('arrow')}</button>`).join('')}</div>`);
   }
-  function settings(settings){
+  function settings(settings,guest){
     return modal('Settings',`<div class="switches">${[
       ['sound','sound','Sound effects','Play a chime for answers and awards.'],
       ['motion','sparkle','Reduce motion','Limit animations and moving diagrams.'],
       ['large','eye','Larger text','Enlarge questions, hints and explanations.']
     ].map(([k,g,title,desc])=>`<label>${icon(g)}<span><b>${title}</b><small>${desc}</small></span><input type="checkbox" role="switch" data-pref="${k}" ${settings[k]?'checked':''}></label>`).join('')}</div>
-      <p class="fine">Your settings, recent results and question progress are saved in this browser.</p>
+      ${OlympiadProfile.options(guest)}
       ${actions('data-action="close"','Done','check')}`);
   }
   function tutorial(){

@@ -4,6 +4,8 @@ Open [index.html](index.html) in a modern browser, or serve the portfolio as sta
 
 ## Playing
 
+On a shared device, choose **Settings → Play as guest** before starting. Guest progress ends when you leave guest mode or reload. **Clear history** removes completed sets. **Clear progress** also resets personal bests and the question deck. Both keep settings. When copying the game for offline play, include its sibling `shared/` folder.
+
 Pick a school level for a timed set, or open **Practice Mode** for unlimited time and free hints. **Tutorial** includes a sample question that leaves personal bests and question history untouched.
 
 - Solve five increasingly challenging problems. A timed question has 60 seconds and starts at 5 marks. Each hint costs 1 mark. The clock continues while hints are open.

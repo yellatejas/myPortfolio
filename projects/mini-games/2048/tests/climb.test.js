@@ -11,6 +11,18 @@ const start = mode => Climb.start(103,mode);
 const row = values => values.concat(Array(16 - values.length).fill(0));
 const blocked = [2,4,2,4, 4,2,4,2, 2,4,2,4, 4,2,4,2];
 
+test("Saved modes and fuses round-trip without retaining unrelated data", () => {
+  for (const mode of Climb.MODES) {
+    const original = start(mode);
+    const copy = JSON.parse(JSON.stringify(original));
+    copy.extra = {old: true};
+    if (mode === "bombs") copy.bombs[0].extra = "unused";
+    assert.deepEqual(JSON.parse(JSON.stringify(Climb.restore(copy, mode))), JSON.parse(JSON.stringify(original)));
+    assert.equal(Climb.restore({...copy, board: null}, mode), null);
+  }
+  assert.equal(Climb.restore(start("dragon"), "classic"), null);
+});
+
 test("Classic starts with two tiles, adds one on a valid slide, and remembers 2048", () => {
   const game = start("classic");
   assert.equal(game.board.filter(Boolean).length, 2);

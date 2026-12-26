@@ -38,14 +38,19 @@ function shuffleLetters() {
   let next;
 
   // Fisher-Yates shuffle: swap each letter with a random one at or before it.
-  do {
+  for (let attempt = 0; attempt < 24; attempt++) {
     const characters = answer.split("");
     for (let i = characters.length - 1; i > 0; i--) {
       const j = randomIndex(i + 1);
       [characters[i], characters[j]] = [characters[j], characters[i]];
     }
     next = characters.join("");
-  } while (next === answer || next === scramble);
+    if (next !== answer && next !== scramble) break;
+  }
+  // A repeated shuffle or a future word with identical letters must never stall the page.
+  for (let i = 1; i < answer.length && (next === answer || next === scramble); i++) {
+    next = answer.slice(i) + answer.slice(0, i);
+  }
 
   scramble = next;
   displayLetters(scramble);
@@ -147,7 +152,7 @@ function checkGuess(event) {
   }
   const entry = guess.value.trim().toLowerCase();
 
-  if (!entry) {
+  if (!entry || entry.length > 32) {
     feedback.textContent = "Type a guess first.";
     guess.focus();
     return;

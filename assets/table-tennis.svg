@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 540" width="480" height="540">
+  <defs>
+    <linearGradient id="sky" x2=".8" y2="1"><stop stop-color="#293e76"/><stop offset="1" stop-color="#101931"/></linearGradient>
+    <linearGradient id="table" x2=".2" y2="1"><stop stop-color="#379fff"/><stop offset="1" stop-color="#1947c2"/></linearGradient>
+    <linearGradient id="rubber" x2=".65" y2="1"><stop stop-color="#ff8370"/><stop offset=".4" stop-color="#fa4c49"/><stop offset="1" stop-color="#c62542"/></linearGradient>
+    <linearGradient id="gold" x2=".8" y2="1"><stop stop-color="#fffbc9"/><stop offset=".5" stop-color="#ffd163"/><stop offset="1" stop-color="#df8e19"/></linearGradient>
+    <radialGradient id="ball" cx=".33" cy=".24" r=".77"><stop stop-color="#fff"/><stop offset=".55" stop-color="#f3f9ff"/><stop offset="1" stop-color="#adc8ed"/></radialGradient>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" fill="#932337" opacity=".23"/></pattern>
+    <pattern id="mesh" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" stroke="#a1bee6" stroke-width="1.6" fill="none"/></pattern>
+    <path id="blade" d="M-106 0C-106-70-61-111 0-111S106-70 106 0C106 65 56 97 38 111H-38C-56 97-106 65-106 0Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h480v540H0z"/>
+  <circle cx="216" cy="204" r="175" fill="#445fab" opacity=".45"/>
+  <g stroke="#91cbfc" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M140 79Q186 32 290 49M215 21q38-8 70 0M30 199h16m-8-8v16M424 232h20m-10-10v20"/>
+    <path d="M296 191Q436 112 454 286" stroke-dasharray="6 13"/>
+  </g>
+  <path fill="url(#table)" d="m0 335 480-76v281H0z"/>
+  <path d="m0 345 480-76M76 540l203-232m185 232-82-250" fill="none" stroke="#bfdfff" stroke-width="8"/>
+  <g transform="translate(0 279) skewY(-9)">
+    <path fill="#152c60" d="M0 0h480v62H0z"/><path fill="url(#mesh)" d="M0 0h480v62H0z"/>
+    <path stroke="#eff7ff" stroke-width="7" d="M0 0h480"/>
+  </g>
+  <ellipse cx="214" cy="462" rx="164" ry="21" fill="#152b7c" opacity=".5"/>
+  <g transform="translate(183 208) rotate(-31)">
+    <path fill="#ae6341" stroke="#573430" stroke-width="4" d="M-22 84h44l10 174q-31 13-64 0z"/>
+    <path fill="#efb876" d="M-24 84h46l6 165q-29 10-58 0z"/>
+    <path fill="#374878" d="M-10 90H8l5 164h-32z"/>
+    <use href="#blade" y="13" fill="#0e1835"/>
+    <use href="#blade" y="6" fill="#ffc27f" stroke="#ffc27f" stroke-width="5"/>
+    <use href="#blade" fill="url(#rubber)" stroke="#ff9688" stroke-width="4"/>
+    <use href="#blade" fill="url(#dots)"/>
+    <path d="M-90-9Q-80-83-20-95" fill="none" stroke="#ffaba0" stroke-width="6" stroke-linecap="round"/>
+    <path fill="#ffe2b0" d="M-30 104h60l-8 30-44 0z"/>
+    <circle cy="118" r="8" fill="#c57045"/>
+  </g>
+  <circle cx="364" cy="153" r="44" fill="url(#ball)"/>
+  <path d="M335 124Q334 155 399 175" stroke="#dbe8f9" stroke-width="2" fill="none"/>
+  <g transform="translate(111 438) rotate(12)">
+    <path d="M-43-100h34l26 66-27 12zm86 0H9l-26 66 27 12z" fill="#e9f2ff"/>
+    <path d="M-35-100h18l26 66-15 6zm70 0H17l-26 66 15 6z" fill="#fa455b"/>
+    <circle cy="5" r="50" fill="#a1501b"/>
+    <circle r="50" fill="url(#gold)" stroke="#ffe297" stroke-width="4"/>
+    <circle r="40" stroke="#c37a25" fill="none" stroke-width="3"/>
+    <path d="M0-31 9-10 31-10 14 5 20 27 0 14-20 27-14 5-31-10-9-10Z" fill="#fff4b8" stroke="#e59a26" stroke-width="2"/>
+  </g>
+</svg>

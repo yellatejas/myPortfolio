@@ -10,11 +10,10 @@ const Game=(()=>{
   const row=(label,value)=>'<div class="row"><span>'+label+'</span><b>'+value+'</b></div>';
   const stats=items=>'<div class="stats">'+items.map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')+'</div>';
   const picture=map=>'background-position:center '+map*50+'%';
-  const initial={xp:0,played:0,wins:0,kills:0,deaths:0,best:0,flags:0,headshots:0,done:[],sound:true,sensitivity:1,reduce:false,invert:false,hints:true,tier:1,map:0,mode:0};
   const storeKey='echo-strike.profile.1';
-  let profile={...initial},persistent=true;
-  try{Object.assign(profile,JSON.parse(localStorage.getItem(storeKey)||'{}'))}catch{persistent=false}
-  Arsenal.restore(profile);
+  let stored,persistent=true;
+  try{stored=JSON.parse(localStorage.getItem(storeKey))}catch{persistent=false}
+  const profile=Arsenal.restoreProfile(stored,A);
   function save(){try{localStorage.setItem(storeKey,JSON.stringify(profile))}catch{persistent=false}}
   const locker=createLocker(profile,save,dialog,icon);
   let requestedSlot;

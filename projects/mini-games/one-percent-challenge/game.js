@@ -23,7 +23,8 @@ const music = get("thinking-music");
 music.volume = .42;
 
 try {
-  best = Number(localStorage.getItem(bestKey)) || 0;
+  const score = Number(localStorage.getItem(bestKey));
+  if (Number.isSafeInteger(score) && score >= 0 && score <= stages.length) best = score;
 } catch { /* The session still works without browser storage. */ }
 
 // The same track keeps playing through the questions and their explanations.
