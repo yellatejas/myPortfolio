@@ -6,6 +6,7 @@ Play directly in your browser without a download or installation.
 
 [Privacy and saved games](privacy.html) · [Security checklist for contributors](SECURITY.md)
 
+- **[Samurai Bow](https://yellatejas.github.io/myPortfolio/projects/mini-games/samurai-bow/)** — Shoot down arrows and take on Bow Masters in Survival or chase bullseyes in a 60-second Target Rush.
 - **[Science Olympiad Challenge](https://yellatejas.github.io/myPortfolio/projects/mini-games/science-olympiad/)** — Solve visual science challenges at three school levels and experiment freely in a virtual lab.
 - **[Math Olympiad Challenge](https://yellatejas.github.io/myPortfolio/projects/mini-games/math-olympiad/)** — Earn medals across three school levels or practice at your own pace with interactive diagrams and worked solutions.
 - **[Echo Strike](https://yellatejas.github.io/myPortfolio/projects/mini-games/echo-strike/)** — Battle bots in three first-person modes, complete six missions and earn coins to unlock weapons.

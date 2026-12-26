@@ -75,56 +75,28 @@ p, .about-copy ul { color: var(--text); font-size: 1.75rem; }
 .button:hover { background: #184bc8; }
 .button:focus-visible { outline-color: var(--navy); }
 
-.hero-art {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 12rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #dae7fa;
+.featured-game {
+  flex: 0 0 min(40%, 33rem);
+  border-radius: 1.2rem;
+  overflow: hidden;
+  box-shadow: 0 .5rem 1.5rem #14203524;
+  color: var(--paper);
+  background: var(--navy);
+  text-decoration: none;
 }
 
-.laptop { width: 10rem; }
-.laptop-screen {
+.featured-game img { display: block; width: 100%; height: auto; }
+.featured-game span {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: .6rem;
-  width: 78%;
-  height: 5.3rem;
-  margin-inline: auto;
-  border: .55rem solid var(--navy);
-  border-radius: .65rem;
-  background: var(--paper);
-  color: var(--blue);
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .85rem 1.25rem;
+  font-size: 1.35rem;
+  font-weight: 650;
 }
-
-.laptop-screen span:first-child,
-.laptop-screen span:last-child {
-  width: 1.45rem;
-  height: 1.45rem;
-  border-left: .35rem solid;
-  border-bottom: .35rem solid;
-  border-radius: .12rem;
-  transform: rotate(45deg);
-}
-
-.laptop-screen span:last-child { transform: rotate(225deg); }
-.laptop-screen span:nth-child(2) {
-  width: .35rem;
-  height: 3.35rem;
-  border-radius: 1rem;
-  background: currentColor;
-  transform: rotate(20deg);
-}
-
-.laptop-base {
-  height: 1.2rem;
-  margin-top: .25rem;
-  background: #637289;
-  clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
-}
+.featured-game:hover { background: var(--blue); }
+.featured-game:focus-visible { outline-color: var(--blue); }
 
 .content { padding-inline: 2rem; }
 .about { padding-block: 2.4rem 2.6rem; border-bottom: 1px solid var(--line); }
@@ -219,101 +191,6 @@ a.project-card:hover :is(h2, h3) { text-decoration: underline; text-underline-of
 .guide-steps li + li { margin-top: 1rem; }
 .guide-steps li::marker { color: var(--blue); font-weight: 700; }
 
-.archery-game { margin-top: 1.5rem; }
-.archery-arena { position: relative; }
-.archery-fullscreen {
-  position: absolute;
-  right: .5rem;
-  bottom: .5rem;
-  padding: .4rem .65rem;
-  border: 1px solid var(--line);
-  border-radius: .4rem;
-  background: var(--navy);
-  color: var(--paper);
-  font: inherit;
-  font-size: clamp(.8rem, 2vw, 1rem);
-  cursor: pointer;
-}
-
-.archery-fullscreen:hover { background: var(--blue); }
-
-.archery-game:fullscreen,
-.archery-game.is-expanded {
-  margin: 0;
-  padding: .5rem;
-  overflow: auto;
-  background: #eef3fa;
-}
-
-.archery-game.is-expanded {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-}
-
-body:has(.archery-game.is-expanded) { overflow: hidden; }
-
-.archery-game:fullscreen .archery-arena,
-.archery-game.is-expanded .archery-arena {
-  width: min(100%, max(12rem, calc((100dvh - 8rem) * 4 / 3)));
-  margin-inline: auto;
-}
-
-.archery-game:fullscreen .archery-toolbar,
-.archery-game.is-expanded .archery-toolbar {
-  justify-content: center;
-}
-
-.archery-score {
-  position: absolute;
-  top: .5rem;
-  right: .5rem;
-  padding: .25rem .55rem;
-  border-radius: .4rem;
-  background: var(--navy);
-  color: var(--paper);
-  font-size: clamp(.8rem, 2vw, 1rem);
-  pointer-events: none;
-}
-
-.archery-game canvas {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--line);
-  border-radius: .75rem;
-  background: #eef3fa;
-}
-
-.archery-game canvas:focus-visible,
-.archery-fullscreen:focus-visible,
-.archery-toolbar button:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 3px;
-}
-
-.archery-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .5rem;
-  margin-block: .75rem;
-}
-
-.archery-toolbar button {
-  padding: .45rem .8rem;
-  border: 1px solid var(--line);
-  border-radius: .5rem;
-  background: #eef3fa;
-  color: var(--navy);
-  font: inherit;
-  touch-action: manipulation;
-}
-
-.archery-toolbar button:enabled { cursor: pointer; }
-.archery-toolbar button:enabled:hover { border-color: var(--blue); }
-.archery-toolbar button:disabled { opacity: .55; }
-
 @media print {
   body:has(.project-guide) { padding: 0; }
   .portfolio:has(.project-guide) { border: 0; }
@@ -394,14 +271,13 @@ footer {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "photo" "copy";
   }
-  .hero-art { width: 10rem; }
-  .laptop { transform: scale(.8); }
+  #home .hero { flex-direction: column; align-items: start; }
+  .featured-game { flex: auto; width: min(100%, 33rem); align-self: center; }
 }
 
 @media (max-width: 560px) {
   .site-header, .hero { padding: 1.5rem; }
   .hero { align-items: flex-start; flex-direction: column; gap: 1.5rem; }
-  .hero-art { align-self: center; }
   .content { padding-inline: 1.5rem; }
   .project-grid { grid-template-columns: 1fr; }
   footer { font-size: 1.15rem; }

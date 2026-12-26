@@ -3,6 +3,7 @@
   // file's saves or clear the entire origin (other Pages sites can share it).
   if (!['https:', 'http:'].includes(location.protocol)) return;
   const games = new Map([
+    ['Samurai Bow', ['samurai-bow.v1', 'stickman-bow.v1']],
     ['Science Olympiad', ['science-olympiad.v1']],
     ['Math Olympiad', ['math-olympiad.v1']],
     ['Echo Strike', ['echo-strike.profile.1']],

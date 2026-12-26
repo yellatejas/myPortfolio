@@ -25,6 +25,8 @@ The workflow uses a read-only repository token without persisted checkout creden
 
 Browser storage can be read by other scripts on the same origin. Local scores, coins and completions are personal records. Players can edit their own copies. Do not use these records to verify competition results or award real prizes.
 
+Samurai Bow stores the two mode records and sound preference in `samurai-bow.v1`. It also reads the previous `stickman-bow.v1` save for compatibility. Removing Samurai Bow data clears both keys.
+
 ## Repository owner checks
 
 - Review [GitHub security features](https://docs.github.com/en/code-security/getting-started/github-security-features). Check secret scanning, push protection, private vulnerability reporting and CodeQL default setup where available.
