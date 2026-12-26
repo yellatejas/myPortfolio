@@ -27,6 +27,8 @@ Browser storage can be read by other scripts on the same origin. Local scores, c
 
 Samurai Bow stores the two mode records and sound preference in `samurai-bow.v1`. It also reads the previous `stickman-bow.v1` save for compatibility. Removing Samurai Bow data clears both keys.
 
+Word Rush stores one-minute records in `word-rush-best-60s-<level>` and reads earlier three-minute records from `word-rush-best-<level>`. Removing Word Rush data clears both sets for easy, medium and hard.
+
 ## Repository owner checks
 
 - Review [GitHub security features](https://docs.github.com/en/code-security/getting-started/github-security-features). Check secret scanning, push protection, private vulnerability reporting and CodeQL default setup where available.

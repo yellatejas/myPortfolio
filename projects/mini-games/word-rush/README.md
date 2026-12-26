@@ -2,7 +2,7 @@
 
 **[Play Word Rush in your browser](https://yellatejas.github.io/myPortfolio/projects/mini-games/word-rush/)**
 
-Find as many synonyms or antonyms as you can in **three minutes**. There’s one clock for the game. Each question stays on screen until you answer or the game ends.
+Find as many synonyms or antonyms as you can in **one minute**. Each question stays on screen until you answer or the round ends.
 
 Open [index.html](index.html) in a browser to play offline. No installation or build tools are needed.
 
@@ -15,10 +15,10 @@ Open [index.html](index.html) in a browser to play offline. No installation or b
 1. Choose **Synonym** for a similar meaning or **Antonym** for the opposite. Choose a difficulty and select **Start game**.
 2. Click the speaker beside the word to hear it. The game prefers a local English voice. If your browser uses an online voice, its speech service may receive the displayed word. You can skip the speaker. Choose an answer by clicking it or pressing **1–4**. You can switch modes before you answer.
 3. If you need a clue, wait five seconds for an example sentence or ten seconds for the definition. The game clock keeps running.
-4. A correct answer earns one point and a burst of confetti. The next word appears automatically after one second. A wrong answer turns red, the correct answer turns green, and the next word appears automatically after five seconds. The three-minute clock runs during both kinds of feedback.
+4. A correct answer earns one point and a burst of confetti. The next word appears after one second. A wrong answer turns red and the correct answer turns green for two seconds. The round clock keeps running during feedback.
 5. Select **Pause** or press **P** for a break. Switching tabs also pauses the game. The circular arrow restarts the game and clears the current score.
 
-When time runs out or you finish every word in your difficulty, check your score, accuracy, and personal best. Open **Review answers** to revisit the words, definitions, and examples. Select **Play again** to use the same settings.
+After each round, take as long as you like to check your score and **Review answers**. Select **Play again** to start a fresh round with the same mode and difficulty, or **Change settings** to return to the menu.
 
 | Celebrate a correct answer | Learn from a missed answer | Check your results |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ The collection includes 650 distinct words. Each one works in both Synonym and A
 | Medium | 215 | abundant, reluctant, genuine, gradual |
 | Hard | 220 | ephemeral, meticulous, corroborate, circumspect |
 
-The best score is saved by difficulty in the current browser, across both modes. If browser storage is blocked, it lasts until you close or reload the page.
+Your best one-minute score is saved by difficulty in the current browser, across both modes. Earlier three-minute records appear separately on the setup screen. If browser storage is blocked, your new best lasts until you close or reload the page.
 
 ## Where to start in the code
 

@@ -12,7 +12,9 @@
     ['Mini-Football', ['football-audio', 'football-played']],
     ['The 1% Challenge', ['one-percent-challenge-best']],
     ['Mystery Reveal', ['mystery-reveal-best-v1']],
-    ['Word Rush', ['word-rush-best-easy', 'word-rush-best-medium', 'word-rush-best-hard']]
+    ['Word Rush', ['easy', 'medium', 'hard'].flatMap(level => [
+      'word-rush-best-' + level, 'word-rush-best-60s-' + level
+    ])]
   ]);
   const select = document.getElementById('saved-game');
   const status = document.getElementById('reset-status');

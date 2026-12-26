@@ -1,9 +1,9 @@
-// All times are in milliseconds. There is only one deadline for the whole game.
-const gameLength = 180000;
+// All times are in milliseconds. Answer feedback is part of the round.
+const gameLength = 60000;
 const exampleDelay = 5000;
 const definitionDelay = 10000;
 const correctAnswerDelay = 1000;
-const wrongAnswerDelay = 5000;
+const wrongAnswerDelay = 2000;
 
 const get = id => document.getElementById(id);
 const setup = get("setup");
@@ -30,21 +30,24 @@ let nextQuestionAt;
 let pausedAt;
 let timer;
 
-function bestScore() {
-  const key = "word-rush-best-" + level;
+function savedScore(key, maximum) {
   try {
     const score = Number(localStorage.getItem(key));
-    const valid = Number.isSafeInteger(score) && score >= 0 && score <= Math.ceil(gameLength / correctAnswerDelay);
-    return Math.max(sessionBests[level] || 0, valid ? score : 0);
+    return Number.isSafeInteger(score) && score >= 0 && score <= maximum ? score : 0;
   } catch {
-    return sessionBests[level] || 0;
+    return 0;
   }
+}
+
+function bestScore() {
+  const score = savedScore("word-rush-best-60s-" + level, Math.ceil(gameLength / correctAnswerDelay));
+  return Math.max(sessionBests[level] || 0, score);
 }
 
 function saveBest() {
   sessionBests[level] = correct;
   try {
-    localStorage.setItem("word-rush-best-" + level, correct);
+    localStorage.setItem("word-rush-best-60s-" + level, correct);
   } catch {
     // Private browsing may block storage. Retain the best for this page session.
   }
@@ -53,8 +56,12 @@ function saveBest() {
 function updateSettings() {
   level = document.querySelector('[name="level"]:checked').value;
   mode = document.querySelector('[name="mode"]:checked').value;
-  get("best-label").textContent = "Personal best · " + level;
+  get("best-label").textContent = "1-minute best · " + level;
   get("best").textContent = bestScore();
+  // Keep past records visible without asking players to beat a longer round.
+  const previous = savedScore("word-rush-best-" + level, 180);
+  get("previous-best").hidden = !previous;
+  get("previous-best").textContent = "Previous 3-minute best · " + previous;
 }
 
 function showScreen(screen) {
@@ -205,14 +212,13 @@ function celebrate() {
 
 function advanceQuestion(now) {
   if (now >= deadline) return finishGame();
-  // Fast players can now run through an entire deck before time runs out.
   if (deck.length === 0) return finishGame(true);
   askQuestion(now);
 }
 
 function showWait(now) {
-  const seconds = Math.ceil((nextQuestionAt - now) / 1000);
-  const action = deck.length ? "Next word" : "Results";
+  const seconds = Math.ceil((Math.min(nextQuestionAt, deadline) - now) / 1000);
+  const action = deck.length && nextQuestionAt < deadline ? "Next word" : "Results";
   const text = action + " in " + seconds + (seconds === 1 ? " second" : " seconds");
   if (waitMessage.textContent !== text) waitMessage.textContent = text;
 }
@@ -254,7 +260,7 @@ function answer(choice) {
 }
 
 function tick() {
-  if (pausedAt !== null) return;
+  if (game.hidden || pausedAt !== null) return;
   const now = performance.now();
   const remaining = Math.max(0, deadline - now);
   const seconds = Math.ceil(remaining / 1000);
@@ -318,9 +324,10 @@ function renderReview() {
 }
 
 function finishGame(completedDeck = false) {
+  clearInterval(timer);
+  pausedAt = null;
   stopPronunciation();
   get("result-title").textContent = completedDeck ? "Every word answered!" : "Time’s up!";
-  clearInterval(timer);
   phase = "results";
   const total = historyRows.length;
   const accuracy = total ? Math.round(correct / total * 100) : 0;

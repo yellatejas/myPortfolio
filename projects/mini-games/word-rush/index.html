@@ -7,7 +7,7 @@
   <link rel="icon" href="book.svg">
   <link rel="stylesheet" href="styles.css">
   <script src="words.js" defer></script>
-  <script src="game.js" defer></script>
+  <script src="game.js?v=3" defer></script>
 </head>
 <body>
   <div class="sky" aria-hidden="true">
@@ -57,7 +57,7 @@
 
       <div class="timing">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="9"/><path d="M10 1h4m-2 7v5l4 2"/></svg>
-        <span>3 minutes</span><b>·</b><span>1 point per correct answer</span>
+        <span>1 minute</span><b>·</b><span>1 point per correct answer</span>
       </div>
       <button id="start" class="primary">
         Start game
@@ -67,6 +67,7 @@
         <svg viewBox="0 0 24 24"><path d="M7 5H2q0 8 7 8m8-8h5q0 8-7 8M12 16v5m-4 0h8"/><path fill="#ffd558" d="M6 3h12v5q0 7-6 8-6-1-6-8z"/></svg>
         <span id="best-label"></span> <strong id="best"></strong>
       </p>
+      <small id="previous-best" hidden></small>
     </section>
 
     <section class="card" id="game" aria-label="Word challenge" hidden>
