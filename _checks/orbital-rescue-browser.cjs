@@ -89,10 +89,10 @@ async function holdAt(page,target,until,touch) {
             await holdAt(page,[100,270],()=>page.waitForFunction(()=>document.getElementById('overlay-tag').textContent==='MISSION COMPLETE',{},{timeout:13000}),touch);
             assert.match(await page.locator('#overlay-title').textContent(),/Rescue successful/);assert.notEqual(await page.locator('#points').textContent(),'0');assert.equal(await page.locator('#next').isVisible(),true);assert.equal(await page.locator('#campaign-medals').textContent(),'1 / 20 sectors cleared');
             await click(page.getByRole('button',{name:/Next sector/}));assert.equal(await page.locator('#overlay-title').textContent(),'Debris Drift');
-            // Exercise a real on-screen time heart in expert sector 13 while offline.
-            await click(page.locator('[data-mission="12"]'));assert.equal(await page.locator('#overlay-title').textContent(),'Cryo Drift');assert.match(await page.locator('#mission-intel').textContent(),/1 TIME HEART/);
+            // Exercise a real on-screen time heart in expert sector 15 while offline; a near-dock detour keeps the control check deterministic.
+            await click(page.locator('[data-mission="14"]'));assert.equal(await page.locator('#overlay-title').textContent(),'Runaway Signals');assert.match(await page.locator('#mission-intel').textContent(),/1 TIME HEART/);
             await click(page.getByRole('button',{name:/Launch mission/}));await page.locator('#overlay').waitFor({state:'hidden'});
-            await holdAt(page,[880,465],()=>page.waitForFunction(()=>document.getElementById('time-bonus').textContent.includes('+5s'),{},{timeout:12000}),touch);
+            await holdAt(page,[200,265],()=>page.waitForFunction(()=>document.getElementById('time-bonus').textContent.includes('+5s'),{},{timeout:12000}),touch);
             assert.equal(await page.locator('#time-bar').evaluate(el=>el.max),35);
             assert.match(await page.locator('#time-bonus').textContent(),/\+5s.*1\/1/);
             assert.ok(Number(await page.locator('#time').textContent())>22);
