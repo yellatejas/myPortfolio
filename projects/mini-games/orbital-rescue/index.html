@@ -7,15 +7,15 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Orbital Rescue: Signal Lost | Mini Games</title>
   <link rel="icon" href="thumbnail.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="game.css">
-  <script defer src="logic.js"></script>
-  <script defer src="game.js"></script>
+  <link rel="stylesheet" href="game.css?v=20-sectors-1">
+  <script defer src="logic.js?v=20-sectors-1"></script>
+  <script defer src="game.js?v=20-sectors-1"></script>
 </head>
 <body>
 <main class="shell">
   <header class="topbar">
     <a class="back" href="../index.html">← Mini Games</a>
-    <div class="eyebrow"><span class="live-dot"></span> DEEP SPACE RESCUE // 12 SECTORS</div>
+    <div class="eyebrow"><span class="live-dot"></span> DEEP SPACE RESCUE // 20 SECTORS</div>
     <button id="sound" class="plain" type="button" aria-pressed="false">Sound off</button>
     <button id="help" class="plain" type="button">Flight manual <span aria-hidden="true">?</span></button>
   </header>
@@ -42,7 +42,7 @@
         <div class="scene-bottom"><span id="guidance">OBJECTIVE: ESCAPE POD</span><span id="distance">0 m</span></div>
         <div class="overlay" id="overlay">
           <div class="overlay-content">
-            <span class="mission-badge" id="overlay-tag">SECTOR 01 / 12</span>
+            <span class="mission-badge" id="overlay-tag">SECTOR 01 / 20</span>
             <h2 id="overlay-title">First Light</h2>
             <p id="overlay-copy">Recover two escape pods before the 30-second signal expires. Drift through a scattered lunar debris field.</p>
             <p class="mission-intel" id="mission-intel">30 SEC · 7 DEBRIS · 1 GRAVITY WELL</p><p class="tip" id="overlay-tip">Approach a pod slowly. Space brakes; holding a direction accelerates.</p>
@@ -72,8 +72,8 @@
       </div>
     </section>
     <aside class="command" aria-label="Mission command">
-      <div class="command-heading"><div><span class="kicker">MISSION CONTROL</span><h2>Choose your sector</h2></div><span class="index" id="mission-index">01/12</span></div>
-      <div class="mission-list" id="missions"></div>
+      <div class="command-heading"><div><span class="kicker">MISSION CONTROL</span><h2>Choose your sector</h2></div><span class="index" id="mission-index">01/20</span></div>
+      <div class="campaign-track"><span id="campaign-medals">0 / 20 sectors cleared</span><progress id="campaign-progress" max="20" value="0" aria-label="Campaign sectors cleared"></progress></div><div class="mission-list" id="missions"></div>
       <div class="divider"></div>
       <div class="command-heading"><div><span class="kicker">HANGAR</span><h2>Select your ship</h2></div></div>
       <div class="ship-grid" id="ships"></div>
@@ -86,12 +86,12 @@
       <div class="legend"><span><i class="pod"></i> Distress pod</span><span><i class="cell"></i> Supply cell</span><span><i class="station"></i> Dock</span><span><i class="hazard"></i> Debris / planet</span><span><i class="heat-zone"></i> Heat field</span></div>
     </aside>
   </div>
-  <section class="bottom"><div><h2>Fly smarter, not harder.</h2><p>Momentum carries your ship after you release the controls. Gravity curves your path. Slow down before a rescue and dock at low speed. Every sector gives you 30 seconds. Avoid pulsing orange heat zones, watch fuel and reactor temperature, use supply cells and boost only when it counts.</p></div><div class="footer-badge"><span>12</span><small>MISSIONS</small><span>3</span><small>SHIPS</small><span>3</span><small>DIFFICULTIES</small></div></section>
+  <section class="bottom"><div><h2>Fly smarter, not harder.</h2><p>Momentum carries your ship after you release the controls. Gravity curves your path. Slow down before a rescue and dock at low speed. Every sector gives you 30 seconds. Avoid pulsing orange heat zones, watch fuel and reactor temperature, use supply cells and boost only when it counts.</p></div><div class="footer-badge"><span>20</span><small>MISSIONS</small><span>3</span><small>SHIPS</small><span>3</span><small>DIFFICULTIES</small></div></section>
   <footer>Original procedural art and simulation · No external services · No accounts, tracking or stored personal data</footer>
 </main>
 <dialog id="manual" aria-labelledby="manual-title">
   <div class="manual-inner"><p class="kicker">PILOT BRIEFING</p><h2 id="manual-title">Flight manual</h2>
-  <ul><li><strong>Thrust:</strong> arrows / WASD, hold direction buttons, or drag on the starfield.</li><li><strong>Brake:</strong> space or Brake reduces velocity; boost uses Shift or Boost and produces heat.</li><li><strong>Rescue:</strong> reach the green signal at low speed. After all pods, fly to the blue docking ring and slow down.</li><li><strong>Hazards:</strong> planets attract your ship; moving rocks damage your hull on contact. Orange heat zones pulse with solar flares. Overheating locks boost and can damage your hull until you escape and cool down. Yellow cells restore fuel. Turn on sound using the Sound control if you want audio feedback.</li><li><strong>Countdown:</strong> all sectors and all difficulty settings give you exactly 30 seconds. Resume preserves the remaining time. The timer flashes red at ten seconds.</li><li><strong>Score:</strong> earn points for saving crew, remaining time, fuel and hull. Gold needs par time and healthy hull. Ace earns more points.</li><li><strong>Pause:</strong> P or Pause. Progress and medals last for this session only. Try each ship and difficulty.</li></ul>
+  <ul><li><strong>Thrust:</strong> arrows / WASD, hold direction buttons, or drag on the starfield.</li><li><strong>Brake:</strong> space or Brake reduces velocity; boost uses Shift or Boost and produces heat.</li><li><strong>Rescue:</strong> reach the green signal at low speed. After all pods, fly to the blue docking ring and slow down.</li><li><strong>Hazards:</strong> planets attract your ship; moving rocks damage your hull on contact. Orange heat zones pulse with solar flares; in expert sectors they can drift. Moving pods have green drift tracks; approach at a safe relative speed. Overheating locks boost and can damage your hull until you escape and cool down. Yellow cells restore fuel. Turn on sound using the Sound control if you want audio feedback.</li><li><strong>Countdown:</strong> all sectors and all difficulty settings give you exactly 30 seconds. Resume preserves the remaining time. The timer flashes red at ten seconds.</li><li><strong>Score:</strong> earn points for saving crew, remaining time, fuel and hull. Gold needs par time and healthy hull. Ace earns more points.</li><li><strong>Pause:</strong> P or Pause. Progress and medals last for this session only. Try each ship and difficulty.</li></ul>
   <button type="button" id="close-help" class="primary">Ready to fly</button></div>
 </dialog>
 </body>

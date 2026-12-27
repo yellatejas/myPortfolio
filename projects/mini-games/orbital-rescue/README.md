@@ -1,13 +1,13 @@
 # Orbital Rescue: Signal Lost
 
-An original real-time arcade rescue adventure that introduces momentum, gravity, braking, resource management and risk/reward. Recover stranded crew and dock safely through twelve handcrafted sectors, three spacecraft and three difficulty settings. Each flight has a hard 30-second countdown. Replay for higher session medals and scores.
+An original real-time arcade rescue adventure that introduces momentum, gravity, braking, resource management and risk/reward. Recover stranded crew and dock safely through twenty handcrafted sectors, three spacecraft and three difficulty settings. Each flight has a hard 30-second countdown. Replay for higher session medals and scores.
 
 - **Steer:** WASD, arrows, on-screen direction buttons, or hold/drag in the starfield.
 - **Brake:** Space or Brake. Pods require slow approach and the docking ring requires lower speed. **Boost:** Shift or Boost; it consumes fuel and raises reactor heat.
-- Avoid 7–29 moving asteroid fragments per sector, multiple strong gravity wells, and pulsing thermal zones. Overheat disables boost and extreme heat damages the hull. Watch gravity, the predicted coast path, fuel, hull integrity, and rescue timer. Recover supply cells or make a slow refueling stop at the station.
+- Avoid 7–45 moving asteroid fragments per sector, multiple strong gravity wells, and pulsing thermal zones. Expert sectors add drifting rescue pods, faster debris and moving thermal fields. Overheat disables boost and extreme heat damages the hull. Watch gravity, the predicted coast path, fuel, hull integrity, and rescue timer. Recover supply cells or make a slow refueling stop at the station.
 - The game uses original SVG and procedurally rendered Canvas; the portfolio tile is original generated artwork served locally; optional sound effects are synthesized on-device only after toggling Sound. No music, third-party assets, network calls, accounts, tracking or persistent storage.
 - Desktop and touch controls, reduced-motion preference, pause on hidden tab, and session-only achievements.
 
 ## Test
 
-From the repository root, run `node --test projects/mini-games/orbital-rescue/logic.test.cjs`. The tests verify twelve complete simulation flights, all 108 configurations, physics, resource bounds, heat, collision handling, collection, failure, scoring, exact countdown expiry and thermal hazards. GitHub Actions also runs full portfolio checks and Chromium/WebKit browser checks; do not merge until all review gates are met.
+From the repository root, run `node --test projects/mini-games/orbital-rescue/logic.test.cjs`. The tests verify twenty complete simulation flights, all 180 configurations, physics, resource bounds, heat, collision handling, collection, failure, scoring, exact countdown expiry and thermal hazards. GitHub Actions also runs full portfolio checks and Chromium/WebKit browser checks; do not merge until all review gates are met.
