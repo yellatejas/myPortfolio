@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#fcfaf4">
   <title>Tejas | Browser games and projects</title>
   <link rel="icon" href="assets/avatar.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="home.css?v=prism-break-2">
-  <script defer src="home.js"></script>
+  <link rel="stylesheet" href="home.css?v=shelf-motion-1">
+  <script defer src="home.js?v=shelf-motion-1"></script>
 </head>
 <body id="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -100,6 +100,7 @@
         </div>
         <div class="tools">
           <a class="plain all" href="projects/mini-games/index.html">All 15 games<svg class="ico" aria-hidden="true"><use href="#jump"/></svg></a>
+          <button class="auto-scroll" id="shelf-motion" type="button" aria-controls="shelf" aria-label="Pause automatic game scrolling" hidden><span class="motion-icon" aria-hidden="true">Ⅱ</span><span class="motion-label">Pause</span></button>
           <div class="stepper" role="group" aria-label="Browse games">
             <button type="button" data-dir="-1" aria-label="Previous games" aria-controls="shelf" disabled><svg class="ico"><use href="#arrow"/></svg></button>
             <button type="button" data-dir="1" aria-label="Next games" aria-controls="shelf"><svg class="ico"><use href="#arrow"/></svg></button>

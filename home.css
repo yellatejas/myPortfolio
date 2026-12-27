@@ -328,3 +328,10 @@ footer .plain .ico{transform:rotate(-90deg)}
 .orbit-rescue{background-image:url("projects/mini-games/orbital-rescue/cover.webp");background-position:center;background-size:cover;background-color:#101a3a}
 
 .prism-break{background-image:url("projects/mini-games/prism-break/cover.webp");background-position:center;background-size:cover;background-color:#21194a}
+
+/* A slow, user-controlled game shelf. Keep automatic pixels free of snap jumps. */
+.auto-scroll{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;min-height:38px;padding:7px 9px;border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:680 13px/1.1 var(--title);white-space:nowrap}
+.auto-scroll[hidden]{display:none}.auto-scroll:hover{background:var(--sun)}.auto-scroll:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.auto-scroll .motion-icon{font-size:15px;line-height:1}
+#shelf[data-motion-ready]{scroll-snap-type:none;scroll-behavior:auto}
+#shelf [data-scroll-copy] a{cursor:pointer}
+@media(max-width:650px){.tools{gap:7px}.auto-scroll{min-height:31px;padding:5px 7px;font-size:11px;gap:4px}.auto-scroll .motion-icon{font-size:12px}}

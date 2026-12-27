@@ -1,0 +1,41 @@
+name: Homepage shelf browser checks
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'home.css'
+      - 'home.js'
+      - '_checks/home-shelf-browser.cjs'
+      - '.github/workflows/home-shelf-browser.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Install and audit pinned test-only browser tooling
+        run: |
+          mkdir -p "$RUNNER_TEMP/shelf-qa"
+          cd "$RUNNER_TEMP/shelf-qa"
+          npm init -y
+          npm install --save-exact --ignore-scripts --no-audit --no-fund playwright@1.62.1
+          npm audit --audit-level=high
+          ./node_modules/.bin/playwright install --with-deps chromium webkit
+      - name: Verify slow scrolling and game links
+        run: QA_SCREENSHOTS="$RUNNER_TEMP/shelf-screenshots" NODE_PATH="$RUNNER_TEMP/shelf-qa/node_modules" node _checks/home-shelf-browser.cjs
+      - name: Save screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: homepage-shelf-screenshots
+          path: ${{ runner.temp }}/shelf-screenshots
+          if-no-files-found: ignore
+          retention-days: 7

@@ -48,3 +48,35 @@ for(const mode of ['rush','survival'])test(mode+' supports a full sixty-second c
  assert.equal(s.status,'won');assert.equal(s.timeElapsed,60);assert(s.score>0&&s.hearts>0);
  if(mode==='survival')assert(s.hazardCount>=15);else assert(s.waves>=1);
 });
+
+test('seven silhouettes are seeded, convex and varied across all authored layouts',()=>{
+ const names=new Set();for(let i=0;i<G.STAGES.length;i++){
+  const layout=G.bricksFor(i);assert.deepEqual(layout,G.bricksFor(i));assert(new Set(layout.map(b=>b.shape)).size>=5);
+  for(const br of layout){names.add(br.shape);const g=G.geometry(br);if(g.r){assert.equal(g.r,br.h/2);continue;}
+   const v=g.vertices;assert(v.length>=3);for(let j=0;j<v.length;j++){const a=v[j],b=v[(j+1)%v.length],c=v[(j+2)%v.length];assert((b.x-a.x)*(c.y-b.y)-(b.y-a.y)*(c.x-b.x)>0);assert(a.x>=br.x&&a.x<=br.x+br.w&&a.y>=br.y&&a.y<=br.y+br.h);}
+  }
+ }assert.equal(names.size,7);
+});
+test('swept circular geometry ignores empty bounding corners and catches high-speed disk crossing',()=>{
+ const br={x:100,y:100,w:72,h:40,shape:'circle'};
+ assert.equal(G.sweepContact(br,102,91,102,149),null);
+ const hit=G.sweepContact(br,136,40,136,220);assert(hit);assert(Math.abs(hit.t-52/180)<1e-8);assert.equal(hit.ny,-1);assert.equal(hit.nx,0);
+ const side=G.sweepContact(br,170,75,145,120);assert(side&&side.nx>0&&side.ny<0);
+});
+test('triangular, diamond and irregular crystal edges give angled normals, not bounding-box normals',()=>{
+ const br={x:100,y:100,w:72,h:40,shape:'triangle'};
+ const throughEmptyCorner=G.sweepContact(br,102,70,102,102);assert.equal(throughEmptyCorner,null);
+ const hit=G.sweepContact(br,112,70,112,155);assert(hit&&hit.nx<-.6&&hit.ny<-.5);
+ for(const shape of ['diamond','hex','shard','prism','inverted']){
+  const r={...br,shape},g=G.geometry(r),h=G.sweepContact(r,136,60,136,180);
+  assert(h&&h.t>0&&h.t<1&&Math.abs(Math.hypot(h.nx,h.ny)-1)<1e-8);
+  assert(G.sweepContact(r,136,120,136,121)?.depth>0);
+ }
+});
+test('real physics deflects a ball from a triangular face and preserves bounded speed',()=>{
+ const s=G.make(0);G.launch(s);const br={id:99,shape:'triangle',x:340,y:180,w:72,h:40,kind:'a',alive:true,hp:2,solid:true};
+ s.bricks=[br];const b=s.balls[0];Object.assign(b,{x:352,y:201-15,vx:0,vy:300});
+ for(let i=0;i<25&&br.hp===2;i++)G.step(s,1/120);
+ assert.equal(br.hp,1);assert(b.vx<0&&b.vy>=-300&&Math.abs(Math.hypot(b.vx,b.vy)-300)<1e-6);
+ for(let i=0;i<8;i++)G.step(s,1/120);assert.equal(br.hp,1);
+});
