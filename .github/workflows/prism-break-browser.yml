@@ -1,0 +1,44 @@
+name: Prism Break browser checks
+on:
+  pull_request:
+    paths:
+      - 'projects/mini-games/prism-break/**'
+      - 'projects/mini-games/index.html'
+      - 'index.html'
+      - 'home.css'
+      - 'privacy.html'
+      - 'privacy.js'
+      - '_checks/prism-break-browser.cjs'
+      - '.github/workflows/prism-break-browser.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Install and audit pinned test-only Playwright
+        run: |
+          mkdir -p "$RUNNER_TEMP/prism-qa"
+          cd "$RUNNER_TEMP/prism-qa"
+          npm init -y
+          npm install --save-exact --ignore-scripts --no-audit --no-fund playwright@1.62.1
+          npm audit --audit-level=high
+          ./node_modules/.bin/playwright install --with-deps chromium webkit
+      - name: Validate tutorial and offline gameplay
+        run: QA_SCREENSHOTS="$RUNNER_TEMP/prism-screenshots" NODE_PATH="$RUNNER_TEMP/prism-qa/node_modules" node _checks/prism-break-browser.cjs
+      - name: Save game-only screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: prism-break-screenshots
+          path: ${{ runner.temp }}/prism-screenshots
+          if-no-files-found: ignore
+          retention-days: 7
