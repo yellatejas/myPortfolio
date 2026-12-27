@@ -20,3 +20,5 @@ button,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.38;cur
 @media(max-width:780px){.mission-list{max-height:unset;overflow:visible}.clock-hud{padding:5px 5px 6px}.clock-hud span{font-size:.51rem}.clock-hud small{display:none}.clock-hud b{font-size:clamp(1.35rem,4.6vw,2rem)}.hud{grid-template-columns:1.2fr 1fr 1fr 1fr .88fr}.scene-top #field{font-size:.44rem}}
 @media(max-width:430px){.hud{gap:4px;padding:8px 6px}.clock-hud span{font-size:.48rem;letter-spacing:0}.clock-hud b{font-size:1.33rem}.mission-intel{font-size:.51rem!important;padding:3px 5px}.overlay .tip{margin:4px auto 6px}}
 @media(prefers-reduced-motion:no-preference){.clock-hud.urgent b{animation:urgentglow .9s ease-in-out infinite alternate}@keyframes urgentglow{from{opacity:1}to{opacity:.74}}}
+
+.campaign-track{display:grid;grid-template-columns:1fr;gap:3px;margin:2px 0 11px;color:var(--muted);font-size:.68rem;font-weight:750;letter-spacing:.035em}.campaign-track progress{height:5px;margin-top:0}.mission.expert-sector .num{color:#ffb68b}.mission.expert-sector .title{color:#ffcfb4}.mission.expert-sector[aria-pressed=true]{border-color:#ffb68b;background:#3b303c}
