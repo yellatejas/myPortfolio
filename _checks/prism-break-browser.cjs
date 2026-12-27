@@ -1,0 +1,72 @@
+'use strict';
+// QA only: serves repository files over loopback, no deployment or external gameplay requests.
+const assert=require('node:assert/strict'),{chromium,webkit}=require('playwright'),{createServer}=require('node:http'),{readFile,lstat,mkdir}=require('node:fs/promises'),{execFileSync}=require('node:child_process'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),base='/myPortfolio/',game=base+'projects/mini-games/prism-break/',tracked=new Set(execFileSync('git',['ls-files','--cached','--others','--exclude-standard','-z'],{cwd:root,encoding:'utf8'}).split('\0').filter(Boolean));
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.ico':'image/x-icon'};
+const server=createServer(async(req,res)=>{try{const u=new URL(req.url,'http://localhost');if(req.method!=='GET'||!u.pathname.startsWith(base))return res.writeHead(404).end();let f=decodeURIComponent(u.pathname.slice(base.length));if(!f||f.endsWith('/'))f+='index.html';if(!tracked.has(f)||f.startsWith('.')||!mime[path.extname(f)])return res.writeHead(404).end();const full=path.join(root,f);if(!(await lstat(full)).isFile())return res.writeHead(404).end();res.writeHead(200,{'Content-Type':mime[path.extname(f)],'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(await readFile(full));}catch{res.writeHead(404).end();}});
+const accepted=new Set(['index.html','game.css','logic.js','game.js','cover.webp','icon.svg'].map(x=>game+x));
+const shots=process.env.QA_SCREENSHOTS;
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
+ if(shots)await mkdir(shots,{recursive:true});
+ try{for(const [engine,launcher] of [['Chromium',chromium],['WebKit',webkit]]){
+  const browser=await launcher.launch({headless:true});
+  try{for(const viewport of [{width:1365,height:900},{width:375,height:812}]){
+   const mobile=viewport.width<500,context=await browser.newContext({viewport,hasTouch:mobile,reducedMotion:'reduce',serviceWorkers:'block'}),errors=[],violations=[],failed=[],requests=[];let gameOnly=false;
+   try{
+    await context.route('**/*',r=>{const u=new URL(r.request().url());if(u.origin!==origin||gameOnly&&!accepted.has(u.pathname)){if(gameOnly)violations.push(u.href);return r.abort();}return r.continue();});
+    const p=await context.newPage(),id=n=>p.locator('#'+n),click=loc=>mobile?loc.tap():loc.click(),tx=async(n,v)=>assert.equal(await id(n).textContent(),v),wait=async(n,v)=>p.waitForFunction(([n,v])=>document.getElementById(n).textContent===v,[n,v],{timeout:15000});
+    await p.goto(origin+base+'index.html');assert.equal(await p.locator('#shelf a').first().getAttribute('href'),'projects/mini-games/prism-break/index.html');assert.equal(await p.locator('#shelf a').count(),15);assert.match(await p.locator('a.plain.all').textContent(),/All 15 games/);assert.match(await p.locator('#shelf a').first().locator('.cover').evaluate(e=>getComputedStyle(e).backgroundImage),/prism-break\/cover\.webp/);
+    await p.goto(origin+base+'projects/mini-games/index.html');assert.equal(await p.locator('.project-card').first().getAttribute('href'),'prism-break/index.html');assert.equal(await p.locator('.project-card').count(),15);assert.equal(await p.locator('.project-card').first().getAttribute('data-category'),'action');
+    await p.locator('#search').fill('prism break');await p.waitForFunction(()=>[...document.querySelectorAll('.project-card')].filter(e=>!e.hidden).length===1);assert.equal(await p.locator('.project-card:visible').first().getAttribute('href'),'prism-break/index.html');
+    gameOnly=true;p.on('request',r=>{const u=new URL(r.url());requests.push(u.href);if(u.origin!==origin||!accepted.has(u.pathname))violations.push(u.href);});p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});p.on('requestfailed',r=>failed.push([r.url(),r.failure()?.errorText]));p.on('websocket',w=>violations.push(w.url()));
+    const started=Date.now();const res=await p.goto(origin+game+'index.html');assert.equal(res.status(),200);await p.locator('[data-stage="14"]').waitFor();try{await p.waitForFunction(()=>document.getElementById('board')?.getContext('2d')?.getImageData(10,10,1,1).data[3]===255,null,{timeout:6000,polling:50});}catch(e){console.error('Canvas readiness diagnostics',engine,viewport.width,{errors,failed,violations,visibility:await p.evaluate(()=>document.visibilityState)});throw e;}assert(Date.now()-started<6000,'Initial stage controls and rendered canvas readiness');assert.equal(await p.locator('[data-stage]').count(),15);
+    assert.match(await p.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content'),/connect-src 'none'/);assert.equal(await id('board').evaluate(c=>c.getContext('2d').getImageData(10,10,1,1).data[3]),255);
+    assert(await id('tutorial').isVisible());await click(id('help'));assert(await id('help-dialog').evaluate(e=>e.open));await click(id('help-close'));
+    if(shots&&engine==='Chromium')await p.screenshot({path:path.join(shots,mobile?'mobile-entry.png':'desktop-entry.png'),fullPage:true});
+    await p.waitForLoadState('networkidle');await context.setOffline(true);const preload=requests.length;
+    // Practice uses actual pointer/keyboard movement, real ball collision and falling bonus.
+    await click(id('tutorial'));await tx('coach-step','TUTORIAL 1 / 4');
+    if(mobile){await id('board').scrollIntoViewIfNeeded();const box=await id('board').boundingBox();await p.touchscreen.tap(box.x+box.width*.18,box.y+box.height*.8);}
+    else{await p.keyboard.down('ArrowLeft');await wait('coach-step','TUTORIAL 2 / 4');await p.keyboard.up('ArrowLeft');}
+    await wait('coach-step','TUTORIAL 2 / 4');assert(await id('launch').isEnabled());
+    if(shots&&engine==='Chromium')await p.screenshot({path:path.join(shots,mobile?'mobile-tutorial.png':'desktop-tutorial.png'),fullPage:true});
+    await click(id('launch'));await wait('coach-step','TUTORIAL 3 / 4');await wait('coach-step','TUTORIAL 4 / 4');
+    await id('board').scrollIntoViewIfNeeded();{const box=await id('board').boundingBox();/* Stage 1 touch is on the left; WebKit may dispatch a compatibility mouse event after the pointer event, leaving the lesson-2 paddle left instead of centered. Dodge to the far right, away from either starting position. */if(mobile)await id('board').tap({position:{x:Math.floor(box.width*.90),y:Math.floor(box.height*.8)}});else await p.mouse.move(box.x+box.width*.90,box.y+box.height*.8);}
+    try{await wait('overlay-tag','TUTORIAL COMPLETE');}catch(e){console.error('Tutorial dodge diagnostics',engine,viewport.width,{coach:await id('coach-step').textContent(),toast:await id('toast').textContent(),errors});if(shots)await p.screenshot({path:path.join(shots,engine+'-'+viewport.width+'-dodge-failure.png'),fullPage:true});throw e;}await tx('campaign','00 / 15');assert.equal(await p.evaluate(()=>localStorage.getItem('prism-break.v1')),null);
+    assert(await p.evaluate(w=>document.documentElement.scrollWidth<=w,viewport.width),'Tutorial fits screen');
+    await click(id('overlay-secondary'));await tx('coach-step','TUTORIAL 1 / 4');await click(id('exit-tutorial'));await tx('overlay-title','Ready to break?');
+    await click(id('start'));await p.waitForFunction(()=>Number(document.getElementById('score').textContent)>0,null,{timeout:15000});assert(Number(await id('remaining').textContent())<17);
+    if(shots&&engine==='Chromium')await p.screenshot({path:path.join(shots,mobile?'mobile-play.png':'desktop-play.png'),fullPage:true});
+    await click(id('pause'));await tx('overlay-tag','PAUSED');const score=await id('score').textContent();await p.waitForTimeout(350);await tx('score',score);await click(id('overlay-action'));
+    await click(id('help'));assert(await id('help-dialog').evaluate(e=>e.open));await click(id('help-close'));await tx('overlay-tag','PAUSED');
+    // Select every stage, including the expert board, without writing practice records.
+    for(let i=0;i<15;i++){await click(p.locator('[data-stage="'+i+'"]'));assert(await id('overlay').isVisible());}
+    await click(id('start'));if(shots&&engine==='Chromium')await p.screenshot({path:path.join(shots,mobile?'mobile-expert.png':'desktop-expert.png'),fullPage:true});
+    // Distinct challenge objectives. Countdown runs only during active play; fullscreen preserves state.
+    await click(p.locator('[data-mode="rush"]'));await tx('overlay-tag','REACTOR RUSH');assert(await id('timer-panel').isVisible());await tx('timer','60.0');
+    await click(id('start'));await p.waitForFunction(()=>Number(document.getElementById('timer').textContent)<59.5,null,{timeout:15000});
+    await click(id('pause'));const time=await id('timer').textContent(),points=await id('score').textContent();
+    await click(id('fullscreen'));await p.waitForFunction(()=>document.body.classList.contains('expanded'));assert.equal(await id('fullscreen').getAttribute('aria-pressed'),'true');await tx('timer',time);await tx('score',points);assert(await p.evaluate(()=>document.querySelector('.controls').getBoundingClientRect().bottom<=innerHeight+8),'Fullscreen controls fit viewport');
+    if(shots&&engine==='Chromium')await p.screenshot({path:path.join(shots,mobile?'mobile-fullscreen.png':'desktop-fullscreen.png')});
+    await click(id('fullscreen'));await p.waitForFunction(()=>!document.body.classList.contains('expanded'));assert.equal(await id('fullscreen').getAttribute('aria-pressed'),'false');await tx('timer',time);await tx('score',points);
+    await p.evaluate(()=>{Object.defineProperty(document.documentElement,'requestFullscreen',{configurable:true,value:undefined});Object.defineProperty(document.documentElement,'webkitRequestFullscreen',{configurable:true,value:undefined});});
+    await click(id('fullscreen'));await p.waitForFunction(()=>document.body.classList.contains('expanded'));assert.equal(await p.evaluate(()=>!!document.fullscreenElement),false);await p.keyboard.press('Escape');await p.waitForFunction(()=>!document.body.classList.contains('expanded'));await tx('timer',time);
+    await p.evaluate(()=>{delete document.documentElement.requestFullscreen;delete document.documentElement.webkitRequestFullscreen;});
+    await click(p.locator('[data-mode="survival"]'));await tx('overlay-tag','BOMB RUN');await tx('timer','60.0');await click(id('start'));
+    await p.waitForFunction(()=>document.getElementById('toast').textContent.includes('RED BOMB'),null,{timeout:15000});
+    if(shots&&engine==='Chromium')await p.screenshot({path:path.join(shots,mobile?'mobile-bomb-run.png':'desktop-bomb-run.png'),fullPage:true});
+    await click(id('board-help'));assert(await id('help-dialog').evaluate(d=>d.open));await click(id('help-close'));await tx('overlay-tag','PAUSED');
+    assert(await p.evaluate(w=>document.documentElement.scrollWidth<=w,viewport.width),'Game fits actual viewport');
+    assert.equal(requests.length,preload,'No runtime requests after offline preload');assert.deepEqual(violations,[]);assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);
+    // Actual deletion only touches this game; no real user data.
+    const record={v:1,levels:Array(15).fill(null)};record.levels[0]={score:1000,stars:3};
+    await p.evaluate(r=>{localStorage.setItem('prism-break.v1',JSON.stringify(r));localStorage.setItem('qa-other-game','keep');},record);
+    await context.setOffline(false);gameOnly=false;await p.reload({waitUntil:'domcontentloaded'});await wait('campaign','01 / 15');
+    p.once('dialog',d=>d.accept());await click(id('reset-saves'));await tx('campaign','00 / 15');assert.equal(await p.evaluate(()=>localStorage.getItem('qa-other-game')),'keep');
+    await p.evaluate(r=>localStorage.setItem('prism-break.v1',JSON.stringify(r)),record);await p.goto(origin+base+'privacy.html');await p.locator('#saved-game').selectOption('Prism Break');p.once('dialog',d=>d.accept());await click(p.locator('#reset'));assert.match(await p.locator('#reset-status').textContent(),/No saved data remains/);assert.equal(await p.evaluate(()=>localStorage.getItem('prism-break.v1')),null);assert.equal(await p.evaluate(()=>localStorage.getItem('qa-other-game')),'keep');
+    console.log('PASS',engine,viewport.width+'px: catalogue, 15 stages, four-step tutorial including bomb dodge, actual gameplay, Reactor Rush/Bomb Run, countdown, native/expanded fullscreen, pause/score preservation, offline security, record/delete');
+   }finally{await context.close();}
+  }}finally{await browser.close();}
+ }}finally{server.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});
