@@ -324,3 +324,5 @@ footer .plain .ico{transform:rotate(-90deg)}
   :root{scroll-behavior:auto}
   *,*::before,*::after{transition:none !important}
 }
+
+.courier{background-image:url("projects/mini-games/grid-courier/thumbnail.svg");background-position:center}
