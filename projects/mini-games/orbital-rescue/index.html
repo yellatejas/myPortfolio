@@ -7,9 +7,9 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Orbital Rescue: Signal Lost | Mini Games</title>
   <link rel="icon" href="thumbnail.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="game.css?v=20-sectors-1">
-  <script defer src="logic.js?v=20-sectors-1"></script>
-  <script defer src="game.js?v=20-sectors-1"></script>
+  <link rel="stylesheet" href="game.css?v=time-hearts-1">
+  <script defer src="logic.js?v=time-hearts-1"></script>
+  <script defer src="game.js?v=time-hearts-1"></script>
 </head>
 <body>
 <main class="shell">
@@ -30,7 +30,7 @@
   <div class="layout">
     <section class="flight-panel" aria-label="Flight simulator">
       <div class="hud" aria-label="Live flight instruments">
-        <div class="hud-cell clock-hud" id="clock-hud"><span>COUNTDOWN <small>SEC</small></span><b id="time">30.0</b><progress id="time-bar" max="30" value="30" aria-label="Seconds remaining"></progress></div>
+        <div class="hud-cell clock-hud" id="clock-hud"><span>COUNTDOWN <small>SEC</small></span><b id="time">30.0</b><progress id="time-bar" max="30" value="30" aria-label="Seconds remaining"></progress><small id="time-bonus" class="time-bonus" hidden>♥ +0s</small></div>
         <div class="hud-cell"><span>FUEL <b id="fuel">--</b></span><progress id="fuel-bar" max="100" value="100" aria-label="Fuel"></progress></div>
         <div class="hud-cell"><span>HULL <b id="hull">--</b></span><progress id="hull-bar" max="100" value="100" aria-label="Hull integrity"></progress></div>
         <div class="hud-cell"><span>HEAT <b id="heat">0%</b></span><progress id="heat-bar" max="100" value="0" aria-label="Reactor heat"></progress></div>
@@ -83,15 +83,15 @@
       </label>
       <p id="mode-desc" class="mode-desc">Standard mission conditions</p>
       <div class="divider"></div>
-      <div class="legend"><span><i class="pod"></i> Distress pod</span><span><i class="cell"></i> Supply cell</span><span><i class="station"></i> Dock</span><span><i class="hazard"></i> Debris / planet</span><span><i class="heat-zone"></i> Heat field</span></div>
+      <div class="legend"><span><i class="pod"></i> Distress pod</span><span><i class="cell"></i> Supply cell</span><span><i class="station"></i> Dock</span><span><i class="hazard"></i> Debris / planet</span><span><i class="heat-zone"></i> Heat field</span><span><i class="time-heart"></i> Time heart +5s</span></div>
     </aside>
   </div>
-  <section class="bottom"><div><h2>Fly smarter, not harder.</h2><p>Momentum carries your ship after you release the controls. Gravity curves your path. Slow down before a rescue and dock at low speed. Every sector gives you 30 seconds. Avoid pulsing orange heat zones, watch fuel and reactor temperature, use supply cells and boost only when it counts.</p></div><div class="footer-badge"><span>20</span><small>MISSIONS</small><span>3</span><small>SHIPS</small><span>3</span><small>DIFFICULTIES</small></div></section>
+  <section class="bottom"><div><h2>Fly smarter, not harder.</h2><p>Momentum carries your ship after you release the controls. Gravity curves your path. Slow down before a rescue and dock at low speed. Every sector starts with 30 seconds. Advanced sectors contain optional pink time hearts worth five extra seconds each. Avoid pulsing orange heat zones, watch fuel and reactor temperature, use supply cells and boost only when it counts.</p></div><div class="footer-badge"><span>20</span><small>MISSIONS</small><span>3</span><small>SHIPS</small><span>3</span><small>DIFFICULTIES</small></div></section>
   <footer>Original procedural art and simulation · No external services · No accounts, tracking or stored personal data</footer>
 </main>
 <dialog id="manual" aria-labelledby="manual-title">
   <div class="manual-inner"><p class="kicker">PILOT BRIEFING</p><h2 id="manual-title">Flight manual</h2>
-  <ul><li><strong>Thrust:</strong> arrows / WASD, hold direction buttons, or drag on the starfield.</li><li><strong>Brake:</strong> space or Brake reduces velocity; boost uses Shift or Boost and produces heat.</li><li><strong>Rescue:</strong> reach the green signal at low speed. After all pods, fly to the blue docking ring and slow down.</li><li><strong>Hazards:</strong> planets attract your ship; moving rocks damage your hull on contact. Orange heat zones pulse with solar flares; in expert sectors they can drift. Moving pods have green drift tracks; approach at a safe relative speed. Overheating locks boost and can damage your hull until you escape and cool down. Yellow cells restore fuel. Turn on sound using the Sound control if you want audio feedback.</li><li><strong>Countdown:</strong> all sectors and all difficulty settings give you exactly 30 seconds. Resume preserves the remaining time. The timer flashes red at ten seconds.</li><li><strong>Score:</strong> earn points for saving crew, remaining time, fuel and hull. Gold needs par time and healthy hull. Ace earns more points.</li><li><strong>Pause:</strong> P or Pause. Progress and medals last for this session only. Try each ship and difficulty.</li></ul>
+  <ul><li><strong>Thrust:</strong> arrows / WASD, hold direction buttons, or drag on the starfield.</li><li><strong>Brake:</strong> space or Brake reduces velocity; boost uses Shift or Boost and produces heat.</li><li><strong>Rescue:</strong> reach the green signal at low speed. After all pods, fly to the blue docking ring and slow down.</li><li><strong>Hazards:</strong> planets attract your ship; moving rocks damage your hull on contact. Orange heat zones pulse with solar flares; in expert sectors they can drift. Moving pods have green drift tracks; approach at a safe relative speed. Overheating locks boost and can damage your hull until you escape and cool down. Yellow cells restore fuel. Turn on sound using the Sound control if you want audio feedback.</li><li><strong>Countdown:</strong> all sectors and all difficulty settings start with a 30-second countdown. Sectors 13–20 contain one or two pink time hearts; each can be collected once for five extra seconds. Resume preserves the remaining time. The timer flashes red at ten seconds.</li><li><strong>Score:</strong> earn points for saving crew, remaining time, fuel and hull. Gold needs par time and healthy hull. Ace earns more points.</li><li><strong>Pause:</strong> P or Pause. Progress and medals last for this session only. Try each ship and difficulty.</li></ul>
   <button type="button" id="close-help" class="primary">Ready to fly</button></div>
 </dialog>
 </body>

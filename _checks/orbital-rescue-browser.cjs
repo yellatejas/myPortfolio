@@ -67,7 +67,7 @@ async function holdAt(page,target,until,touch) {
             if(screenshots&&engine==='Chromium')await page.screenshot({path:path.join(screenshots,mobile?'mobile-briefing.png':'desktop-briefing.png'),fullPage:true});
             await click(page.getByRole('button',{name:/Flight manual/}));assert.equal(await page.locator('#manual').evaluate(d=>d.open),true);await click(page.getByRole('button',{name:'Ready to fly'}));assert.equal(await page.locator('#manual').evaluate(d=>d.open),false);
             await click(page.locator('[data-mission="4"]'));assert.equal(await page.locator('#overlay-title').textContent(),'Twin Shadows');await click(page.locator('[data-ship="2"]'));await page.locator('#difficulty').selectOption('2');assert.match(await page.locator('#mode-desc').textContent(),/scarce fuel/);assert.equal(await page.locator('#time').textContent(),'30.0');
-            await click(page.locator('[data-mission="19"]'));assert.equal(await page.locator('#overlay-title').textContent(),'Last Transmission');assert.match(await page.locator('#mission-intel').textContent(),/45 DEBRIS.*4 GRAVITY WELLS.*4 HEAT ZONES.*6 DRIFTING PODS/);assert.equal(await page.locator('#time').textContent(),'30.0');
+            await click(page.locator('[data-mission="19"]'));assert.equal(await page.locator('#overlay-title').textContent(),'Last Transmission');assert.match(await page.locator('#mission-intel').textContent(),/45 DEBRIS.*4 GRAVITY WELLS.*4 HEAT ZONES.*6 DRIFTING PODS.*2 TIME HEARTS/);assert.equal(await page.locator('#time').textContent(),'30.0');
             await click(page.locator('[data-mission="0"]'));await click(page.locator('[data-ship="0"]'));await page.locator('#difficulty').selectOption('1');
             await page.waitForLoadState('networkidle');await ctx.setOffline(true);const loaded=requests.length;
             await click(page.getByRole('button',{name:/Launch mission/}));await page.locator('#overlay').waitFor({state:'hidden'});
@@ -89,6 +89,15 @@ async function holdAt(page,target,until,touch) {
             await holdAt(page,[100,270],()=>page.waitForFunction(()=>document.getElementById('overlay-tag').textContent==='MISSION COMPLETE',{},{timeout:13000}),touch);
             assert.match(await page.locator('#overlay-title').textContent(),/Rescue successful/);assert.notEqual(await page.locator('#points').textContent(),'0');assert.equal(await page.locator('#next').isVisible(),true);assert.equal(await page.locator('#campaign-medals').textContent(),'1 / 20 sectors cleared');
             await click(page.getByRole('button',{name:/Next sector/}));assert.equal(await page.locator('#overlay-title').textContent(),'Debris Drift');
+            // Exercise a real on-screen time heart in expert sector 15 while offline; a near-dock detour keeps the control check deterministic.
+            await click(page.locator('[data-mission="14"]'));assert.equal(await page.locator('#overlay-title').textContent(),'Runaway Signals');assert.match(await page.locator('#mission-intel').textContent(),/1 TIME HEART/);
+            await click(page.getByRole('button',{name:/Launch mission/}));await page.locator('#overlay').waitFor({state:'hidden'});
+            await holdAt(page,[200,265],()=>page.waitForFunction(()=>document.getElementById('time-bonus').textContent.includes('+5s'),{},{timeout:12000}),touch);
+            assert.equal(await page.locator('#time-bar').evaluate(el=>el.max),35);
+            assert.match(await page.locator('#time-bonus').textContent(),/\+5s.*1\/1/);
+            assert.ok(Number(await page.locator('#time').textContent())>22);
+            if(screenshots&&engine==='Chromium')await page.screenshot({path:path.join(screenshots,mobile?'mobile-time-heart.png':'desktop-time-heart.png'),fullPage:true});
+            await click(page.getByRole('button',{name:'Restart'}));assert.equal(await page.locator('#time').textContent(),'30.0');assert.equal(await page.locator('#time-bar').evaluate(el=>el.max),30);assert.match(await page.locator('#time-bonus').textContent(),/\+0s.*0\/1/);
             assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
             if(engine==='Chromium'&&!mobile){
               await click(page.locator('[data-mission="19"]'));
@@ -107,7 +116,7 @@ async function holdAt(page,target,until,touch) {
               console.log('PASS Chromium desktop: real-time 30-second countdown, urgent warning and timeout');
             }
             assert.equal(requests.length,loaded,'Unexpected offline network request');assert.deepEqual(violations,[]);assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);
-            console.log('PASS',engine,viewport.width+'px: flight UI, mission/ship selection, manual, pause/restart, full first mission, 20 sectors, expert selection, campaign progress, 30-second clock, score/next sector, offline, no browser errors or forbidden requests',mobile?(touch?'touch-emulated flight':'touch tap controls + pointer flight'):'keyboard and pointer controls');
+            console.log('PASS',engine,viewport.width+'px: flight UI, mission/ship selection, manual, pause/restart, full first mission, 20 sectors, expert selection, time-heart pickup +5s and reset, campaign progress, 30-second clock, score/next sector, offline, no browser errors or forbidden requests',mobile?(touch?'touch-emulated flight':'touch tap controls + pointer flight'):'keyboard and pointer controls');
           }finally{await ctx.close();}
         }
       }finally{await browser.close();}

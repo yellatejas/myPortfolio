@@ -49,7 +49,17 @@
     }
     return all;
   }
-  M.forEach((m,i)=>{m.rocks=addDebris(m,i);m.limit=LIMIT;});
+  // Advanced-sector time hearts are optional, hand-placed detours clear of planets,
+  // docking rings, supply cells and the moving pods' rescue envelopes.
+  const HEART_POSITIONS=[
+    [[880,465]],[[260,385]],[[200,265]],[[180,385]],
+    [[880,185],[260,425]],[[540,65],[440,365]],[[900,485],[60,325]],[[220,185],[900,485]]
+  ];
+  const HEART_SECONDS=5;
+  M.forEach((m,i)=>{
+    m.rocks=addDebris(m,i);m.limit=LIMIT;
+    m.hearts=(HEART_POSITIONS[i-12]||[]).map(([x,y])=>point(x,y));
+  });
   const LOADOUTS = [
     {name:'Vector',tag:'BALANCED',desc:'Reliable thrusters, generous fuel and shields.',thrust:175,fuel:100,shield:100,brake:3.5,cargo:0.12},
     {name:'Pulse',tag:'SPEED',desc:'Stronger acceleration; lighter shields, quicker heat buildup.',thrust:220,fuel:92,shield:78,brake:3.3,cargo:0.1},
@@ -65,7 +75,7 @@
     loadout = Number.isInteger(loadout) && loadout>=0 && loadout<LOADOUTS.length ? loadout : 0;
     mode = Number.isInteger(mode) && mode>=0 && mode<MODE.length ? mode : 1;
     const m=M[index], ship=LOADOUTS[loadout], d=MODE[mode], maxFuel=Math.round(m.fuel*ship.fuel/100*d.fuel);
-    const state={index,loadout,mode,m,ship,maxFuel,maxShield:ship.shield,x:m.dock.x,y:m.dock.y,vx:0,vy:0,angle:0,fuel:maxFuel,shield:ship.shield,heat:0,overheated:false,elapsed:0,limit:LIMIT,thermal:0,pods:m.pods.map(p=>({...p,baseX:p.x,baseY:p.y,vx:0,vy:0,saved:false})),cells:m.cells.map(p=>({...p,used:false})),rescued:0,bonus:0,collisions:0,invuln:0,status:'playing',event:'Launch when ready',eventId:0,thrusting:false,boosting:false,braking:false};updatePods(state);return state;
+    const state={index,loadout,mode,m,ship,maxFuel,maxShield:ship.shield,x:m.dock.x,y:m.dock.y,vx:0,vy:0,angle:0,fuel:maxFuel,shield:ship.shield,heat:0,overheated:false,elapsed:0,limit:LIMIT,timeBonus:0,thermal:0,pods:m.pods.map(p=>({...p,baseX:p.x,baseY:p.y,vx:0,vy:0,saved:false})),cells:m.cells.map(p=>({...p,used:false})),hearts:m.hearts.map(p=>({...p,used:false})),rescued:0,bonus:0,collisions:0,invuln:0,status:'playing',event:'Launch when ready',eventId:0,thrusting:false,boosting:false,braking:false};updatePods(state);return state;
   }
   function hazards(s, t=s.elapsed) {
     return s.m.rocks.map(r => ({x:r.x+r.ax*Math.sin(t*TAU/r.period+r.phase),y:r.y+r.ay*Math.cos(t*TAU/r.period+r.phase),r:r.r}));
@@ -139,6 +149,12 @@
     const velocity=Math.hypot(s.vx,s.vy);
     for(const p of s.pods){if(!p.saved&&dist(s,p)<33&&Math.hypot(s.vx-p.vx,s.vy-p.vy)<155){p.saved=true;s.rescued++;s.bonus+=100;event(s,s.rescued===s.pods.length?'All aboard! Return to the station and slow down.':'Escape pod secured. Find the next signal.');}}
     for(const p of s.cells){if(!p.used&&dist(s,p)<31){p.used=true;s.fuel=clamp(s.fuel+24,0,s.maxFuel);s.bonus+=80;event(s,'Supply cell collected: +24 fuel.');}}
+    for(const h of s.hearts){
+      if(!h.used&&dist(s,h)<30){
+        h.used=true;s.timeBonus+=HEART_SECONDS;s.limit=LIMIT+s.timeBonus;
+        event(s,'Time heart collected: +5 seconds!');
+      }
+    }
     if(dist(s,s.m.dock)<42&&velocity<85){
       if(s.rescued===s.pods.length&&s.shield>0){s.status='won';s.vx=0;s.vy=0;event(s,'Rescue complete!');return s;}
       // The station offers a slow refuel, but time continues to run.
@@ -154,5 +170,5 @@
     const stars=s.elapsed<=s.m.par&&s.shield>=s.maxShield*.75&&s.fuel>0?3:s.elapsed<=s.limit*.83&&s.shield>s.maxShield*.35?2:1;
     return {points,rank:['','BRONZE','SILVER','GOLD'][stars],stars};
   }
-  return Object.freeze({W,H,LIMIT,M,MODE,LOADOUTS,create,step,advanceTime,gravity,hazards,heatFields,thermal,objective,score,clamp,dist});
+  return Object.freeze({W,H,LIMIT,HEART_SECONDS,M,MODE,LOADOUTS,create,step,advanceTime,gravity,hazards,heatFields,thermal,objective,score,clamp,dist});
 });
