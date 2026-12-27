@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" role="img" aria-label="Orbital Rescue spacecraft approaching a glowing purple planet">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071128"/><stop offset="1" stop-color="#1b1246"/></linearGradient>
+    <radialGradient id="neb" cx=".76" cy=".35" r=".66"><stop stop-color="#7b5aaf" stop-opacity=".64"/><stop offset=".7" stop-color="#342966" stop-opacity=".21"/><stop offset="1" stop-color="#0b1631" stop-opacity="0"/></radialGradient>
+    <radialGradient id="planet" cx=".35" cy=".25" r=".8"><stop stop-color="#e0c9ff"/><stop offset=".37" stop-color="#8169b9"/><stop offset=".81" stop-color="#302b65"/><stop offset="1" stop-color="#151a3a"/></radialGradient>
+    <linearGradient id="ship" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7ffff"/><stop offset="1" stop-color="#6495b4"/></linearGradient>
+    <linearGradient id="flame"><stop stop-color="#1d7bd4" stop-opacity="0"/><stop offset=".7" stop-color="#44eaef"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <pattern id="stars" width="110" height="90" patternUnits="userSpaceOnUse"><circle cx="3" cy="19" r="1.2" fill="#c4d7ed" opacity=".7"/><circle cx="65" cy="72" r="1" fill="#d7f5ff" opacity=".6"/><circle cx="92" cy="24" r="1.4" fill="#a4c5ed" opacity=".75"/><circle cx="38" cy="48" r=".8" fill="white" opacity=".5"/></pattern>
+    <clipPath id="pclip"><circle cx="538" cy="193" r="127"/></clipPath>
+  </defs>
+  <rect width="720" height="430" fill="url(#bg)"/><rect width="720" height="430" fill="url(#neb)"/><rect width="720" height="430" fill="url(#stars)"/>
+  <circle cx="538" cy="193" r="151" fill="none" stroke="#a18beb" stroke-width="1" stroke-dasharray="7 10" opacity=".45"/>
+  <circle cx="538" cy="193" r="136" fill="none" stroke="#b0a6ff" stroke-width="3" opacity=".33"/>
+  <circle cx="538" cy="193" r="127" fill="url(#planet)"/>
+  <g clip-path="url(#pclip)" opacity=".33" fill="none" stroke="#e3d1ff">
+    <path d="M382 122Q510 61 690 130M376 145Q509 95 701 171M372 187Q532 121 704 206M385 230Q528 191 708 242M399 265Q538 221 697 285" stroke-width="12"/>
+  </g>
+  <ellipse cx="538" cy="193" rx="181" ry="48" transform="rotate(-23 538 193)" fill="none" stroke="#a9a5ee" stroke-width="6" opacity=".6"/>
+  <path d="M32 383Q215 212 424 181" fill="none" stroke="#51dbe8" stroke-width="2" stroke-dasharray="6 12" opacity=".8"/>
+  <g transform="translate(304 234) rotate(-18)"><path d="M-17-12L-135 0-17 12Z" fill="url(#flame)" opacity=".95"/><path d="M-23-5L-89 0-23 5Z" fill="#b9ffff"/><path d="M-30-18L-7-16 38 0-7 16-30 18-18 0Z" fill="url(#ship)" stroke="#08162a" stroke-width="3"/><path d="M-8-13L-32-40-43-33-27-13M-8 13L-32 40-43 33-27 13" fill="#74a8bd" stroke="#08162a" stroke-width="3"/><path d="M-2-8L17 0-2 8-12 0Z" fill="#57e7ee" stroke="#193951" stroke-width="2"/><path d="M-30-5H-13V5H-30Z" fill="#223856"/></g>
+  <g transform="translate(140 101)"><circle r="24" fill="#70efb1" fill-opacity=".08" stroke="#7af4b5" stroke-width="2" stroke-dasharray="5 4"/><circle r="15" fill="#70efb1" fill-opacity=".15" stroke="#7af4b5"/><rect x="-7" y="-12" width="14" height="24" rx="5" fill="#a8f6bf" stroke="#193a3e" stroke-width="2"/><circle cy="-4" r="4" fill="#236991"/></g>
+  <path d="M43 42h50M43 42v24M677 42h-50M677 42v24M43 388h50M43 388v-24M677 388h-50M677 388v-24" stroke="#5fe5e4" stroke-width="2" fill="none" opacity=".7"/>
+  <text x="46" y="328" fill="#e7f2ff" font-family="Arial,sans-serif" font-size="47" font-weight="900" letter-spacing="-2">ORBITAL</text>
+  <text x="46" y="374" fill="#5fe5e4" font-family="Arial,sans-serif" font-size="47" font-weight="900" letter-spacing="-2">RESCUE</text>
+  <text x="49" y="398" fill="#b7cce1" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="6">SIGNAL LOST</text>
+</svg>
