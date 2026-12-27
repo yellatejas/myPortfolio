@@ -104,3 +104,29 @@ test('expert escape pods drift and moving heat fields shift with time',()=>{
   const original={x:pod.x,y:pod.y};pod.saved=true;for(let i=0;i<20;i++)G.step(s,{},1/60);assert.deepEqual({x:pod.x,y:pod.y},original);
   assert.ok(G.M[19].rocks.length>G.M[12].rocks.length);
 });
+test('advanced sector hearts are optional and safely placed, with one or two per level',()=>{
+  for(let i=0;i<G.M.length;i++){
+    const s=G.create(i);assert.equal(s.hearts.length,i<12?0:i<16?1:2);assert.equal(s.limit,30);assert.equal(s.timeBonus,0);
+    for(const h of s.hearts){
+      assert.ok(h.x>=30&&h.x<=G.W-30&&h.y>=30&&h.y<=G.H-30);
+      assert.ok(G.dist(h,s.m.dock)>60);
+      assert.ok(s.m.pods.every(p=>G.dist(h,p)-Math.max(p.ax||0,p.ay||0)>55));
+      assert.ok(s.m.cells.every(p=>G.dist(h,p)>55));
+      assert.ok(s.m.planets.every(p=>G.dist(h,p)>p.r+35));
+    }
+  }
+});
+test('each time heart adds exactly five seconds once, maximum extension 10 seconds',()=>{
+  const s=G.create(19);
+  s.elapsed=12;s.x=s.hearts[0].x;s.y=s.hearts[0].y;s.vx=s.vy=0;G.step(s,{},.001);
+  assert.equal(s.hearts[0].used,true);assert.equal(s.limit,35);assert.equal(s.timeBonus,5);
+  const before=s.limit;for(let i=0;i<5;i++){s.x=s.hearts[0].x;s.y=s.hearts[0].y;s.vx=s.vy=0;G.step(s,{},.001);}assert.equal(s.limit,before);
+  s.x=s.hearts[1].x;s.y=s.hearts[1].y;s.vx=s.vy=0;G.step(s,{},.001);
+  assert.equal(s.hearts[1].used,true);assert.equal(s.limit,40);assert.equal(s.timeBonus,10);
+  G.advanceTime(s,30-s.elapsed);assert.equal(s.elapsed,30);assert.equal(s.status,'playing');G.advanceTime(s,10);assert.equal(s.status,'lost');assert.equal(s.elapsed,40);
+  const reset=G.create(19);assert.equal(reset.limit,30);assert.equal(reset.timeBonus,0);assert.ok(reset.hearts.every(h=>!h.used));
+});
+test('one-heart level extends to 35 seconds; a pickup cannot revive an expired mission',()=>{
+  const s=G.create(12);s.elapsed=29.8;s.x=s.hearts[0].x;s.y=s.hearts[0].y;s.vx=s.vy=0;G.step(s,{},.01);assert.equal(s.limit,35);assert.equal(s.timeBonus,5);assert.equal(s.status,'playing');G.advanceTime(s,35-s.elapsed);assert.equal(s.status,'lost');
+  const t=G.create(12);t.elapsed=29.99;t.x=t.hearts[0].x;t.y=t.hearts[0].y;G.step(t,{},.02);assert.equal(t.status,'lost');assert.equal(t.limit,30);assert.equal(t.hearts[0].used,false);
+});

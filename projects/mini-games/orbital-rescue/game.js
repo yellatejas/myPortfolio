@@ -49,7 +49,7 @@
   }
   function updateMenus(){const busy=screen==='flight'||screen==='paused';for(const b of document.querySelectorAll('.mission,.ship'))b.disabled=busy;by('difficulty').disabled=busy;by('pause').disabled=!busy;by('pause').textContent=screen==='paused'?'Resume':'Pause';setText('mission-index',String(mission+1).padStart(2,'0')+'/'+String(G.M.length).padStart(2,'0'));setText('total',String(best.reduce((n,b)=>n+(b?.points||0),0)).padStart(5,'0'));const cleared=best.filter(Boolean).length;setText('campaign-medals',cleared+' / '+G.M.length+' sectors cleared');by('campaign-progress').max=G.M.length;by('campaign-progress').value=cleared;}
   function clearControls(){keys.clear();pad.clear();pointer=null;for(const b of document.querySelectorAll('[data-key]'))b.classList.remove('active');}
-  function brief(){clearControls();s=G.create(mission,loadout,mode);particles=[];screen='brief';eventId=-1;lastTick=31;by('overlay').hidden=false;by('result-stats').hidden=true;by('next').hidden=true;setText('overlay-tag','SECTOR '+String(mission+1).padStart(2,'0')+' / '+String(G.M.length).padStart(2,'0'));setText('overlay-title',s.m.name);setText('overlay-copy',s.m.desc);setText('mission-intel','30 SEC · '+s.m.rocks.length+' DEBRIS · '+s.m.planets.length+' GRAVITY '+(s.m.planets.length===1?'WELL':'WELLS')+(s.m.heatZones.length?' · '+s.m.heatZones.length+' HEAT ZONE'+(s.m.heatZones.length===1?'':'S'):'')+(s.m.pods.some(p=>p.period)?' · '+s.m.pods.filter(p=>p.period).length+' DRIFTING PODS':''));setText('overlay-tip',s.m.tip);setText('launch','Launch mission ↗');buildMenus();updateMenus();updateHud();setText('status','Mission ready. Choose your flight path.');draw();}
+  function brief(){clearControls();s=G.create(mission,loadout,mode);particles=[];screen='brief';eventId=-1;lastTick=31;by('overlay').hidden=false;by('result-stats').hidden=true;by('next').hidden=true;setText('overlay-tag','SECTOR '+String(mission+1).padStart(2,'0')+' / '+String(G.M.length).padStart(2,'0'));setText('overlay-title',s.m.name);setText('overlay-copy',s.m.desc);setText('mission-intel','30 SEC · '+s.m.rocks.length+' DEBRIS · '+s.m.planets.length+' GRAVITY '+(s.m.planets.length===1?'WELL':'WELLS')+(s.m.heatZones.length?' · '+s.m.heatZones.length+' HEAT ZONE'+(s.m.heatZones.length===1?'':'S'):'')+(s.m.pods.some(p=>p.period)?' · '+s.m.pods.filter(p=>p.period).length+' DRIFTING PODS':'')+(s.hearts.length?' · '+s.hearts.length+' TIME HEART'+(s.hearts.length===1?'':'S')+' (+5s each)':''));setText('overlay-tip',s.m.tip);setText('launch','Launch mission ↗');buildMenus();updateMenus();updateHud();setText('status','Mission ready. Choose your flight path.');draw();}
   function focusFlight(){
     // On phones the mission/ship panel may have scrolled far below the canvas.
     // Bring both the countdown and flight field into view before accepting a hold.
@@ -67,12 +67,12 @@
   }
   function updateHud(){
     const remaining=Math.max(0,s.limit-s.elapsed),whole=Math.ceil(remaining);
-    setText('time',remaining.toFixed(1));by('time-bar').value=remaining;by('clock-hud').classList.toggle('urgent',remaining<=10);
+    setText('time',remaining.toFixed(1));by('time-bar').max=s.limit;by('time-bar').value=remaining;const bonus=by('time-bonus');bonus.hidden=!s.hearts.length;setText('time-bonus','♥ +'+s.timeBonus+'s · '+s.hearts.filter(h=>h.used).length+'/'+s.hearts.length);bonus.classList.toggle('earned',s.timeBonus>0);by('clock-hud').classList.toggle('urgent',remaining<=10);
     if(screen==='flight'&&whole!==lastTick){lastTick=whole;if(whole>0&&whole<=5)sound('alert');if(whole===10)setText('status','Ten seconds left! Return to the station when the crew is aboard.');}by('fuel-bar').max=s.maxFuel;by('fuel-bar').value=s.fuel;by('hull-bar').max=s.maxShield;by('hull-bar').value=s.shield;setText('heat',Math.round(s.heat)+'%');by('heat-bar').value=s.heat;by('heat').classList.toggle('hot',s.heat>=75||s.overheated);
     // Display percentages relative to ship capacity, not raw tank units.
     setText('fuel',Math.round(100*s.fuel/s.maxFuel)+'%');setText('hull',Math.round(100*s.shield/s.maxShield)+'%');setText('cargo',s.rescued+' / '+s.pods.length);
     const speed=Math.round(Math.hypot(s.vx,s.vy));setText('speed','ΔV '+speed);setText('sector',s.m.zone);const field=G.gravity(s);setText('field','GRAV '+Math.round(Math.hypot(field.x,field.y))+' · HEAT '+Math.round(s.thermal)+(s.overheated?' LOCK':''));const target=G.objective(s);setText('guidance',s.rescued===s.pods.length?'OBJECTIVE: RETURN TO DOCK':'OBJECTIVE: ESCAPE POD');setText('distance',Math.round(G.dist(s,target))+' m');
-    if(screen==='flight'&&s.eventId!==eventId){eventId=s.eventId;setText('status',s.event);if(s.eventId>0)sound(s.event.includes('impact')?'impact':s.event.includes('pod')||s.event.includes('aboard')||s.event.includes('cell')?'pickup':'alert');}
+    if(screen==='flight'&&s.eventId!==eventId){eventId=s.eventId;setText('status',s.event);if(s.eventId>0)sound(s.event.includes('impact')?'impact':s.event.includes('pod')||s.event.includes('aboard')||s.event.includes('cell')||s.event.includes('Time heart')?'pickup':'alert');}
   }
   function control(){
     const held=name=>keys.has(name)||Array.from(pad.values()).includes(name);
@@ -127,6 +127,15 @@
   function drawPod(p,i){if(p.saved)return;
     if(p.period){ctx.save();ctx.setLineDash([4,6]);ctx.beginPath();ctx.ellipse(p.baseX,p.baseY,Math.max(1,p.ax),Math.max(1,p.ay),0,0,TAU);ctx.strokeStyle='#9bf7b969';ctx.lineWidth=1.5;ctx.stroke();ctx.restore();line(ctx,[[p.x,p.y],[p.x+p.vx*.35,p.y+p.vy*.35]],'#baf6c8aa',1.5);}
     const pulse=reduced?0:(Math.sin(clock*3+i)+1)*5;ctx.save();ctx.translate(p.x,p.y);circle(ctx,0,0,32+pulse,null,'#8ef3bd3e',1.5);circle(ctx,0,0,21,'#79f7bd17','#aaf9c7',1.5);ctx.fillStyle='#a4f2c0';ctx.beginPath();ctx.roundRect(-8,-13,16,26,6);ctx.fill();ctx.strokeStyle='#153e50';ctx.lineWidth=2;ctx.stroke();circle(ctx,0,-5,4,'#29667e','#d3ffff');ctx.fillStyle='#408d89';ctx.fillRect(-5,4,10,4);ctx.restore();ctx.fillStyle='#befbd2';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText('POD '+String(i+1).padStart(2,'0'),p.x,p.y+43);}
+  function drawHeart(p){
+    if(p.used)return;const pulse=reduced?1:1+.09*Math.sin(clock*4.5);
+    ctx.save();ctx.translate(p.x,p.y);ctx.scale(pulse,pulse);
+    const glow=ctx.createRadialGradient(0,0,2,0,0,30);glow.addColorStop(0,'#ff79ad70');glow.addColorStop(1,'#ff5c9200');circle(ctx,0,0,30,glow);
+    ctx.setLineDash([4,4]);circle(ctx,0,0,26,null,'#ff8ebca0',1.5);ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(0,13);ctx.bezierCurveTo(-7,7,-18,-1,-18,-8);ctx.bezierCurveTo(-18,-21,-4,-23,0,-12);ctx.bezierCurveTo(4,-23,18,-21,18,-8);ctx.bezierCurveTo(18,-1,7,7,0,13);ctx.closePath();
+    ctx.fillStyle='#ff678d';ctx.fill();ctx.strokeStyle='#ffd4e2';ctx.lineWidth=1.7;ctx.stroke();ctx.restore();
+    ctx.fillStyle='#ffd1de';ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillText('+5 SEC',p.x,p.y+38);
+  }
   function drawCell(p){if(p.used)return;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(reduced?Math.PI/4:clock*.65);ctx.fillStyle='#ffdc7d30';ctx.strokeStyle='#ffdb7d';ctx.lineWidth=2;ctx.fillRect(-12,-12,24,24);ctx.strokeRect(-12,-12,24,24);ctx.fillStyle='#fff0ad';ctx.fillRect(-6,-6,12,12);ctx.restore();}
   function drawShip(){
     if(s.invuln>0&&!reduced&&Math.floor(s.invuln*16)%2)return;
@@ -149,7 +158,7 @@
     ctx.setTransform(ratio,0,0,ratio,0,0);ctx.drawImage(bg,0,0,W,H);
     drawHeatFields();for(const p of s.m.planets)drawPlanet(p);
     for(const r of s.m.rocks)if((r.ax||r.ay)&&r.r>=19){ctx.save();ctx.setLineDash([3,9]);ctx.beginPath();ctx.ellipse(r.x,r.y,Math.max(1,r.ax),Math.max(1,r.ay),0,0,TAU);ctx.strokeStyle='#f5acb331';ctx.stroke();ctx.restore();}
-    G.hazards(s).forEach(drawRock);drawStation();s.cells.forEach(drawCell);s.pods.forEach(drawPod);drawGuide();renderParticles();drawShip();
+    G.hazards(s).forEach(drawRock);drawStation();s.cells.forEach(drawCell);s.hearts.forEach(drawHeart);s.pods.forEach(drawPod);drawGuide();renderParticles();drawShip();
     if(s.thermal>22||s.overheated){ctx.save();ctx.strokeStyle=s.overheated?'#ff6b55b0':'#ffa46a63';ctx.lineWidth=s.overheated?5:3;ctx.strokeRect(5,5,W-10,H-10);ctx.restore();}
   }
   function frame(now){
