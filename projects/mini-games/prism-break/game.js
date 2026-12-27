@@ -10,7 +10,7 @@ const palette={g:['#2a95c3','#7ee7ff','#c4f6ff'],a:['#a76632','#ffca71','#fff2b7
 const powers={wide:['W','#8df1ff','WIDE PADDLE'],multi:['M','#c2a4ff','MULTIBALL'],shield:['S','#9bf4b6','SHIELD READY'],slow:['T','#ffde80','SLOW TIME'],heart:['♥','#ff92c1','EXTRA HEART'],phase:['P','#ffd0fc','PIERCING SHOT']};
 const stars=Array.from({length:88},(_,i)=>({x:(i*193.618)%800,y:(i*83.171)%520,r:i%11===0?1.65:.6+i%5*.13,a:.25+(i%7)*.075}));
 const set=(id,v)=>{const e=$(id),s=String(v);if(e.textContent!==s)e.textContent=s;};
-function rect(x,y,w,h,r=5){ctx.beginPath();ctx.roundRect(x,y,w,h,r);}
+function rect(x,y,w,h,r=5){ctx.beginPath();if(typeof ctx.roundRect==='function'){ctx.roundRect(x,y,w,h,r);return;}r=Math.min(r,w/2,h/2);ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();}
 function fill(x,y,w,h,r,c){rect(x,y,w,h,r);ctx.fillStyle=c;ctx.fill();}
 function text(t,x,y,c='#ebf0ff',size=14,weight=700,align='center'){ctx.fillStyle=c;ctx.font=weight+' '+size+'px system-ui,sans-serif';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(t,x,y);}
 function soundlessToast(v){set('toast',v);$('toast').hidden=false;toastUntil=performance.now()+1800;}
@@ -140,5 +140,5 @@ for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('clic
 $('tutorial').addEventListener('click',()=>start(true));$('start').addEventListener('click',()=>start(false));$('exit-tutorial').addEventListener('click',exitTraining);$('launch').addEventListener('click',launch);$('restart').addEventListener('click',restart);$('pause').addEventListener('click',()=>screen==='paused'?resume():pause());$('overlay-action').addEventListener('click',overlayAction);$('overlay-secondary').addEventListener('click',secondaryAction);
 const openHelp=()=>{pause();if(!$('help-dialog').open)$('help-dialog').showModal();};$('help').addEventListener('click',openHelp);$('board-help').addEventListener('click',openHelp);$('help-close').addEventListener('click',()=>$('help-dialog').close());$('help-practice').addEventListener('click',()=>{$('help-dialog').close();start(true);});
 $('reset-saves').addEventListener('click',()=>{if(!window.confirm('Clear only Prism Break campaign and challenge records in this browser?'))return;try{localStorage.removeItem(G.STORE);}catch{storageOK=false;}best=G.blank();stageButtons();doneRecords();set('storage','Prism Break records cleared.');});
-stageButtons();doneRecords();sync();requestAnimationFrame(frame);
+stageButtons();doneRecords();sync();render(0);requestAnimationFrame(frame);
 })();
