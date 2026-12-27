@@ -31,10 +31,13 @@ async function coordinates(page,x,y) {
   return page.locator('#space').evaluate((canvas,[x,y])=>{const r=canvas.getBoundingClientRect(),scale=Math.min(r.width/960,r.height/540);return {x:r.left+(r.width-960*scale)/2+x*scale,y:r.top+(r.height-540*scale)/2+y*scale};},[x,y]);
 }
 async function holdAt(page,target,until,touch) {
+  await page.locator('#space').scrollIntoViewIfNeeded();
   const p=await coordinates(page,...target);
+  const hit=await page.evaluate(({x,y})=>{const e=document.elementFromPoint(x,y);return {id:e?.id,tag:e?.tagName,x,y,w:innerWidth,h:innerHeight};},p);
+  assert.equal(hit.id,'space',JSON.stringify(hit));
   if(touch){await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:p.x,y:p.y,id:1}]});}
   else {await page.mouse.move(p.x,p.y);await page.mouse.down();}
-  try {await until();} finally {if(touch)await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});else await page.mouse.up();}
+  try {await until();} catch(e){console.error('Flight diagnostic',await page.evaluate(()=>({cargo:document.getElementById('cargo').textContent,remaining:document.getElementById('time').textContent,status:document.getElementById('status').textContent,speed:document.getElementById('speed').textContent})));throw e;} finally {if(touch)await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});else await page.mouse.up();}
 }
 (async () => {
   await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
