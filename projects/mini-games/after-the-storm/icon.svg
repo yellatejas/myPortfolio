@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="After the Storm tile">
+  <rect width="100" height="100" rx="20" fill="#102638"/>
+  <path d="M14 71h72M28 71V46h19v25M53 71V34h23v37" fill="none" stroke="#79e8e0" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M54 12 35 41h18l-10 22 29-33H54z" fill="#ffd77c" stroke="#102638" stroke-width="2"/>
+  <path d="M34 54h7M59 44h10M59 55h10" stroke="#c9ffff" stroke-width="4"/>
+</svg>

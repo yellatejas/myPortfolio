@@ -53,8 +53,8 @@ async function holdAt(page,target,until,touch) {
             const nav=await ctx.newPage(), violations=[],errors=[],failed=[],requests=[];
             let gameOnly=false;
             await ctx.route('**/*',route=>{const u=new URL(route.request().url());if(u.origin!==origin||gameOnly&&!allowed.has(u.pathname)){if(gameOnly)violations.push(u.href);return route.abort();}return route.continue();});
-            await nav.goto(origin+base+'index.html');assert.equal(await nav.locator('#shelf a').first().getAttribute('href'),'projects/mini-games/orbital-rescue/index.html');assert.match(await nav.locator('#shelf a').first().locator('.cover').evaluate(el=>getComputedStyle(el).backgroundImage),/orbital-rescue\/cover\.webp/);
-            await nav.goto(origin+base+'projects/mini-games/index.html');assert.equal(await nav.locator('.project-card').first().getAttribute('href'),'orbital-rescue/index.html');assert.equal(await nav.locator('.project-card').first().getAttribute('data-category'),'action');
+            await nav.goto(origin+base+'index.html');assert.equal(await nav.locator('#shelf a[href="projects/mini-games/orbital-rescue/index.html"]').getAttribute('href'),'projects/mini-games/orbital-rescue/index.html');assert.match(await nav.locator('#shelf a[href="projects/mini-games/orbital-rescue/index.html"]').locator('.cover').evaluate(el=>getComputedStyle(el).backgroundImage),/orbital-rescue\/cover\.webp/);
+            await nav.goto(origin+base+'projects/mini-games/index.html');assert.equal(await nav.locator('.project-card[href="orbital-rescue/index.html"]').getAttribute('href'),'orbital-rescue/index.html');assert.equal(await nav.locator('.project-card[href="orbital-rescue/index.html"]').getAttribute('data-category'),'action');
             await nav.close();
             const page=await ctx.newPage();gameOnly=true;
             page.on('request',r=>{const u=new URL(r.url());requests.push(u.href);if(u.origin!==origin||!allowed.has(u.pathname))violations.push(u.href)});

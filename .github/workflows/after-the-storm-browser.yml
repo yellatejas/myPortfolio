@@ -1,0 +1,43 @@
+name: After the Storm browser checks
+on:
+  pull_request:
+    paths:
+      - 'projects/mini-games/after-the-storm/**'
+      - 'projects/mini-games/index.html'
+      - 'index.html'
+      - 'home.css'
+      - 'privacy.html'
+      - 'privacy.js'
+      - '_checks/after-the-storm-browser.cjs'
+      - '.github/workflows/after-the-storm-browser.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Install and audit pinned test-only Playwright
+        run: |
+          mkdir -p "$RUNNER_TEMP/storm-qa"
+          printf '{"name":"after-storm-qa","version":"1.0.0","private":true}\n' > "$RUNNER_TEMP/storm-qa/package.json"
+          npm install --prefix "$RUNNER_TEMP/storm-qa" --save-exact --ignore-scripts --no-audit --no-fund playwright@1.62.1
+          npm audit --prefix "$RUNNER_TEMP/storm-qa" --audit-level=high
+          "$RUNNER_TEMP/storm-qa/node_modules/.bin/playwright" install --with-deps chromium webkit
+      - name: Validate city strategy, offline play and security
+        run: QA_SCREENSHOTS="$RUNNER_TEMP/after-storm-screenshots" NODE_PATH="$RUNNER_TEMP/storm-qa/node_modules" node _checks/after-the-storm-browser.cjs
+      - name: Save game-only screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: after-storm-screenshots
+          path: ${{ runner.temp }}/after-storm-screenshots
+          if-no-files-found: ignore
+          retention-days: 7

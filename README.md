@@ -6,6 +6,7 @@ Play directly in your browser without a download or installation.
 
 [Privacy and saved games](privacy.html) · [Security checklist for contributors](SECURITY.md)
 
+- **[After the Storm](https://yellatejas.github.io/myPortfolio/projects/mini-games/after-the-storm/)** — Restore a fictional city through 12 resource-routing puzzles; forecast supply, store energy, manage capacity and earn campaign medals in Strategy or Blitz mode.
 - **[Orbital Rescue: Signal Lost](https://yellatejas.github.io/myPortfolio/projects/mini-games/orbital-rescue/)** — Fly through 20 thirty-second space rescue missions with dense moving debris, strong gravity wells, moving heat clouds and drifting rescue pods, three ships and three difficulty settings.
 - **[Samurai Bow](https://yellatejas.github.io/myPortfolio/projects/mini-games/samurai-bow/)** — Shoot down arrows and take on Bow Masters in Survival or chase bullseyes in a 60-second Target Rush.
 - **[Science Olympiad Challenge](https://yellatejas.github.io/myPortfolio/projects/mini-games/science-olympiad/)** — Solve visual science challenges at three school levels and experiment freely in a virtual lab.

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>After the Storm | Mini Games</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="game.css?v=1">
+  <script defer src="logic.js?v=1"></script><script defer src="game.js?v=1"></script>
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <a href="../index.html" class="back">← Mini Games</a>
+    <span class="ops"><i></i> CITY RECOVERY COMMAND · FICTIONAL STRATEGY</span>
+    <button id="manual" type="button" class="quiet">Field manual <span>?</span></button>
+  </header>
+  <section class="hero">
+    <div class="hero-copy"><p class="eyebrow">A NIGHT OF CHOICES. A CITY OF LIGHTS.</p><h1>AFTER THE <span>STORM</span></h1><p class="subtitle">Restore a sleeping city before the next wave hits. Plan supply, route power, bank the surplus.</p></div>
+    <div class="hero-info"><span>CAMPAIGN RECORD</span><strong id="campaign">00 / 12</strong><small>SECTORS CLEARED</small><progress id="campaign-bar" value="0" max="12" aria-label="Campaign sectors cleared"></progress></div>
+  </section>
+  <section class="mission-bar" aria-label="Campaign controls">
+    <div class="mission-select"><label for="mission">SECTOR</label><select id="mission"></select></div>
+    <div class="mission-select"><label for="mode">PLAY MODE</label><select id="mode"><option value="plan">Strategy · untimed</option><option value="blitz">Blitz · 30s/turn</option></select></div>
+    <div class="record-tag"><span>BEST MEDAL</span><strong id="best-medal">—</strong></div>
+    <div class="turn-tag"><span id="turn-label">TURN</span><strong id="turn-counter">01 / 03</strong></div>
+    <div class="turn-tag clock" id="clock"><span id="clock-label">STRATEGY</span><strong id="clock-value">∞</strong><progress id="clock-bar" max="30" value="30" aria-label="Blitz seconds left" hidden></progress></div>
+    <button id="restart" class="quiet" type="button">↻ Restart</button><button id="pause" class="quiet" type="button" disabled>Pause</button>
+  </section>
+  <div class="layout">
+    <section class="map-panel" aria-label="City operations map">
+      <header class="panel-top"><div><p class="eyebrow" id="zone">01 · FOUNDATION</p><h2 id="sector-name">First Light</h2></div><span class="badge" id="event">A brief supply surplus</span></header>
+      <div class="telemetry">
+        <div><span>GENERATED NOW</span><strong id="generated">5</strong><small>energy units</small></div>
+        <div><span>BATTERY RESERVE</span><strong id="battery">0 / 3</strong><progress id="battery-bar" value="0" max="3" aria-label="Current battery reserve"></progress></div>
+        <div><span>PLANNED DEMAND</span><strong id="demand">0 / 5</strong><small id="energy-note">5 available</small></div>
+        <div><span>COMMUNITY POINTS</span><strong id="score">0</strong><small id="target">Target 0</small></div>
+      </div>
+      <div class="map-wrap" id="map-wrap">
+        <svg id="city" viewBox="0 0 760 385" role="group" aria-label="Fictional city operations map; choose buildings using the route controls or map buttons.">
+          <defs>
+            <linearGradient id="city-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172d45"/><stop offset="1" stop-color="#091527"/></linearGradient>
+            <pattern id="blocks" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#456484" stroke-opacity=".15"/></pattern>
+            <linearGradient id="water" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#0e3347"/><stop offset=".5" stop-color="#205368"/><stop offset="1" stop-color="#0e3347"/></linearGradient>
+          </defs>
+          <rect width="760" height="385" fill="url(#city-bg)"/><rect width="760" height="385" fill="url(#blocks)"/>
+          <path d="M310 0C350 70 337 122 374 180S418 285 394 385H453C480 285 440 210 424 155S417 50 375 0Z" fill="url(#water)" opacity=".85"/>
+          <path d="M0 225H760M0 355H760M385 0V385M60 0V385M700 0V385" stroke="#8cacc4" stroke-opacity=".10" stroke-width="9" fill="none"/>
+          <path d="M0 225H760M0 355H760" stroke="#dceefd" stroke-opacity=".15" stroke-dasharray="6 9" fill="none"/>
+          <text x="27" y="367" class="map-coordinate">WEST DISTRICT</text><text x="623" y="367" class="map-coordinate">EAST DISTRICT</text>
+          <g id="route-lines"></g><g id="map-hubs"></g><g id="map-buildings"></g>
+        </svg>
+        <div class="map-overlay" id="overlay">
+          <div class="brief"><span class="eyebrow" id="brief-tag">MISSION BRIEF</span><h2 id="brief-title">First Light</h2><p id="brief-copy"></p><p id="brief-tip" class="brief-tip"></p><div class="brief-stats" id="brief-stats"></div><button id="launch" class="primary" type="button">Begin restoration →</button><button id="next" class="secondary" hidden type="button">Next sector →</button></div>
+        </div>
+      </div>
+      <div class="map-legend"><span><i class="west"></i> West route</span><span><i class="east"></i> East route</span><span><i class="critical"></i> Essential</span><span><i class="dark"></i> Unpowered</span></div>
+      <section class="forecast-box">
+        <div class="subheading"><div><span class="eyebrow">LOOK AHEAD</span><h3>Supply forecast</h3></div><small>All changes shown before you commit.</small></div>
+        <div id="forecast" class="forecast" aria-label="Forecast for every turn"></div>
+      </section>
+    </section>
+    <aside class="dispatch" aria-label="Dispatch controls">
+      <header class="panel-top"><div><p class="eyebrow">DISPATCH BOARD</p><h2>Route selection</h2></div><span class="badge" id="required-count">0 / 2 ready</span></header>
+      <div class="feeders">
+        <div class="feeder west-meter"><span>WEST <b id="west-value">0 / 3</b></span><progress id="west-bar" max="3" value="0" aria-label="West feeder planned capacity"></progress></div>
+        <div class="feeder east-meter"><span>EAST <b id="east-value">0 / 3</b></span><progress id="east-bar" max="3" value="0" aria-label="East feeder planned capacity"></progress></div>
+      </div>
+      <div id="districts" class="districts"></div>
+      <section class="relay-panel" aria-label="Optional mobile relay">
+        <div class="relay-title"><strong>Mobile relay</strong><span id="relay-count">0 charges</span></div>
+        <p>One charge temporarily adds 2 capacity to a chosen feeder.</p>
+        <div class="relay-options"><button data-relay="0" type="button">None</button><button data-relay="1" type="button">+2 West</button><button data-relay="2" type="button">+2 East</button></div>
+      </section>
+      <section class="prediction" aria-label="Planned turn outcome">
+        <div><span>RESERVE AFTER</span><strong id="next-battery">—</strong></div><div><span>POINTS THIS TURN</span><strong id="next-score">+0</strong></div>
+      </section>
+      <p class="validation" id="validation" role="status" aria-live="polite">Begin the mission first.</p><p class="hint-text" id="hint-text" hidden></p>
+      <div class="dispatch-actions"><button id="clear" class="quiet" type="button" disabled>Clear routes</button><button id="hint" class="quiet" type="button" disabled>Hint</button><button id="commit" class="primary commit" type="button" disabled>Commit turn →</button></div>
+    </aside>
+  </div>
+  <section class="log-panel"><div class="subheading"><div><p class="eyebrow">OPERATIONS LOG</p><h2>Recovery history</h2></div><span id="storage-note">Medals saved locally in this browser.</span></div><ol id="history"><li>Mission not started.</li></ol></section>
+  <footer><a href="../../../privacy.html">Privacy &amp; saved games</a><span>Original fictional energy puzzle · All gameplay local · No accounts, ads or tracking</span><button id="reset-saves" type="button" class="quiet">Clear my medals</button></footer>
+</main>
+<dialog id="manual-dialog" aria-labelledby="manual-title"><div class="manual-inner"><p class="eyebrow">FIELD MANUAL</p><h2 id="manual-title">Bring the city back to life</h2><ol><li><strong>Check the forecast.</strong> Every turn has fixed generation, feeder capacities, essential sites and possible route changes. The fictional units are simplified game rules, not a real electrical model.</li><li><strong>Route power.</strong> Select West, East or Off for each district, or click a map building to cycle its allowed routes. Number keys 1–8 cycle the corresponding district. Essential sites must be powered every turn.</li><li><strong>Bank energy.</strong> Total available energy equals generation plus battery reserve. Unused energy is automatically stored up to capacity. Extra energy is lost when the battery is full.</li><li><strong>Use relays carefully.</strong> A finite charge adds 2 feeder capacity for one turn, but never creates energy. Watch future capacity and supply shortages.</li><li><strong>Earn medals.</strong> Optional sites award community points. Keep essentials online and meet the mission target; try for the gold threshold. A failed committed plan ends the mission, and you can restart instantly.</li><li><strong>Choose your pace.</strong> Strategy is untimed. Blitz gives 30 seconds each turn; pause is available, and switching tabs pauses the clock. Best medals stay in your browser; no accounts or personal information.</li></ol><button id="close-manual" type="button" class="primary">Ready to dispatch</button></div></dialog>
+</body></html>
