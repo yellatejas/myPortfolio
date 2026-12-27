@@ -325,4 +325,4 @@ footer .plain .ico{transform:rotate(-90deg)}
   *,*::before,*::after{transition:none !important}
 }
 
-.orbit-rescue{background-image:url("projects/mini-games/orbital-rescue/thumbnail.svg");background-position:center;background-size:cover;background-color:#101a3a}
+.orbit-rescue{background-image:url("projects/mini-games/orbital-rescue/cover.webp");background-position:center;background-size:cover;background-color:#101a3a}

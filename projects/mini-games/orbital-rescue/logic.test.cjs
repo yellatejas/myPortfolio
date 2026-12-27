@@ -6,24 +6,39 @@ const routes=[
 [[220,80],[370,85],[550,85],[765,195],[875,310],[745,420],[465,455],[220,490],[100,270]],
 [[120,330],[280,420],[570,450],[630,460],[870,305],[855,125],[730,65],[100,65],[100,100]],
 [[100,80],[225,85],[400,85],[475,270],[530,80],[850,100],[895,270],[835,450],[770,505],[335,500],[100,460]],
-[[110,72],[285,75],[470,75],[640,80],[894,150],[850,270],[880,430],[650,460],[460,455],[235,435],[100,270]]
+[[110,72],[285,75],[470,75],[640,80],[894,150],[850,270],[880,430],[650,460],[460,455],[235,435],[100,270]],
+[[105,115],[145,115],[285,90],[500,70],[845,170],[900,350],[865,365],[780,455],[390,460],[105,465]],
+[[100,275],[180,425],[480,450],[595,460],[820,410],[895,275],[850,115],[850,45],[100,45],[100,100]],
+[[110,90],[275,80],[520,90],[680,70],[800,90],[895,175],[815,430],[485,460],[220,460],[110,275]],
+[[105,90],[155,90],[280,70],[410,80],[700,80],[860,270],[880,405],[710,455],[380,465],[105,455]],
+[[100,80],[220,80],[370,75],[520,80],[860,120],[900,270],[860,425],[480,460],[240,455],[100,270]],
+[[105,100],[145,100],[280,75],[430,70],[755,80],[830,105],[910,220],[875,375],[870,445],[615,465],[360,465],[105,470]]
 ];
+const profiles=[[250,380,true],[215,240,true],[250,380,false],[195,580,true],[235,380,true],[215,580,false],[235,120,true],[215,580,true],[175,580,false],[195,580,true],[215,240,false],[175,580,true]];
 function pilot(i,mode=1,ship=0){
-  const s=G.create(i,ship,mode);let w=0;
-  for(let frame=0;frame<60*s.limit&&s.status==='playing';frame++){
-    const [x,y]=routes[i][Math.min(w,routes[i].length-1)],dx=x-s.x,dy=y-s.y,d=Math.hypot(dx,dy),g=G.gravity(s);
-    if(d<18&&w<routes[i].length-1){w++;continue;}
-    const speed=Math.min(180,d*2.8),vx=dx/Math.max(1,d)*speed,vy=dy/Math.max(1,d)*speed,ax=(vx-s.vx)*3-g.x,ay=(vy-s.vy)*3-g.y,m=Math.max(s.ship.thrust,Math.hypot(ax,ay));
-    G.step(s,{x:ax/m,y:ay/m,brake:d<38&&Math.hypot(s.vx,s.vy)>90},1/60);
+ const [vmax,avoid,boostEnabled]=profiles[i];
+ const s=G.create(i,ship,mode);let w=0;
+ for(let frame=0;frame<1802&&s.status==='playing';frame++){
+  let target=routes[i][Math.min(w,routes[i].length-1)],dx=target[0]-s.x,dy=target[1]-s.y,d=Math.hypot(dx,dy);
+  if(d<22&&w<routes[i].length-1){w++;target=routes[i][w];dx=target[0]-s.x;dy=target[1]-s.y;d=Math.hypot(dx,dy);}
+  const speed=Math.min(vmax,d*3.2),vx=dx/Math.max(1,d)*speed,vy=dy/Math.max(1,d)*speed,g=G.gravity(s);
+  let ax=(vx-s.vx)*3.1-g.x,ay=(vy-s.vy)*3.1-g.y;
+  // Deflect around predicted close passes, never alter the simulated game state.
+  for(const r of G.hazards(s,s.elapsed+.24)){
+   const rx=s.x+s.vx*.24-r.x,ry=s.y+s.vy*.24-r.y,di=Math.hypot(rx,ry),rr=r.r+36;
+   if(di<rr&&di>0.1){const f=avoid*(rr-di)/rr;ax+=rx/di*f;ay+=ry/di*f;}
   }
-  return s;
+  const boost=boostEnabled&&d>145&&Math.hypot(s.vx,s.vy)<vmax-10&&s.heat<55&&s.fuel>20;
+  const m=Math.max(s.ship.thrust*(boost?1.72:1),Math.hypot(ax,ay));
+  G.step(s,{x:ax/m,y:ay/m,brake:d<38&&Math.hypot(s.vx,s.vy)>90,boost},1/60);
+ }return s;
 }
 for(let level=0;level<G.M.length;level++)test('standard flight can complete mission '+(level+1),()=>{
-  const s=pilot(level);assert.equal(s.status,'won');assert.equal(s.rescued,s.pods.length);assert.ok(G.score(s).points>0);assert.ok(s.fuel>0&&s.shield>0);
+  const s=pilot(level);assert.equal(s.status,'won');assert.equal(s.rescued,s.pods.length);assert.ok(G.score(s).points>0);assert.ok(s.fuel>0&&s.shield>0);assert.ok(s.elapsed<30);
 });
-test('all 54 mission/ship/difficulty configurations create valid independent state',()=>{
-  for(let i=0;i<6;i++)for(let l=0;l<3;l++)for(let d=0;d<3;d++){
-    const s=G.create(i,l,d),t=G.create(i,l,d);assert.ok(s.limit>0&&s.maxFuel>0&&s.maxShield>0);s.pods[0].saved=true;assert.equal(t.pods[0].saved,false);
+test('all 108 mission/ship/difficulty configurations create valid independent state',()=>{
+  for(let i=0;i<G.M.length;i++)for(let l=0;l<3;l++)for(let d=0;d<3;d++){
+    const s=G.create(i,l,d),t=G.create(i,l,d);assert.equal(s.limit,30);assert.ok(s.maxFuel>0&&s.maxShield>0);s.pods[0].saved=true;assert.equal(t.pods[0].saved,false);
     for(let f=0;f<400;f++)G.step(t,{x:1,y:-1,boost:f<250,brake:f%5===0},1/60);
     assert.ok(Number.isFinite(t.x)&&Number.isFinite(t.y)&&t.x>=16&&t.x<=G.W-16&&t.y>=16&&t.y<=G.H-16);
     assert.ok(t.fuel>=0&&t.fuel<=t.maxFuel&&t.heat>=0&&t.heat<=100&&t.shield>=0&&t.shield<=t.maxShield);
@@ -37,7 +52,7 @@ test('thrust, coasting, brake and boost change speed and fuel appropriately',()=
   const coast=s.vx;for(let i=0;i<20;i++)G.step(s,{brake:true},1/60);assert.ok(s.vx<coast*.5);
 });
 test('gravity pulls inward and moving hazards vary with time',()=>{
-  const s=G.create(2),p=s.m.planets[0];assert.ok(G.gravity(s,p.x-150,p.y).x>0);assert.ok(G.gravity(s,p.x+150,p.y).x<0);assert.deepEqual(G.gravity(G.create(0)),{x:0,y:0});assert.notDeepEqual(G.hazards(G.create(1),0),G.hazards(G.create(1),2));
+  const s=G.create(2),p=s.m.planets[0];assert.ok(G.gravity(s,p.x-150,p.y).x>0);assert.ok(G.gravity(s,p.x+150,p.y).x<0);assert.deepEqual(G.gravity({x:0,y:0,m:{planets:[]}}),{x:0,y:0});assert.notDeepEqual(G.hazards(G.create(1),0),G.hazards(G.create(1),2));
 });
 test('reactor overheats and cannot boost until cooled',()=>{
   const s=G.create(0);for(let i=0;i<240;i++)G.step(s,{x:1,boost:true},1/60);assert.equal(s.overheated,true);G.step(s,{x:1,boost:true},1/60);assert.equal(s.boosting,false);for(let i=0;i<240;i++)G.step(s,{brake:true},1/60);assert.equal(s.overheated,false);assert.ok(s.heat<=37);
@@ -57,4 +72,16 @@ test('collision damages once per cooldown, failures stop simulation, invalid inp
 test('scoring rewards successful efficient flight and difficulty',()=>{
   const s=pilot(0),fast=G.score(s);s.elapsed=s.limit-1;s.fuel=0;s.shield=1;assert.ok(G.score(s).points<fast.points);assert.ok(G.score(s).stars<fast.stars);
   const explore=pilot(0,0),ace=pilot(0,2);assert.equal(explore.status,'won');assert.equal(ace.status,'won');assert.ok(G.score(ace).points>G.score(explore).points);assert.equal(G.score(G.create()).points,0);
+});
+
+test('all levels have exactly a 30-second clock; expiry preempts completion',()=>{
+  for(let m=0;m<G.M.length;m++)for(let d=0;d<G.MODE.length;d++){const s=G.create(m,0,d);assert.equal(s.limit,30);G.advanceTime(s,29.99);assert.equal(s.status,'playing');G.advanceTime(s,.02);assert.equal(s.elapsed,30);assert.equal(s.status,'lost');}
+  const s=G.create();s.pods.forEach(p=>p.saved=true);s.rescued=s.pods.length;s.elapsed=29.99;G.step(s,{},.02);assert.equal(s.status,'lost');
+});
+test('higher sectors contain progressively denser moving debris and gravity/heat zones',()=>{
+  assert.equal(G.M.length,12);
+  G.M.forEach((m,i)=>assert.equal(m.rocks.length,7+i*2));
+  assert.ok(G.M[11].planets.length>=2);assert.ok(G.M[11].heatZones.length>=3);
+  const s=G.create(11),z=s.m.heatZones[0];assert.ok(G.thermal(s,z.x,z.y)>15);assert.notEqual(G.heatFields(s,0)[0].intensity,G.heatFields(s,1)[0].intensity);
+  s.x=z.x+z.r*.3;s.y=z.y;s.heat=100;s.overheated=true;const shield=s.shield;G.step(s,{},.05);assert.ok(s.thermal>0&&s.shield<shield);
 });

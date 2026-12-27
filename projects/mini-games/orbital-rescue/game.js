@@ -20,7 +20,7 @@
   }
   makeBackground();
   let mission=0,loadout=0,mode=1,s=G.create(),screen='brief',eventId=-1;
-  const best=Array(G.M.length).fill(null);let particles=[],lastFrame=performance.now(),acc=0,keys=new Set(),pad=new Map(),pointer=null,clock=0,uiClock=0;
+  const best=Array(G.M.length).fill(null);let particles=[],lastFrame=performance.now(),acc=0,keys=new Set(),pad=new Map(),pointer=null,clock=0,uiClock=0,lastTick=31;
   const visuals=random(7254);
   const keyNames={ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down',ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right',' ':'brake',Shift:'boost'};
   let audio=null,soundOn=false;
@@ -41,29 +41,31 @@
   const shipPaths=['M4 21 20 3 36 21 26 19 20 29 14 19Z','M20 2 38 26 25 20 20 29 15 20 2 26Z','M20 3 34 12 38 26 24 23 20 29 16 23 2 26 6 12Z'];
   function setText(id,msg){const el=by(id);if(el.textContent!==String(msg))el.textContent=msg;}
   function buildMenus(){
-    const missions=by('missions');missions.replaceChildren();
-    G.M.forEach((m,i)=>{const b=document.createElement('button');b.type='button';b.className='mission';b.dataset.mission=String(i);b.setAttribute('aria-pressed',String(i===mission));const num=document.createElement('span');num.className='num';num.textContent=String(i+1).padStart(2,'0');const name=document.createElement('span');name.className='title';name.textContent=m.name;const medal=document.createElement('span');medal.className='medal';medal.textContent=best[i]?stars(best[i].stars):'·';b.append(num,name,medal);b.addEventListener('click',()=>{if(screen==='flight'||screen==='paused')return;mission=i;brief();});missions.append(b);});
+    const missions=by('missions'),scroll=missions.scrollTop;missions.replaceChildren();
+    G.M.forEach((m,i)=>{const b=document.createElement('button');b.type='button';b.className='mission';b.dataset.mission=String(i);b.setAttribute('aria-pressed',String(i===mission));const num=document.createElement('span');num.className='num';num.textContent=String(i+1).padStart(2,'0');const name=document.createElement('span');name.className='title';name.textContent=m.name;const medal=document.createElement('span');medal.className='medal';medal.textContent=best[i]?stars(best[i].stars):'·';b.append(num,name,medal);b.addEventListener('click',()=>{if(screen==='flight'||screen==='paused')return;mission=i;brief();});missions.append(b);});missions.scrollTop=scroll;
     const ships=by('ships');ships.replaceChildren();
     G.LOADOUTS.forEach((ship,i)=>{const b=document.createElement('button');b.type='button';b.className='ship';b.dataset.ship=String(i);b.setAttribute('aria-pressed',String(i===loadout));const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 40 32');svg.setAttribute('aria-hidden','true');const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',shipPaths[i]);p.setAttribute('fill','currentColor');svg.append(p);const name=document.createElement('b');name.textContent=ship.name;const tag=document.createElement('small');tag.textContent=ship.tag;b.append(svg,name,tag);b.addEventListener('click',()=>{if(screen==='flight'||screen==='paused')return;loadout=i;brief();});ships.append(b);});
     setText('ship-desc',G.LOADOUTS[loadout].desc);by('difficulty').value=String(mode);setText('mode-desc',G.MODE[mode].desc);
   }
-  function updateMenus(){const busy=screen==='flight'||screen==='paused';for(const b of document.querySelectorAll('.mission,.ship'))b.disabled=busy;by('difficulty').disabled=busy;by('pause').disabled=!busy;by('pause').textContent=screen==='paused'?'Resume':'Pause';setText('mission-index',String(mission+1).padStart(2,'0')+'/06');setText('total',String(best.reduce((n,b)=>n+(b?.points||0),0)).padStart(5,'0'));}
+  function updateMenus(){const busy=screen==='flight'||screen==='paused';for(const b of document.querySelectorAll('.mission,.ship'))b.disabled=busy;by('difficulty').disabled=busy;by('pause').disabled=!busy;by('pause').textContent=screen==='paused'?'Resume':'Pause';setText('mission-index',String(mission+1).padStart(2,'0')+'/'+String(G.M.length).padStart(2,'0'));setText('total',String(best.reduce((n,b)=>n+(b?.points||0),0)).padStart(5,'0'));}
   function clearControls(){keys.clear();pad.clear();pointer=null;for(const b of document.querySelectorAll('[data-key]'))b.classList.remove('active');}
-  function brief(){clearControls();s=G.create(mission,loadout,mode);particles=[];screen='brief';eventId=-1;by('overlay').hidden=false;by('result-stats').hidden=true;by('next').hidden=true;setText('overlay-tag','SECTOR '+String(mission+1).padStart(2,'0')+' / 06');setText('overlay-title',s.m.name);setText('overlay-copy',s.m.desc);setText('overlay-tip',s.m.tip);setText('launch','Launch mission ↗');buildMenus();updateMenus();updateHud();setText('status','Mission ready. Choose your flight path.');draw();}
-  function launch(){if(screen==='paused'){resume();return;}s=G.create(mission,loadout,mode);particles=[];clearControls();screen='flight';acc=0;lastFrame=performance.now();eventId=-1;by('overlay').hidden=true;updateMenus();updateHud();setText('status','Rescue the green signals. Return to the docking ring.');canvas.focus({preventScroll:true});}
-  function pause(){if(screen!=='flight')return;screen='paused';clearControls();s.thrusting=s.boosting=s.braking=false;by('overlay').hidden=false;by('result-stats').hidden=true;by('next').hidden=true;setText('overlay-tag','HOLDING POSITION');setText('overlay-title','Flight paused');setText('overlay-copy','Your mission timer is stopped. Resume when ready.');setText('overlay-tip','Momentum is preserved when you resume.');setText('launch','Resume flight →');setText('status','Flight paused.');updateMenus();draw();}
+  function brief(){clearControls();s=G.create(mission,loadout,mode);particles=[];screen='brief';eventId=-1;lastTick=31;by('overlay').hidden=false;by('result-stats').hidden=true;by('next').hidden=true;setText('overlay-tag','SECTOR '+String(mission+1).padStart(2,'0')+' / '+String(G.M.length).padStart(2,'0'));setText('overlay-title',s.m.name);setText('overlay-copy',s.m.desc);setText('mission-intel','30 SEC · '+s.m.rocks.length+' DEBRIS · '+s.m.planets.length+' GRAVITY '+(s.m.planets.length===1?'WELL':'WELLS')+(s.m.heatZones.length?' · '+s.m.heatZones.length+' HEAT ZONE'+(s.m.heatZones.length===1?'':'S'):''));setText('overlay-tip',s.m.tip);setText('launch','Launch mission ↗');buildMenus();updateMenus();updateHud();setText('status','Mission ready. Choose your flight path.');draw();}
+  function launch(){if(screen==='paused'){resume();return;}s=G.create(mission,loadout,mode);particles=[];clearControls();screen='flight';acc=0;lastFrame=performance.now();eventId=-1;lastTick=31;by('overlay').hidden=true;updateMenus();updateHud();setText('status','Rescue the green signals. Return to the docking ring.');canvas.focus({preventScroll:true});}
+  function pause(){if(screen!=='flight')return;screen='paused';clearControls();s.thrusting=s.boosting=s.braking=false;by('overlay').hidden=false;by('result-stats').hidden=true;by('next').hidden=true;setText('overlay-tag','HOLDING POSITION');setText('mission-intel',Math.max(0,s.limit-s.elapsed).toFixed(1)+' SECONDS REMAINING');setText('overlay-title','Flight paused');setText('overlay-copy','Your mission timer is stopped. Resume when ready.');setText('overlay-tip','Momentum is preserved when you resume.');setText('launch','Resume flight →');setText('status','Flight paused.');updateMenus();draw();}
   function resume(){if(screen!=='paused')return;screen='flight';acc=0;lastFrame=performance.now();clearControls();by('overlay').hidden=true;updateMenus();setText('status','Flight resumed.');canvas.focus({preventScroll:true});}
   function finish(){
     screen='result';clearControls();const win=s.status==='won',sc=G.score(s);sound(win?'success':'impact');
     if(win&&(!best[mission]||sc.points>best[mission].points||sc.stars>best[mission].stars)){const old=best[mission];best[mission]={points:Math.max(sc.points,old?.points||0),stars:Math.max(sc.stars,old?.stars||0)};}
     by('overlay').hidden=false;by('result-stats').hidden=false;by('next').hidden=!win||mission===G.M.length-1;
-    setText('overlay-tag',win?'MISSION COMPLETE':'MISSION INCOMPLETE');setText('overlay-title',win?(mission===G.M.length-1?'Crew recovered.':'Rescue successful!'):'Return to command');setText('overlay-copy',win?'All '+s.rescued+' crew members are safely aboard. Fly again for a higher medal or move to the next sector.':s.event);setText('overlay-tip',win?stars(sc.stars)+'  '+sc.rank+' FLIGHT':'Tip: '+s.m.tip);setText('rank',win?sc.rank:'—');setText('points',sc.points.toLocaleString('en-US'));setText('result-time',Math.ceil(s.elapsed)+'s');setText('launch',win?'Fly again ↻':'Retry mission ↻');buildMenus();updateMenus();updateHud();setText('status',s.event);
+    setText('overlay-tag',win?'MISSION COMPLETE':'MISSION INCOMPLETE');setText('mission-intel',win?(s.limit-s.elapsed).toFixed(1)+' SECONDS TO SPARE':s.rescued+' / '+s.pods.length+' CREW RESCUED');setText('overlay-title',win?(mission===G.M.length-1?'Crew recovered.':'Rescue successful!'):'Return to command');setText('overlay-copy',win?'All '+s.rescued+' crew members are safely aboard. Fly again for a higher medal or move to the next sector.':s.event);setText('overlay-tip',win?stars(sc.stars)+'  '+sc.rank+' FLIGHT':'Tip: '+s.m.tip);setText('rank',win?sc.rank:'—');setText('points',sc.points.toLocaleString('en-US'));setText('result-time',Math.ceil(s.elapsed)+'s');setText('launch',win?'Fly again ↻':'Retry mission ↻');buildMenus();updateMenus();updateHud();setText('status',s.event);
   }
   function updateHud(){
-    setText('time',String(Math.ceil(Math.max(0,s.limit-s.elapsed)))+'s');by('fuel-bar').max=s.maxFuel;by('fuel-bar').value=s.fuel;by('hull-bar').max=s.maxShield;by('hull-bar').value=s.shield;setText('heat',Math.round(s.heat)+'%');by('heat-bar').value=s.heat;
+    const remaining=Math.max(0,s.limit-s.elapsed),whole=Math.ceil(remaining);
+    setText('time',remaining.toFixed(1));by('time-bar').value=remaining;by('clock-hud').classList.toggle('urgent',remaining<=10);
+    if(screen==='flight'&&whole!==lastTick){lastTick=whole;if(whole>0&&whole<=5)sound('alert');if(whole===10)setText('status','Ten seconds left! Return to the station when the crew is aboard.');}by('fuel-bar').max=s.maxFuel;by('fuel-bar').value=s.fuel;by('hull-bar').max=s.maxShield;by('hull-bar').value=s.shield;setText('heat',Math.round(s.heat)+'%');by('heat-bar').value=s.heat;by('heat').classList.toggle('hot',s.heat>=75||s.overheated);
     // Display percentages relative to ship capacity, not raw tank units.
     setText('fuel',Math.round(100*s.fuel/s.maxFuel)+'%');setText('hull',Math.round(100*s.shield/s.maxShield)+'%');setText('cargo',s.rescued+' / '+s.pods.length);
-    const speed=Math.round(Math.hypot(s.vx,s.vy));setText('speed','ΔV '+speed);setText('sector',s.m.zone);const target=G.objective(s);setText('guidance',s.rescued===s.pods.length?'OBJECTIVE: RETURN TO DOCK':'OBJECTIVE: ESCAPE POD');setText('distance',Math.round(G.dist(s,target))+' m');
+    const speed=Math.round(Math.hypot(s.vx,s.vy));setText('speed','ΔV '+speed);setText('sector',s.m.zone);const field=G.gravity(s);setText('field','GRAV '+Math.round(Math.hypot(field.x,field.y))+' · HEAT '+Math.round(s.thermal)+(s.overheated?' LOCK':''));const target=G.objective(s);setText('guidance',s.rescued===s.pods.length?'OBJECTIVE: RETURN TO DOCK':'OBJECTIVE: ESCAPE POD');setText('distance',Math.round(G.dist(s,target))+' m');
     if(screen==='flight'&&s.eventId!==eventId){eventId=s.eventId;setText('status',s.event);if(s.eventId>0)sound(s.event.includes('impact')?'impact':s.event.includes('pod')||s.event.includes('aboard')||s.event.includes('cell')?'pickup':'alert');}
   }
   function control(){
@@ -90,6 +92,21 @@
     canvas.addEventListener('pointerdown',e=>{if(screen!=='flight')return;e.preventDefault();canvas.setPointerCapture(e.pointerId);pointer=mapPointer(e);});
     canvas.addEventListener('pointermove',e=>{if(pointer&&pointer.id===e.pointerId)pointer=mapPointer(e);});
     const stop=e=>{if(pointer&&pointer.id===e.pointerId)pointer=null;};canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);
+  }
+  function drawHeatFields(){
+    for(const z of G.heatFields(s)){
+      const {x,y,r,intensity}=z;ctx.save();
+      const g=ctx.createRadialGradient(x,y,0,x,y,r);
+      g.addColorStop(0,'rgba(255,93,57,'+(.18*intensity)+')');
+      g.addColorStop(.48,'rgba(255,113,54,'+(.15*intensity)+')');
+      g.addColorStop(.84,'rgba(255,132,69,'+(.06*intensity)+')');
+      g.addColorStop(1,'rgba(255,128,70,0)');
+      circle(ctx,x,y,r,g);
+      ctx.setLineDash([7,9]);circle(ctx,x,y,r,null,'rgba(255,157,87,'+(.44*intensity+.22)+')',1.8);
+      ctx.setLineDash([2,10]);circle(ctx,x,y,r*.76,null,'rgba(255,157,87,'+(.37*intensity)+')',1.1);
+      ctx.setLineDash([]);ctx.fillStyle='#ffb58b';ctx.font='bold 10px system-ui';ctx.textAlign='center';
+      const ly=G.clamp(y-r+12,30,H-35);ctx.fillText(z.period&&intensity>.77?'SOLAR FLARE':'HEAT ZONE',x,ly);ctx.restore();
+    }
   }
   function drawPlanet(p){
     const {x,y,r}=p;ctx.save();
@@ -122,13 +139,14 @@
   }
   function draw(){
     ctx.setTransform(ratio,0,0,ratio,0,0);ctx.drawImage(bg,0,0,W,H);
-    for(const p of s.m.planets)drawPlanet(p);
-    for(const r of s.m.rocks)if(r.ax||r.ay){ctx.save();ctx.setLineDash([3,9]);ctx.beginPath();ctx.ellipse(r.x,r.y,Math.max(1,r.ax),Math.max(1,r.ay),0,0,TAU);ctx.strokeStyle='#f5acb331';ctx.stroke();ctx.restore();}
+    drawHeatFields();for(const p of s.m.planets)drawPlanet(p);
+    for(const r of s.m.rocks)if((r.ax||r.ay)&&r.r>=19){ctx.save();ctx.setLineDash([3,9]);ctx.beginPath();ctx.ellipse(r.x,r.y,Math.max(1,r.ax),Math.max(1,r.ay),0,0,TAU);ctx.strokeStyle='#f5acb331';ctx.stroke();ctx.restore();}
     G.hazards(s).forEach(drawRock);drawStation();s.cells.forEach(drawCell);s.pods.forEach(drawPod);drawGuide();renderParticles();drawShip();
+    if(s.thermal>22||s.overheated){ctx.save();ctx.strokeStyle=s.overheated?'#ff6b55b0':'#ffa46a63';ctx.lineWidth=s.overheated?5:3;ctx.strokeRect(5,5,W-10,H-10);ctx.restore();}
   }
   function frame(now){
-    const dt=G.clamp((now-lastFrame)/1000,0,.08);lastFrame=now;if(!reduced&&screen!=='paused')clock+=dt;
-    if(screen==='flight'){acc+=dt;while(acc>=1/60&&s.status==='playing'){G.step(s,control(),1/60);acc-=1/60;}uiClock+=dt;if(uiClock>=.10){updateHud();uiClock=0;}if(s.status!=='playing')finish();}
+    const raw=Math.max(0,(now-lastFrame)/1000),dt=G.clamp(raw,0,.25);lastFrame=now;if(!reduced&&screen!=='paused')clock+=dt;
+    if(screen==='flight'){if(raw>dt)G.advanceTime(s,raw-dt);acc+=dt;while(acc>=1/60&&s.status==='playing'){G.step(s,control(),1/60);acc-=1/60;}uiClock+=dt;if(uiClock>=.10){updateHud();uiClock=0;}if(s.status!=='playing')finish();}
     draw();requestAnimationFrame(frame);
   }
   bind();brief();requestAnimationFrame(frame);

@@ -50,24 +50,25 @@ async function holdAt(page,target,until,touch) {
             const nav=await ctx.newPage(), violations=[],errors=[],failed=[],requests=[];
             let gameOnly=false;
             await ctx.route('**/*',route=>{const u=new URL(route.request().url());if(u.origin!==origin||gameOnly&&!allowed.has(u.pathname)){if(gameOnly)violations.push(u.href);return route.abort();}return route.continue();});
-            await nav.goto(origin+base+'index.html');assert.equal(await nav.locator('#shelf a').first().getAttribute('href'),'projects/mini-games/orbital-rescue/index.html');
+            await nav.goto(origin+base+'index.html');assert.equal(await nav.locator('#shelf a').first().getAttribute('href'),'projects/mini-games/orbital-rescue/index.html');assert.match(await nav.locator('#shelf a').first().locator('.cover').evaluate(el=>getComputedStyle(el).backgroundImage),/orbital-rescue\/cover\.webp/);
             await nav.goto(origin+base+'projects/mini-games/index.html');assert.equal(await nav.locator('.project-card').first().getAttribute('href'),'orbital-rescue/index.html');assert.equal(await nav.locator('.project-card').first().getAttribute('data-category'),'action');
             await nav.close();
             const page=await ctx.newPage();gameOnly=true;
             page.on('request',r=>{const u=new URL(r.url());requests.push(u.href);if(u.origin!==origin||!allowed.has(u.pathname))violations.push(u.href)});
             page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});page.on('websocket',ws=>violations.push(ws.url()));page.on('requestfailed',r=>failed.push([r.url(),r.failure()?.errorText]));
             const response=await page.goto(origin+game+'index.html');assert.equal(response.status(),200);await page.locator('.mission').last().waitFor();
-            assert.equal(await page.locator('.mission').count(),6);assert.equal(await page.locator('.ship').count(),3);
+            assert.equal(await page.locator('.mission').count(),12);assert.equal(await page.locator('.ship').count(),3);
             assert.equal(await page.locator('#overlay-title').textContent(),'First Light');
             assert.equal(await page.locator('#space').evaluate(c=>c.getContext('2d').getImageData(10,10,1,1).data[3]),255);
             const click=locator=>mobile?locator.tap():locator.click();
             if(screenshots&&engine==='Chromium')await page.screenshot({path:path.join(screenshots,mobile?'mobile-briefing.png':'desktop-briefing.png'),fullPage:true});
             await click(page.getByRole('button',{name:/Flight manual/}));assert.equal(await page.locator('#manual').evaluate(d=>d.open),true);await click(page.getByRole('button',{name:'Ready to fly'}));assert.equal(await page.locator('#manual').evaluate(d=>d.open),false);
-            await click(page.locator('[data-mission="4"]'));assert.equal(await page.locator('#overlay-title').textContent(),'Twin Shadows');await click(page.locator('[data-ship="2"]'));await page.locator('#difficulty').selectOption('2');assert.match(await page.locator('#mode-desc').textContent(),/Tighter/);
+            await click(page.locator('[data-mission="4"]'));assert.equal(await page.locator('#overlay-title').textContent(),'Twin Shadows');await click(page.locator('[data-ship="2"]'));await page.locator('#difficulty').selectOption('2');assert.match(await page.locator('#mode-desc').textContent(),/scarce fuel/);assert.equal(await page.locator('#time').textContent(),'30.0');
+            await click(page.locator('[data-mission="11"]'));assert.equal(await page.locator('#overlay-title').textContent(),'Signal Lost');assert.match(await page.locator('#mission-intel').textContent(),/29 DEBRIS.*3 HEAT ZONES/);assert.equal(await page.locator('#time').textContent(),'30.0');
             await click(page.locator('[data-mission="0"]'));await click(page.locator('[data-ship="0"]'));await page.locator('#difficulty').selectOption('1');
             await page.waitForLoadState('networkidle');await ctx.setOffline(true);const loaded=requests.length;
             await click(page.getByRole('button',{name:/Launch mission/}));await page.locator('#overlay').waitFor({state:'hidden'});
-            assert.equal(await page.locator('[data-mission="1"]').isDisabled(),true);
+            assert.equal(await page.locator('[data-mission="1"]').isDisabled(),true);await page.waitForFunction(()=>Number(document.getElementById('time').textContent)<29.9,{},{timeout:2500});assert.ok(Number(await page.locator('#time').textContent())>27);
             if(!mobile){
               await page.keyboard.down('ArrowRight');await page.waitForTimeout(420);await page.keyboard.up('ArrowRight');
               assert.ok(Number((await page.locator('#speed').textContent()).split(' ')[1])>0,'Keyboard thrust');
@@ -86,8 +87,18 @@ async function holdAt(page,target,until,touch) {
             assert.match(await page.locator('#overlay-title').textContent(),/Rescue successful/);assert.notEqual(await page.locator('#points').textContent(),'0');assert.equal(await page.locator('#next').isVisible(),true);
             await click(page.getByRole('button',{name:/Next sector/}));assert.equal(await page.locator('#overlay-title').textContent(),'Debris Drift');
             assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+            if(engine==='Chromium'&&!mobile){
+              await click(page.locator('[data-mission="11"]'));
+              if(screenshots)await page.screenshot({path:path.join(screenshots,'final-sector-briefing.png'),fullPage:true});
+              await click(page.locator('[data-mission="0"]'));await page.getByRole('button',{name:/Launch mission/}).click();
+              const start=Date.now();await page.waitForFunction(()=>document.getElementById('clock-hud').classList.contains('urgent'),{},{timeout:23000});
+              if(screenshots)await page.screenshot({path:path.join(screenshots,'urgent-countdown.png'),fullPage:true});
+              await page.waitForFunction(()=>document.getElementById('overlay-tag').textContent==='MISSION INCOMPLETE',{},{timeout:14000});
+              assert.equal(await page.locator('#time').textContent(),'0.0');assert.match(await page.locator('#overlay-copy').textContent(),/Time expired/);assert.ok(Date.now()-start>=29000&&Date.now()-start<36500,'30 second real countdown');
+              console.log('PASS Chromium desktop: real-time 30-second countdown, urgent warning and timeout');
+            }
             assert.equal(requests.length,loaded,'Unexpected offline network request');assert.deepEqual(violations,[]);assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);
-            console.log('PASS',engine,viewport.width+'px: flight UI, mission/ship selection, manual, pause/restart, full first mission, score/next sector, offline, no browser errors or forbidden requests',mobile?(touch?'touch-emulated flight':'touch tap controls + pointer flight'):'keyboard and pointer controls');
+            console.log('PASS',engine,viewport.width+'px: flight UI, mission/ship selection, manual, pause/restart, full first mission, 12 sectors, 30-second clock, score/next sector, offline, no browser errors or forbidden requests',mobile?(touch?'touch-emulated flight':'touch tap controls + pointer flight'):'keyboard and pointer controls');
           }finally{await ctx.close();}
         }
       }finally{await browser.close();}
