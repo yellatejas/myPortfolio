@@ -25,3 +25,54 @@ button,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.38;cur
 
 .clock-hud .time-bonus{display:block;color:#ffb6ce!important;font-weight:800;margin-top:5px;font-size:.58rem;letter-spacing:.035em;white-space:nowrap}.clock-hud .time-bonus[hidden]{display:none!important}.clock-hud .time-bonus.earned{color:#ffcce0!important;text-shadow:0 0 7px #ff6a9b80}.legend .time-heart{color:#ff8eaf;background:#ff8eaf;border-radius:50%}.legend .time-heart:after{content:"♥";position:relative;left:-2px;top:-4px;color:#ffb0c7;font-size:.8rem}.legend .time-heart{background:transparent;border:none}
 @media(max-width:430px){.clock-hud .time-bonus{font-size:.47rem;letter-spacing:0}}
+
+/* The focus control lives in the flight instruments, not the page header. */
+.hud{grid-template-columns:1.36fr 1fr 1fr 1fr 1fr auto}
+.hud-cell.cargo{border:none;padding:0}
+.fullscreen-icon{width:38px;height:38px;min-height:38px;padding:0;display:grid;place-items:center;align-self:center;justify-self:end;color:var(--cyan);border-color:#3e7896;background:#14243a;touch-action:manipulation}
+.fullscreen-icon:hover{background:#244961;color:#fff}
+.fullscreen-icon .collapse-icon,.fullscreen-icon[aria-pressed=true] .expand-icon{display:none}
+.fullscreen-icon[aria-pressed=true] .collapse-icon{display:block}
+.flight-utilities{display:grid;gap:2px;flex-shrink:0}
+.flight-utilities .plain{white-space:nowrap;text-align:center;min-height:33px;padding:4px 6px;border:1px solid var(--line);font-size:.7rem}
+.flight-utilities .plain span{margin-left:0}
+@media(max-width:780px){.hud{grid-template-columns:1.2fr 1fr 1fr 1fr .88fr auto}.fullscreen-icon{width:34px;height:34px;min-height:34px}.fullscreen-icon svg{width:19px;height:19px}}
+@media(max-width:430px){.hud{grid-template-columns:1.18fr .92fr .92fr .92fr .86fr auto;gap:3px;padding:6px 5px}.hud-cell{padding-right:3px}.hud-cell span{font-size:.5rem}.hud-cell span b{font-size:.53rem}.clock-hud{padding:4px 3px}.clock-hud span{font-size:.44rem}.fullscreen-icon{width:32px;height:32px;min-height:32px}.flight-utilities .plain{font-size:.62rem;padding:3px 4px}.flight-utilities .plain span{display:none}.controls{gap:4px}.dpad{grid-template-columns:repeat(3,38px);grid-template-rows:repeat(2,40px);gap:3px}.dpad button{min-height:38px}.action-pad{gap:4px}.action-pad button{min-width:49px;padding:4px}.control-caption{display:none}}
+/* Native fullscreen targets this panel. The same layout fills the available
+   viewport when native fullscreen is unavailable (including iOS browsers). */
+body.flight-focused{overflow:hidden;overscroll-behavior:none}
+body.flight-focused .topbar,body.flight-focused .hero,body.flight-focused .command,body.flight-focused .bottom,body.flight-focused footer{display:none}
+body.flight-focused .shell{padding:0;max-width:none;margin:0}
+body.flight-focused .layout{display:block}
+.flight-panel.flight-focused{position:fixed;inset:0;z-index:20;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);border:0;border-radius:0;box-shadow:none;background:#070d1c;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"instruments" "field" "status" "controls"}
+.flight-panel.flight-focused .hud{grid-area:instruments;padding:5px 10px;gap:8px;background:#111d31}
+.flight-panel.flight-focused .clock-hud{padding:3px 6px}
+.flight-panel.flight-focused .clock-hud b{font-size:clamp(1.35rem,3vw,2rem)}
+.flight-panel.flight-focused .clock-hud progress{margin-top:3px}
+.flight-panel.flight-focused .flight-field{grid-area:field;min-width:0;min-height:0;display:grid;place-items:center;overflow:hidden;background:#030713}
+.flight-panel.flight-focused .scene{width:100%;height:100%;aspect-ratio:auto}
+.flight-panel.flight-focused .scene canvas{object-fit:contain}
+@supports(width:1cqh){
+  .flight-panel.flight-focused .flight-field{container-type:size}
+  .flight-panel.flight-focused .scene{width:min(100cqw,177.7777cqh);height:auto;aspect-ratio:16/9}
+}
+.flight-panel.flight-focused .statusbar{grid-area:status;min-height:33px;padding:2px 10px;border-top:1px solid var(--line)}
+.flight-panel.flight-focused .statusbar .plain{min-height:30px;padding:3px 8px}
+.flight-panel.flight-focused .controls{grid-area:controls;min-width:0;padding:4px 8px;justify-content:center;gap:clamp(8px,3vw,50px);background:#101c30}
+.flight-panel.flight-focused .control-caption{display:none}
+.flight-panel.flight-focused .dpad{grid-template-columns:repeat(3,36px);grid-template-rows:repeat(2,36px);gap:3px}
+.flight-panel.flight-focused .dpad button{min-height:34px}
+.flight-panel.flight-focused .action-pad button{min-width:54px;min-height:48px;padding:3px 5px}
+.flight-panel.flight-focused .action-pad button span{font-size:1rem}
+.flight-panel.flight-focused .flight-utilities .plain{min-height:30px;padding:3px 6px}
+@media(max-width:430px){.flight-panel.flight-focused .hud{padding:4px 5px;gap:3px}.flight-panel.flight-focused .controls{gap:4px;justify-content:space-around}.flight-panel.flight-focused .action-pad button{min-width:48px}.flight-panel.flight-focused .flight-utilities .plain{font-size:.65rem;padding:3px 4px}.flight-panel.flight-focused .statusbar{padding:2px 6px}}
+/* Landscape phones put controls in a side rail instead of sacrificing field height. */
+@media(max-height:500px) and (orientation:landscape){
+  .flight-panel.flight-focused{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"instruments instruments" "field controls" "status status"}
+  .flight-panel.flight-focused .hud{padding:3px 8px}.flight-panel.flight-focused .clock-hud b{font-size:1.3rem}
+  .flight-panel.flight-focused .controls{flex-direction:column;padding:4px;gap:4px;justify-content:center}
+  .flight-panel.flight-focused .action-pad button{min-height:42px;min-width:47px}.flight-panel.flight-focused .flight-utilities{grid-template-columns:1fr 1fr}
+  .flight-panel.flight-focused .flight-utilities .plain{font-size:.59rem;min-height:26px;padding:2px 3px}.flight-panel.flight-focused .flight-utilities .plain span,.flight-panel.flight-focused .action-pad small{display:none}
+  .flight-panel.flight-focused .statusbar{min-height:27px}.flight-panel.flight-focused .statusbar .plain{min-height:25px}
+  .flight-panel.flight-focused .overlay-content{overflow:auto}.flight-panel.flight-focused .overlay h2{font-size:1.8rem}.flight-panel.flight-focused .overlay p{font-size:.76rem}
+}

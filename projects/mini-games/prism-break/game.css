@@ -9,14 +9,12 @@
 .board-help{font-size:.7rem;padding:3px 7px;min-height:27px;line-height:1.1}.control-note{align-items:center}
 
 /* Distinct mode cards, accessible timer and fullscreen layout. */
-.top-actions{display:flex;align-items:center;gap:7px}.fullscreen{border-color:#758fc6;color:#bdeaff;background:#182c48;white-space:nowrap}.fullscreen span:first-child{font-size:1.25rem;line-height:1}
+.top-actions{display:flex;align-items:center;gap:7px}.fullscreen{border-color:#758fc6;color:#bdeaff;background:#182c48;white-space:nowrap}
 .mode-select{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 9px}.mode-card{min-width:0;display:flex;align-items:center;text-align:left;gap:9px;padding:10px;border:1px solid #42557e;background:linear-gradient(120deg,#16243c,#1c203b);color:var(--text);border-radius:10px}.mode-card[aria-pressed=true]{border-color:#83e8ff;background:linear-gradient(120deg,#18405d,#283353);box-shadow:inset 0 0 18px #79ddff1a}.mode-icon{font-size:1.3rem;color:var(--cyan);display:grid;place-items:center;width:32px;height:32px;flex-shrink:0;border-radius:8px;background:#223950}.mode-card[data-mode=rush] .mode-icon{color:var(--gold)}.mode-card[data-mode=survival] .mode-icon{color:#ff9fae;background:#442337}.mode-card strong,.mode-card small{display:block}.mode-card strong{font-size:.88rem}.mode-card small{font-size:.69rem;color:#adbcda}.mode-tag{font-size:.52rem;letter-spacing:.08em;font-weight:800;color:var(--cyan);margin-left:auto;border:1px solid #4b6189;border-radius:40px;padding:3px 6px}.hud.timed{grid-template-columns:1.2fr .8fr .75fr .8fr .8fr auto}.timer-panel{background:#1a304b;border:1px solid #487aaa;border-radius:8px;padding:5px 7px}.timer-panel strong{color:var(--cyan);font-variant-numeric:tabular-nums}.timer-panel.urgent{background:#492137;border-color:#ff8f9d}.timer-panel.urgent strong{color:#ffadb8}.hud .hearts.damaged{color:#ff697e;text-shadow:0 0 12px #ff6983}.mode-stats{padding:13px;background:#0d1a32;border:1px solid #3c507c;border-radius:10px;margin:9px 0}.mode-stats>span{font-size:.62rem;color:var(--cyan);letter-spacing:.12em;font-weight:850}.mode-stats strong{display:block;font-size:1.7rem;color:var(--gold)}.mode-stats p{font-size:.77rem;color:var(--muted);margin:5px 0}.phase{background:#fcbbff}.hazard{background:#ff5e7e}.ghost{background:#536eab;border:1px dashed #d6c6ff}.core{background:#e8a4ff;border:2px solid #fff}.portal-key{border:2px solid #b8a1ff;background:#4f326c;border-radius:50%!important}.help-twist{margin:12px 0;padding:10px 12px;border:1px solid #546b95;background:#172d4a;border-radius:9px}.help-twist p{margin:4px 0 10px;font-size:.82rem;color:#dbe5ff}.help-twist strong{font-size:.9rem;color:var(--cyan)}
-.expanded .hero,.expanded .startbar,.expanded .mode-select,.expanded footer,.expanded .storage{display:none!important}.expanded .shell{max-width:none;padding:5px 12px}.expanded .top{margin-bottom:7px}.expanded .layout{grid-template-columns:minmax(0,1fr) minmax(210px,275px);gap:10px}.expanded .playfield{display:flex;align-items:center;justify-content:center}.expanded canvas{width:min(100%,max(250px,calc((100dvh - 220px)*1.37931)));height:auto}.expanded .arena:has(.coach:not([hidden])) canvas{width:min(100%,max(250px,calc((100dvh - 305px)*1.37931)))}.expanded .control-note{padding-bottom:7px}
 @media(max-width:1000px){.mode-tag{display:none}.mode-card{gap:6px}.mode-card small{font-size:.62rem}}
-@media(max-width:850px){.expanded .layout{grid-template-columns:minmax(0,1fr)}.expanded .sidebar{display:none}.expanded .top{padding:2px 0 6px}.expanded .shell{padding:5px}.expanded canvas{width:min(100%,max(220px,calc((100dvh - 210px)*1.37931)))}}
-@media(max-width:520px){.top-actions{gap:5px}.top-actions button{font-size:.72rem;min-height:34px;padding:6px 8px}.fullscreen span:first-child{font-size:.97rem}.mode-select{gap:5px}.mode-card{flex-direction:column;align-items:flex-start;padding:7px;gap:3px}.mode-icon{width:23px;height:23px;font-size:.9rem}.mode-card strong{font-size:.69rem}.mode-card small{font-size:.58rem;line-height:1.2}.hud.timed{grid-template-columns:1.25fr .8fr .75fr .9fr auto}.hud.timed .timer-panel{grid-row:2;grid-column:1/-1;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:10px;padding:3px}.timer-panel strong{font-size:1.05rem}.expanded .coach{padding:6px}}
+@media(max-width:520px){.top-actions{gap:5px}.top-actions button{font-size:.72rem;min-height:34px;padding:6px 8px}.mode-select{gap:5px}.mode-card{flex-direction:column;align-items:flex-start;padding:7px;gap:3px}.mode-icon{width:23px;height:23px;font-size:.9rem}.mode-card strong{font-size:.69rem}.mode-card small{font-size:.58rem;line-height:1.2}.hud.timed{grid-template-columns:1.25fr .8fr .75fr .9fr auto}.hud.timed .timer-panel{grid-row:2;grid-column:1/-1;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:10px;padding:3px}.timer-panel strong{font-size:1.05rem}}
 
-.top{position:sticky;top:0;z-index:5;background:#101b30f2;box-shadow:0 5px 14px #080c1b40;backdrop-filter:blur(8px)}.arena{scroll-margin-top:62px}.expanded .arena{scroll-margin-top:52px}
+.top{position:sticky;top:0;z-index:5;background:#101b30f2;box-shadow:0 5px 14px #080c1b40;backdrop-filter:blur(8px)}.arena{scroll-margin-top:62px}
 
 /* Compact sound controls stay with the gameplay in fullscreen and mobile. */
 .sound-controls{display:flex;gap:5px;align-items:center;flex-shrink:0}
@@ -24,3 +22,52 @@
 .audio-toggle[aria-pressed=true]{border-color:#75d5e8;color:#a9f4ff;background:#173b52}
 .audio-toggle[aria-pressed=false]{background:#1a253b;color:#abb9cf;border-color:#475572}
 @media(max-width:520px){.audio-toggle{font-size:.65rem;min-height:29px;padding:5px 8px}}
+
+/* The fullscreen button belongs to the arena HUD, not the site header. */
+.hud .hud-actions{display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:6px;white-space:nowrap}
+.hud .fullscreen{display:inline-grid;place-items:center;min-width:40px;width:40px;height:40px;padding:0;flex-shrink:0}
+.fullscreen .shrink-icon,.fullscreen[aria-pressed=true] .expand-icon{display:none}
+.fullscreen[aria-pressed=true] .shrink-icon{display:block}
+@media(max-width:520px){.hud .hud-actions{gap:4px}.hud .fullscreen{min-width:32px;width:32px;height:32px;padding:0}.hud .fullscreen svg{width:17px;height:17px}.hud .quiet:not(.fullscreen){padding:5px 6px}.hud{grid-template-columns:1.12fr .76fr .68fr .8fr auto;gap:4px}.hud.timed{grid-template-columns:1.12fr .76fr .68fr .8fr auto}}
+/* Native fullscreen targets only #game-arena. The fixed fallback hides
+   surrounding content in the same document, including keyboard destinations. */
+body.expanded{overflow:hidden;overscroll-behavior:none;background:#080d24}
+.expanded .top,.expanded .hero,.expanded .startbar,.expanded .mode-select,.expanded .sidebar,.expanded footer,.expanded .storage{display:none!important}
+.expanded .shell,.expanded .layout{margin:0;padding:0;max-width:none;display:block;min-width:0}
+.expanded .arena{
+ position:fixed;inset:0;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;
+ border:0;border-radius:0;z-index:20;overflow:hidden;background:#080d24;
+ display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr) auto;
+ grid-template-areas:"hud hud" "coach coach" "field field" "controls audio";
+ padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)
+}
+.expanded .arena:fullscreen{width:100%;height:100%}
+.expanded .arena::backdrop{background:#080d24}
+.expanded .hud{grid-area:hud;padding:6px clamp(8px,2vw,24px);background:#111e36;border-bottom:1px solid #42557a}
+.expanded .coach{grid-area:coach;margin:3px 6px;padding:5px 9px}
+.expanded .playfield{grid-area:field;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;container-type:size;background:#080d24;border:0}
+/* Fit the original 800:580 playfield to the available rectangle; do not
+   stretch or crop canvas pixels, so pointer and touch coordinates stay exact. */
+.expanded canvas{display:block;width:min(100%,calc((100vh - 155px)*1.37931));height:auto;max-width:100%;aspect-ratio:800/580;border:0}
+@supports(width:1cqh){.expanded canvas{width:min(100cqw,137.931cqh);height:auto}}
+.expanded .overlay{max-width:none}.expanded .brief{max-height:100%;overflow:auto}
+.expanded .controls{grid-area:controls;justify-self:center;width:min(100%,520px);padding:5px 8px;gap:5px}
+.expanded .controls button{min-height:35px;padding:5px 8px}
+.expanded .control-note{grid-area:audio;justify-content:center;padding:5px 9px;gap:5px;align-self:center}
+.expanded .control-note>span{display:none}
+.expanded .board-help{min-height:30px}
+@media(max-width:620px) and (orientation:portrait){
+ .expanded .arena{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto;grid-template-areas:"hud" "coach" "field" "controls" "audio"}
+ .expanded .control-note{padding:3px 6px 6px}.expanded .controls{width:100%}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .expanded .arena{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"hud hud" "coach coach" "field controls" "field audio"}
+ .expanded .hud{padding:3px 8px}.expanded .hud strong{font-size:.86rem}.expanded .hud span{font-size:.55rem}
+ .expanded .hud .quiet{min-height:31px;padding:4px 7px}.expanded .hud .fullscreen{min-width:32px;width:32px;height:32px;padding:0}
+ .expanded .controls{width:132px;align-self:center;grid-template-columns:1fr 1fr;padding:3px 6px;gap:4px}
+ .expanded .controls #launch{grid-row:1;grid-column:1/-1}.expanded .controls #left{grid-row:2;grid-column:1}.expanded .controls #right{grid-row:2;grid-column:2}.expanded .controls #restart{grid-column:1/-1}
+ .expanded .controls button{min-height:32px;padding:4px 6px;font-size:.74rem}
+ .expanded .control-note{max-width:132px;padding:3px 6px;justify-self:center}.expanded .sound-controls{gap:3px}.expanded .audio-toggle{min-height:29px;font-size:.62rem;padding:4px 5px}
+ .expanded .brief{padding:8px 12px}.expanded .brief h2{font-size:1.25rem}.expanded .brief p{font-size:.76rem;margin:4px 0 6px}.expanded .brief button{min-height:30px;padding:4px 8px;font-size:.77rem}
+ .expanded .coach h2{font-size:.82rem}.expanded .coach p{font-size:.66rem}.expanded .coach .eyebrow{font-size:.54rem}
+}

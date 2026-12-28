@@ -60,13 +60,31 @@ const shots=process.env.QA_SCREENSHOTS;
     // Distinct challenge objectives. Countdown runs only during active play; fullscreen preserves state.
     await click(p.locator('[data-mode="rush"]'));await tx('overlay-tag','REACTOR RUSH');assert(await id('timer-panel').isVisible());await tx('timer','60.0');
     await click(id('start'));await p.waitForFunction(()=>Number(document.getElementById('timer').textContent)<59.5,null,{timeout:15000});
-    await click(id('pause'));const time=await id('timer').textContent(),points=await id('score').textContent();
-    await click(id('fullscreen'));await p.waitForFunction(()=>document.body.classList.contains('expanded'));assert.equal(await id('fullscreen').getAttribute('aria-pressed'),'true');assert(await id('music-toggle').isVisible()&&await id('sfx-toggle').isVisible());await tx('timer',time);await tx('score',points);assert(await p.evaluate(()=>document.querySelector('.controls').getBoundingClientRect().bottom<=innerHeight+8),'Fullscreen controls fit viewport');
-    if(shots&&engine==='Chromium')await p.screenshot({path:path.join(shots,mobile?'mobile-fullscreen.png':'desktop-fullscreen.png')});
-    await click(id('fullscreen'));await p.waitForFunction(()=>!document.body.classList.contains('expanded'));assert.equal(await id('fullscreen').getAttribute('aria-pressed'),'false');await tx('timer',time);await tx('score',points);
-    await p.evaluate(()=>{Object.defineProperty(document.documentElement,'requestFullscreen',{configurable:true,value:undefined});Object.defineProperty(document.documentElement,'webkitRequestFullscreen',{configurable:true,value:undefined});});
-    await click(id('fullscreen'));await p.waitForFunction(()=>document.body.classList.contains('expanded'));assert.equal(await p.evaluate(()=>!!document.fullscreenElement),false);await p.keyboard.press('Escape');await p.waitForFunction(()=>!document.body.classList.contains('expanded'));await tx('timer',time);
-    await p.evaluate(()=>{delete document.documentElement.requestFullscreen;delete document.documentElement.webkitRequestFullscreen;});
+    await click(id('pause'));let time=await id('timer').textContent(),points=await id('score').textContent();
+    assert(await id('fullscreen').evaluate(b=>b.closest('#game-arena')!==null),'Fullscreen icon belongs to actual playing window');
+    const fit=async()=>{
+      await p.waitForFunction(()=>{const a=document.getElementById('game-arena'),b=a.querySelector('canvas'),field=a.querySelector('.playfield'),r=a.getBoundingClientRect(),c=b.getBoundingClientRect(),f=field.getBoundingClientRect();
+       return document.body.classList.contains('expanded')&&Math.abs(r.left)<3&&Math.abs(r.top)<3&&r.width>=innerWidth-3&&r.height>=innerHeight-12&&Math.abs(c.width/c.height-800/580)<.025&&Math.abs(c.width-Math.min(f.width,f.height*800/580))<5;
+      },null,{timeout:10000});
+      for(const selector of ['.top','.hero','.mode-select','.startbar','.sidebar','footer'])assert(!(await p.locator(selector).isVisible()),selector+' should be hidden');
+      for(const name of ['fullscreen','timer-panel','pause','music-toggle','sfx-toggle','board-help','launch','left','right'])assert(await id(name).isVisible(),name+' remains available');
+      const inside=await p.evaluate(()=>{const a=document.getElementById('game-arena').getBoundingClientRect();return [...document.querySelectorAll('#game-arena .hud,#game-arena .controls,#game-arena .control-note')].every(e=>{const r=e.getBoundingClientRect();return r.left>=a.left-2&&r.right<=a.right+2&&r.top>=a.top-2&&r.bottom<=a.bottom+2;});});assert(inside,'HUD, audio and touch controls fit game window');
+    };
+    await click(id('fullscreen'));await fit();assert.equal(await id('fullscreen').getAttribute('aria-pressed'),'true');
+    assert(await p.evaluate(()=>{const target=document.fullscreenElement||document.webkitFullscreenElement;return !target||target.id==='game-arena';}),'Native fullscreen is the arena, never the page');
+    await tx('timer',time);await tx('score',points);
+    // Actual play in the enlarged arena: resume, timer continues, pointer/touch
+    // is usable, and contextual help can be opened from native fullscreen.
+    const beforeResume=Number(time);await click(id('overlay-action'));await p.waitForFunction(n=>Number(document.getElementById('timer').textContent)<n-.2,beforeResume,{timeout:5000});await fit();
+    {const box=await id('board').boundingBox();if(mobile)await id('board').tap({position:{x:Math.round(box.width*.75),y:Math.round(box.height*.8)}});else await p.mouse.move(box.x+box.width*.75,box.y+box.height*.8);}
+    if(shots&&engine==='Chromium')await p.screenshot({path:path.join(shots,mobile?'mobile-game-only-fullscreen.png':'desktop-game-only-fullscreen.png')});
+    await click(id('board-help'));assert(await id('help-dialog').evaluate(d=>d.open));assert(await id('help-dialog').isVisible());await click(id('help-close'));await tx('overlay-tag','PAUSED');time=await id('timer').textContent();points=await id('score').textContent();
+    await click(id('fullscreen'));await p.waitForFunction(()=>!document.body.classList.contains('expanded'));assert.equal(await id('fullscreen').getAttribute('aria-pressed'),'false');assert(await p.locator('.sidebar').isVisible()&&await p.locator('.mode-select').isVisible());await tx('timer',time);await tx('score',points);
+    await id('game-arena').evaluate(a=>{Object.defineProperty(a,'requestFullscreen',{configurable:true,value:undefined});Object.defineProperty(a,'webkitRequestFullscreen',{configurable:true,value:undefined});});
+    await click(id('fullscreen'));await fit();assert.equal(await p.evaluate(()=>!!(document.fullscreenElement||document.webkitFullscreenElement)),false);
+    if(mobile){await p.setViewportSize({width:812,height:375});await fit();await tx('timer',time);if(shots&&engine==='Chromium')await p.screenshot({path:path.join(shots,'mobile-landscape-game-only-fullscreen.png')});await p.setViewportSize(viewport);await fit();}
+    await p.keyboard.press('Escape');await p.waitForFunction(()=>!document.body.classList.contains('expanded'));await tx('timer',time);await tx('score',points);
+    await id('game-arena').evaluate(a=>{delete a.requestFullscreen;delete a.webkitRequestFullscreen;});
     await click(p.locator('[data-mode="survival"]'));await tx('overlay-tag','BOMB RUN');await tx('timer','60.0');await click(id('start'));
     await p.waitForFunction(()=>document.getElementById('toast').textContent.includes('RED BOMB'),null,{timeout:15000});
     if(shots&&engine==='Chromium')await p.screenshot({path:path.join(shots,mobile?'mobile-bomb-run.png':'desktop-bomb-run.png'),fullPage:true});
@@ -79,7 +97,7 @@ const shots=process.env.QA_SCREENSHOTS;
     await context.setOffline(false);gameOnly=false;await p.reload({waitUntil:'domcontentloaded'});await wait('campaign','01 / 15');assert.equal(await id('music-toggle').getAttribute('aria-pressed'),'false');assert.equal(await id('sfx-toggle').getAttribute('aria-pressed'),'false');
     p.once('dialog',d=>d.accept());await click(id('reset-saves'));await tx('campaign','00 / 15');assert.equal(await p.evaluate(()=>localStorage.getItem('qa-other-game')),'keep');
     await p.evaluate(r=>localStorage.setItem('prism-break.v1',JSON.stringify(r)),record);await p.goto(origin+base+'privacy.html');await p.locator('#saved-game').selectOption('Prism Break');p.once('dialog',d=>d.accept());await click(p.locator('#reset'));assert.match(await p.locator('#reset-status').textContent(),/No saved data remains/);assert.equal(await p.evaluate(()=>localStorage.getItem('prism-break.audio.v1')),null);assert.equal(await p.evaluate(()=>localStorage.getItem('prism-break.v1')),null);assert.equal(await p.evaluate(()=>localStorage.getItem('qa-other-game')),'keep');
-    console.log('PASS',engine,viewport.width+'px: catalogue, 15 stages, four-step tutorial including bomb dodge, actual gameplay, Reactor Rush/Bomb Run, countdown, native/expanded fullscreen, pause/score preservation, original stereo music, real interaction SFX, separate mute/persistence, offline security, record/delete');
+    console.log('PASS',engine,viewport.width+'px: catalogue, 15 stages, four-step tutorial including bomb dodge, actual gameplay, Reactor Rush/Bomb Run, countdown, arena-only native/fallback fullscreen, landscape fit, pause/score preservation, original stereo music, real interaction SFX, separate mute/persistence, offline security, record/delete');
    }finally{await context.close();}
   }}finally{await browser.close();}
  }}finally{server.close();}

@@ -24,6 +24,41 @@
   const visuals=random(7254);
   const keyNames={ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down',ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right',' ':'brake',Shift:'boost'};
   let audio=null,soundOn=false;
+  const flightPanel=by('flight-panel'),fullButton=by('fullscreen');
+  let expanded=false,fullTransition=false,scrollBefore=0,lastFullExit=-Infinity;
+  function nativeFull(){return (document.fullscreenElement||document.webkitFullscreenElement)===flightPanel;}
+  function updateFull(on){
+    if(on===expanded)return;
+    expanded=on;clearControls();
+    document.body.classList.toggle('flight-focused',on);
+    flightPanel.classList.toggle('flight-focused',on);
+    const label=on?'Exit game fullscreen':'Enter game fullscreen';
+    fullButton.setAttribute('aria-pressed',String(on));fullButton.setAttribute('aria-label',label);fullButton.title=label;
+    lastFrame=performance.now();
+    if(on){if(screen==='flight')canvas.focus({preventScroll:true});}
+    else{lastFullExit=performance.now();window.scrollTo({top:scrollBefore,behavior:'auto'});fullButton.focus({preventScroll:true});}
+  }
+  async function toggleFull(){
+    if(fullTransition)return;
+    fullTransition=true;clearControls();
+    try{
+      if(expanded){
+        if(nativeFull()){
+          const exit=document.exitFullscreen||document.webkitExitFullscreen;
+          try{if(exit)await exit.call(document);}catch{return;}
+          if(nativeFull())return;
+        }
+        updateFull(false);
+      }else{
+        scrollBefore=window.scrollY;
+        const request=flightPanel.requestFullscreen||flightPanel.webkitRequestFullscreen;
+        try{if(request)await request.call(flightPanel);}catch{}
+        updateFull(true); // Also provides the viewport-only fallback.
+      }
+    }finally{fullTransition=false;lastFrame=performance.now();}
+  }
+  function fullChanged(){if(nativeFull())updateFull(true);else if(expanded&&!fullTransition)updateFull(false);lastFrame=performance.now();}
+
   function sound(kind){
     if(!soundOn||!audio||audio.state!=='running')return;
     const start=audio.currentTime,osc=audio.createOscillator(),gain=audio.createGain();
@@ -53,7 +88,7 @@
   function focusFlight(){
     // On phones the mission/ship panel may have scrolled far below the canvas.
     // Bring both the countdown and flight field into view before accepting a hold.
-    if(window.matchMedia('(max-width:780px)').matches)document.querySelector('.flight-panel').scrollIntoView({block:'start',behavior:'auto'});
+    if(!expanded&&window.matchMedia('(max-width:780px)').matches)document.querySelector('.flight-panel').scrollIntoView({block:'start',behavior:'auto'});
     canvas.focus({preventScroll:true});
   }
   function launch(){if(screen==='paused'){resume();return;}s=G.create(mission,loadout,mode);particles=[];clearControls();screen='flight';acc=0;lastFrame=performance.now();eventId=-1;lastTick=31;by('overlay').hidden=true;updateMenus();updateHud();setText('status','Rescue the green signals. Return to the docking ring.');focusFlight();}
@@ -86,9 +121,10 @@
   }
   function mapPointer(e){const rect=canvas.getBoundingClientRect(),scale=Math.min(rect.width/W,rect.height/H),left=rect.left+(rect.width-W*scale)/2,top=rect.top+(rect.height-H*scale)/2;return {id:e.pointerId,x:G.clamp((e.clientX-left)/scale,0,W),y:G.clamp((e.clientY-top)/scale,0,H)};}
   function bind(){
+    fullButton.addEventListener('click',toggleFull);document.addEventListener('fullscreenchange',fullChanged);document.addEventListener('webkitfullscreenchange',fullChanged);
     by('sound').addEventListener('click',toggleSound);by('launch').addEventListener('click',launch);by('next').addEventListener('click',()=>{if(screen==='result'&&s.status==='won'&&mission<G.M.length-1){mission++;brief();}});by('restart').addEventListener('click',brief);by('pause').addEventListener('click',()=>screen==='paused'?resume():pause());by('difficulty').addEventListener('change',()=>{const n=Number(by('difficulty').value);if(n>=0&&n<G.MODE.length&&screen!=='flight'&&screen!=='paused'){mode=n;brief();}});
     by('help').addEventListener('click',()=>{pause();by('manual').showModal();});by('close-help').addEventListener('click',()=>by('manual').close());
-    window.addEventListener('keydown',e=>{if(by('manual').open)return;if((e.key==='p'||e.key==='P'||e.key==='Escape')&&!e.repeat&&(screen==='flight'||screen==='paused')){e.preventDefault();screen==='paused'?resume():pause();return;}const name=Object.hasOwn(keyNames,e.key)?keyNames[e.key]:null;if(name&&screen==='flight'&&!['INPUT','SELECT','TEXTAREA'].includes(e.target?.tagName)){e.preventDefault();keys.add(name);}});
+    window.addEventListener('keydown',e=>{if(by('manual').open)return;if(e.key==='Escape'&&(expanded||nativeFull()||performance.now()-lastFullExit<300)){if(expanded&&!nativeFull()){e.preventDefault();toggleFull();}return;}if(e.key===' '&&e.target?.tagName==='BUTTON')return;if((e.key==='p'||e.key==='P'||e.key==='Escape')&&!e.repeat&&(screen==='flight'||screen==='paused')){e.preventDefault();screen==='paused'?resume():pause();return;}const name=Object.hasOwn(keyNames,e.key)?keyNames[e.key]:null;if(name&&screen==='flight'&&!['INPUT','SELECT','TEXTAREA'].includes(e.target?.tagName)){e.preventDefault();keys.add(name);}});
     window.addEventListener('keyup',e=>{if(Object.hasOwn(keyNames,e.key))keys.delete(keyNames[e.key]);});
     window.addEventListener('blur',clearControls);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
     for(const b of document.querySelectorAll('[data-key]')){
@@ -163,7 +199,7 @@
   }
   function frame(now){
     const raw=Math.max(0,(now-lastFrame)/1000),dt=G.clamp(raw,0,.25);lastFrame=now;if(!reduced&&screen!=='paused')clock+=dt;
-    if(screen==='flight'){if(raw>dt)G.advanceTime(s,raw-dt);acc+=dt;while(acc>=1/60&&s.status==='playing'){G.step(s,control(),1/60);acc-=1/60;}uiClock+=dt;if(uiClock>=.10){updateHud();uiClock=0;}if(s.status!=='playing')finish();}
+    if(screen==='flight'&&!fullTransition){if(raw>dt)G.advanceTime(s,raw-dt);acc+=dt;while(acc>=1/60&&s.status==='playing'){G.step(s,control(),1/60);acc-=1/60;}uiClock+=dt;if(uiClock>=.10){updateHud();uiClock=0;}if(s.status!=='playing')finish();}
     draw();requestAnimationFrame(frame);
   }
   bind();brief();requestAnimationFrame(frame);
