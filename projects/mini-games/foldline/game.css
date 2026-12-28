@@ -38,3 +38,15 @@ body.focused .shell,body.focused .layout{padding:0;margin:0;max-width:none;displ
  .arena.focused .gate-symbol{width:22px}
  .arena.focused .feedback{line-height:1.2}
 }
+
+/* A wider control rail in landscape makes labels fit across browser font
+   metrics; the square board is still height-limited, so it loses no area. */
+@media(max-height:520px) and (orientation:landscape){
+ .arena.focused .workspace{grid-template-columns:minmax(0,1fr) clamp(220px,34vw,280px)}
+ .arena.focused .console{gap:3px;padding:3px 2px}
+ .arena.focused .console-header .overline{margin:0;font-size:.61rem}
+ .arena.focused .gate-grid{gap:3px}.arena.focused .gate{min-height:27px;padding:3px 4px}
+ .arena.focused .explain{padding:4px;line-height:1.2}
+ .arena.focused .feedback{margin:0;min-height:20px;line-height:1.2}
+ .arena.focused .audio-row,.arena.focused .action-row{gap:3px;flex-wrap:nowrap}
+}
