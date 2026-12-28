@@ -22,7 +22,12 @@ const screenshots=process.env.QA_SCREENSHOTS;
     const links=await originals.evaluateAll(es=>es.map(e=>e.getAttribute('href')));assert(links.length>=2);assert.equal(new Set(links).size,links.length);assert(links.includes('projects/mini-games/prism-break/index.html'));assert.match(await p.locator('a.plain.all').textContent(),new RegExp('All '+links.length+' games'));
     assert.equal(await clones.count(),links.length*2);assert(await clones.evaluateAll(es=>es.every(e=>e.getAttribute('aria-hidden')==='true'&&e.querySelector('a').tabIndex===-1)));assert.deepEqual(await clones.evaluateAll(es=>es.map(e=>e.querySelector('a').getAttribute('href'))),[...links,...links]);
     assert.equal(await toggle.getAttribute('aria-label'),'Pause automatic game scrolling');await p.mouse.move(1,1);await shelf.scrollIntoViewIfNeeded();
-    const x=await pos();await p.waitForFunction(start=>document.getElementById('shelf').scrollLeft>=start+8,x,{timeout:6000});const advanced=(await pos())-x;assert(advanced>=8&&advanced<85,'Auto drift must be gentle');
+    const initial=await measure(),x=await pos(),forward=(end,start,cycle)=>((end-start)%cycle+cycle)%cycle;
+    // An initial position can be on either side of a seam; measure the
+    // actual forward displacement around the cycle rather than raw pixels.
+    try{await p.waitForFunction(({start,cycle})=>{const d=((document.getElementById('shelf').scrollLeft-start)%cycle+cycle)%cycle;return d>=8&&d<85;},{start:x,cycle:initial.cycle},{timeout:6000});}
+    catch(error){console.error('Auto drift diagnostics',initial,{start:x,end:await pos(),visible:await shelf.isVisible(),motion:await toggle.getAttribute('aria-label')});throw error;}
+    const advanced=forward(await pos(),x,initial.cycle);assert(advanced>=8&&advanced<85,'Auto drift must be gentle');
     if(!mobile){await shelf.hover();const stopped=await pos();await p.waitForTimeout(450);assert(Math.abs((await pos())-stopped)<2,'Hover pauses movement');await p.mouse.move(1,1);}
     await click(toggle);assert.equal(await toggle.getAttribute('aria-label'),'Play automatic game scrolling');const paused=await pos();await p.waitForTimeout(500);assert(Math.abs((await pos())-paused)<2,'Explicit pause stops movement');
     const metrics=await measure(),{origin:middle,cycle,step,count}=metrics;

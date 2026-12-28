@@ -55,15 +55,25 @@
   }
 
   function wrap(left) {
-    return origin + ((left - origin) % cycle + cycle) % cycle;
+    const offset = ((left - origin) % cycle + cycle) % cycle;
+    // Scroll offsets may round to whole CSS pixels. Treat the subpixel
+    // equivalent of the start as the start, not the very end of a lap.
+    return origin + (cycle - offset < 1 ? 0 : offset);
   }
 
   function measure() {
     if (!after.length) return;
     const oldCycle = cycle;
     const progress = oldCycle > 0 ? (wrap(shelf.scrollLeft) - origin) / oldCycle : 0;
-    origin = originals[0].getBoundingClientRect().left - before[0].getBoundingClientRect().left;
-    cycle = after[0].getBoundingClientRect().left - originals[0].getBoundingClientRect().left;
+    const nextOrigin = originals[0].getBoundingClientRect().left - before[0].getBoundingClientRect().left;
+    const nextCycle = after[0].getBoundingClientRect().left - originals[0].getBoundingClientRect().left;
+    if (oldCycle > 0 && Math.abs(nextOrigin - origin) < .5 && Math.abs(nextCycle - cycle) < .5) {
+      updateShelf();
+      schedule();
+      return;
+    }
+    origin = nextOrigin;
+    cycle = nextCycle;
     if (cycle > 0) shelf.scrollLeft = origin + progress * cycle;
     position = shelf.scrollLeft;
     lastFrame = 0;
