@@ -27,6 +27,23 @@ const server = createServer(async (req,res) => {
   } catch { res.writeHead(404).end(); }
 });
 const allowed = new Set(['index.html','game.css','logic.js','game.js','thumbnail.svg'].map(n=>game+n));
+async function assertFocused(page,nativeRequired=false){
+  assert.equal(await page.locator('#fullscreen').getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('#fullscreen').getAttribute('aria-label'),'Exit game fullscreen');
+  for(const selector of ['.topbar','.hero','.command','.bottom','footer'])assert.equal(await page.locator(selector).isVisible(),false,selector+' hidden in game fullscreen');
+  const geometry=await page.evaluate(()=>{
+    const panel=document.getElementById('flight-panel'),bounds=panel.getBoundingClientRect(),canvas=document.getElementById('space').getBoundingClientRect();
+    const native=document.fullscreenElement||document.webkitFullscreenElement;
+    const fit=Array.from(panel.querySelectorAll('#fullscreen,#time,#sound,#help,#pause,#restart,[data-key]')).every(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=-2&&r.top>=-2&&r.right<=innerWidth+2&&r.bottom<=innerHeight+2;});
+    return {native:native?.id||null,panel:[bounds.x,bounds.y,bounds.width,bounds.height],canvas:[canvas.x,canvas.y,canvas.width,canvas.height],fit,viewport:[innerWidth,innerHeight]};
+  });
+  if(nativeRequired)assert.equal(geometry.native,'flight-panel');
+  else assert.ok(geometry.native===null||geometry.native==='flight-panel','No whole-document fullscreen: '+JSON.stringify(geometry));
+  assert.ok(geometry.fit,JSON.stringify(geometry));
+  assert.ok(Math.abs(geometry.panel[0])<=2&&Math.abs(geometry.panel[1])<=2&&Math.abs(geometry.panel[2]-geometry.viewport[0])<=2&&Math.abs(geometry.panel[3]-geometry.viewport[1])<=2,JSON.stringify(geometry));
+  assert.ok(geometry.canvas[2]>150&&geometry.canvas[3]>75,JSON.stringify(geometry));
+  assert.ok(Math.abs(geometry.canvas[2]/geometry.canvas[3]-16/9)<.02,JSON.stringify(geometry));
+}
 async function coordinates(page,x,y) {
   return page.locator('#space').evaluate((canvas,[x,y])=>{const r=canvas.getBoundingClientRect(),scale=Math.min(r.width/960,r.height/540);return {x:r.left+(r.width-960*scale)/2+x*scale,y:r.top+(r.height-540*scale)/2+y*scale};},[x,y]);
 }
@@ -79,14 +96,31 @@ async function holdAt(page,target,until,touch) {
               await page.keyboard.press('p');
             }else{await click(page.getByRole('button',{name:'Pause'}));}
             await page.locator('#overlay-title').waitFor();assert.equal(await page.locator('#overlay-title').textContent(),'Flight paused');const paused=await page.locator('#time').textContent();await page.waitForTimeout(350);assert.equal(await page.locator('#time').textContent(),paused);
+            // Fullscreen belongs to the flight panel, never documentElement.
+            assert.equal(await page.locator('#flight-panel #fullscreen').count(),1);
+            const nativeSupported=await page.evaluate(()=>!!(document.fullscreenEnabled&&document.getElementById('flight-panel').requestFullscreen));
+            await click(page.locator('#fullscreen'));await page.waitForFunction(()=>document.body.classList.contains('flight-focused'));
+            await assertFocused(page,nativeSupported);assert.equal(await page.locator('#time').textContent(),paused);
+            if(screenshots&&engine==='Chromium')await page.screenshot({path:path.join(screenshots,mobile?'mobile-game-fullscreen.png':'desktop-game-fullscreen.png')});
+            await click(page.getByRole('button',{name:/Flight manual/}));assert.equal(await page.locator('#manual').evaluate(d=>d.open),true);await click(page.getByRole('button',{name:'Ready to fly'}));assert.equal(await page.locator('#manual').evaluate(d=>d.open),false);
+            await click(page.locator('#fullscreen'));await page.waitForFunction(()=>!document.body.classList.contains('flight-focused'));assert.equal(await page.locator('#fullscreen').getAttribute('aria-pressed'),'false');assert.equal(await page.locator('#time').textContent(),paused);assert.ok(await page.locator('.command').isVisible());
+            await page.evaluate(()=>{const el=document.getElementById('flight-panel');Object.defineProperty(el,'requestFullscreen',{value:undefined,configurable:true});Object.defineProperty(el,'webkitRequestFullscreen',{value:undefined,configurable:true});});
+            await click(page.locator('#fullscreen'));await page.waitForFunction(()=>document.body.classList.contains('flight-focused'));await assertFocused(page);assert.equal(await page.evaluate(()=>!!(document.fullscreenElement||document.webkitFullscreenElement)),false);
+            if(mobile){await page.setViewportSize({width:812,height:375});await assertFocused(page);assert.equal(await page.locator('#time').textContent(),paused);if(screenshots&&engine==='Chromium')await page.screenshot({path:path.join(screenshots,'landscape-game-fullscreen.png')});await page.setViewportSize(viewport);await assertFocused(page);}
+            await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.body.classList.contains('flight-focused'));assert.equal(await page.locator('#time').textContent(),paused);assert.equal(await page.locator('#overlay-title').textContent(),'Flight paused');
+
             await click(page.getByRole('button',{name:'Restart'}));assert.equal(await page.locator('#overlay-title').textContent(),'First Light');
             await click(page.getByRole('button',{name:/Launch mission/}));await page.locator('#overlay').waitFor({state:'hidden'});
+            await click(page.locator('#fullscreen'));await page.waitForFunction(()=>document.body.classList.contains('flight-focused'));await assertFocused(page);
+            await page.waitForFunction(()=>Number(document.getElementById('time').textContent)<29.9,{},{timeout:2500});
+
             const touch=mobile&&engine==='Chromium'?await ctx.newCDPSession(page):null;
             // Chromium mobile uses real touch start/end via the emulated input device; WebKit mobile uses tap controls plus mouse pointer steering.
             await holdAt(page,[375,180],()=>page.waitForFunction(()=>document.getElementById('cargo').textContent==='1 / 2',{},{timeout:11000}),touch);
             if(screenshots&&engine==='Chromium')await page.screenshot({path:path.join(screenshots,mobile?'mobile-flight.png':'desktop-flight.png'),fullPage:true});
             await holdAt(page,[740,340],()=>page.waitForFunction(()=>document.getElementById('cargo').textContent==='2 / 2',{},{timeout:11000}),touch);
             await holdAt(page,[100,270],()=>page.waitForFunction(()=>document.getElementById('overlay-tag').textContent==='MISSION COMPLETE',{},{timeout:13000}),touch);
+            await click(page.locator('#fullscreen'));await page.waitForFunction(()=>!document.body.classList.contains('flight-focused'));await page.evaluate(()=>{const el=document.getElementById('flight-panel');delete el.requestFullscreen;delete el.webkitRequestFullscreen;});
             assert.match(await page.locator('#overlay-title').textContent(),/Rescue successful/);assert.notEqual(await page.locator('#points').textContent(),'0');assert.equal(await page.locator('#next').isVisible(),true);assert.equal(await page.locator('#campaign-medals').textContent(),'1 / 20 sectors cleared');
             await click(page.getByRole('button',{name:/Next sector/}));assert.equal(await page.locator('#overlay-title').textContent(),'Debris Drift');
             // Exercise a real on-screen time heart in expert sector 15 while offline; a near-dock detour keeps the control check deterministic.
@@ -116,7 +150,7 @@ async function holdAt(page,target,until,touch) {
               console.log('PASS Chromium desktop: real-time 30-second countdown, urgent warning and timeout');
             }
             assert.equal(requests.length,loaded,'Unexpected offline network request');assert.deepEqual(violations,[]);assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);
-            console.log('PASS',engine,viewport.width+'px: flight UI, mission/ship selection, manual, pause/restart, full first mission, 20 sectors, expert selection, time-heart pickup +5s and reset, campaign progress, 30-second clock, score/next sector, offline, no browser errors or forbidden requests',mobile?(touch?'touch-emulated flight':'touch tap controls + pointer flight'):'keyboard and pointer controls');
+            console.log('PASS',engine,viewport.width+'px: flight UI, mission/ship selection, manual, pause/restart, native and fallback playfield-only fullscreen, mobile orientation/fit, full first mission in fullscreen, 20 sectors, expert selection, time-heart pickup +5s and reset, campaign progress, 30-second clock, score/next sector, offline, no browser errors or forbidden requests',mobile?(touch?'touch-emulated flight':'touch tap controls + pointer flight'):'keyboard and pointer controls');
           }finally{await ctx.close();}
         }
       }finally{await browser.close();}
