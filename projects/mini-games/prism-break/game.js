@@ -10,6 +10,15 @@ const palette={g:['#2a95c3','#7ee7ff','#c4f6ff'],a:['#a76632','#ffca71','#fff2b7
 const powers={wide:['W','#8df1ff','WIDE PADDLE'],multi:['M','#c2a4ff','MULTIBALL'],shield:['S','#9bf4b6','SHIELD READY'],slow:['T','#ffde80','SLOW TIME'],heart:['♥','#ff92c1','EXTRA HEART'],phase:['P','#ffd0fc','PIERCING SHOT']};
 const stars=Array.from({length:88},(_,i)=>({x:(i*193.618)%800,y:(i*83.171)%520,r:i%11===0?1.65:.6+i%5*.13,a:.25+(i%7)*.075}));
 const set=(id,v)=>{const e=$(id),s=String(v);if(e.textContent!==s)e.textContent=s;};
+const audio=globalThis.PrismAudio.create(window,p=>{
+ for(const [id,key,label] of [['music-toggle','music','Music'],['sfx-toggle','effects','SFX']]){
+  const button=$(id);button.setAttribute('aria-pressed',String(p[key]&&!p.unavailable));
+  button.disabled=p.unavailable;set(id,label+(p.unavailable?' unavailable':p[key]?' on':' off'));
+ }
+});
+$('music-toggle').addEventListener('click',()=>audio.toggle('music'));
+$('sfx-toggle').addEventListener('click',()=>audio.toggle('effects'));
+
 function rect(x,y,w,h,r=5){ctx.beginPath();if(typeof ctx.roundRect==='function'){ctx.roundRect(x,y,w,h,r);return;}r=Math.min(r,w/2,h/2);ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();}
 function fill(x,y,w,h,r,c){rect(x,y,w,h,r);ctx.fillStyle=c;ctx.fill();}
 function text(t,x,y,c='#ebf0ff',size=14,weight=700,align='center'){ctx.fillStyle=c;ctx.font=weight+' '+size+'px system-ui,sans-serif';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(t,x,y);}
@@ -23,15 +32,15 @@ function modeInfo(){const timed=mode!=='campaign',rec=best.modes[mode];$('mode-s
  for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
 }
 function stageButtons(){modeInfo();const c=$('stages');c.replaceChildren();G.STAGES.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.dataset.stage=String(i);b.textContent=String(i+1).padStart(2,'0');b.setAttribute('aria-label','Stage '+(i+1)+': '+s.name);b.setAttribute('aria-pressed',String(!state.practice&&i===level));if(best.levels[i]){b.classList.add('won');const v=document.createElement('small');v.textContent='★'.repeat(best.levels[i].stars);b.append(v);}b.addEventListener('click',()=>selectStage(i));c.append(b);});}
-function selectMode(m){if(!Object.hasOwn(G.MODES,m))return;mode=m;state=G.make(level,false,mode);screen='intro';resetFX();stageButtons();sync();}
+function selectMode(m){if(!Object.hasOwn(G.MODES,m))return;audio.pause();mode=m;state=G.make(level,false,mode);screen='intro';resetFX();stageButtons();sync();}
 function selectStage(i){if(!Number.isInteger(i)||i<0||i>=G.STAGES.length)return;level=i;selectMode('campaign');}
 function resetFX(){held.clear();particles=[];rings=[];trails.clear();toastUntil=0;$('toast').hidden=true;}
-function start(practice=false){state=G.make(level,practice,mode);screen='game';resetFX();stageButtons();sync();if(!practice)G.launch(state);sync();document.querySelector('.arena').scrollIntoView({block:'start'});board.focus({preventScroll:true});if(practice)soundlessToast('MOVE THE PADDLE LEFT OR RIGHT');}
+function start(practice=false){audio.begin(true);last=performance.now();state=G.make(level,practice,mode);screen='game';resetFX();stageButtons();sync();if(!practice)G.launch(state);sync();document.querySelector('.arena').scrollIntoView({block:'start'});board.focus({preventScroll:true});if(practice)soundlessToast('MOVE THE PADDLE LEFT OR RIGHT');}
 function exitTraining(){selectMode(mode);$('tutorial').focus({preventScroll:true});}
 function restart(){if(state.practice)start(true);else start(false);}
-function pause(){if(screen==='game'){screen='paused';held.clear();sync();}}
-function resume(){if(screen==='paused'){screen='game';last=performance.now();sync();board.focus({preventScroll:true});}}
-function launch(){if(screen==='intro'){start(false);return;}if(screen==='paused'){resume();return;}if(screen==='game'){if(G.launch(state))soundlessToast('GO!');sync();}}
+function pause(){if(screen==='game'){screen='paused';held.clear();audio.pause();sync();}}
+function resume(){if(screen==='paused'){screen='game';audio.resume();last=performance.now();sync();board.focus({preventScroll:true});}}
+function launch(){if(screen==='intro'){start(false);return;}if(screen==='paused'){resume();return;}if(screen==='game'){audio.resume();if(G.launch(state))soundlessToast('GO!');sync();}}
 function active(){return screen==='game'&&(state.status==='play'||state.status==='ready');}
 function overlay(tag,title,copy,stat,action,secondary){$('overlay').hidden=false;set('overlay-tag',tag);set('overlay-title',title);set('overlay-copy',copy);set('overlay-stat',stat);set('overlay-action',action);$('overlay-secondary').hidden=!secondary;if(secondary)set('overlay-secondary',secondary);}
 function sync(){
@@ -103,7 +112,7 @@ function drawDrop(d){if(d.kind==='bomb'){
  ctx.fillStyle='#5d172b';ctx.beginPath();ctx.arc(d.x,d.y,11,0,Math.PI*2);ctx.fill();text('!',d.x,d.y,'#fff1f4',17,950);ctx.strokeStyle='#ffabbb';ctx.lineWidth=2;ctx.beginPath();ctx.arc(d.x,d.y,15,0,Math.PI*2);ctx.stroke();return;
  }const p=powers[d.kind];ctx.shadowColor=p[1];ctx.shadowBlur=15;fill(d.x-15,d.y-13,30,26,7,p[1]);ctx.shadowBlur=0;text(p[0],d.x,d.y,'#12203b',15,900);ctx.strokeStyle='#ffffff90';rect(d.x-15,d.y-13,30,26,7);ctx.stroke();}
 function effects(events){
- for(const e of events){if(e.type==='break'||e.type==='armor'){const col=(palette[e.kind]||palette.a)[1];const n=e.type==='armor'?5:reduced?5:13;for(let i=0;i<n&&particles.length<220;i++){const a=(i/n)*Math.PI*2+e.x*.014;particles.push({x:e.x,y:e.y,vx:Math.cos(a)*(55+i*7),vy:Math.sin(a)*(55+i*7),life:.42+i*.012,max:.6,c:col,r:2+i%3});}if(rings.length<30)rings.push({x:e.x,y:e.y,r:8,life:.36,c:col});if(e.combo>=4&&e.combo%4===0)soundlessToast(e.combo+' CRYSTAL COMBO!');}
+ for(const e of events){audio.play(e);if(e.type==='break'||e.type==='armor'){const col=(palette[e.kind]||palette.a)[1];const n=e.type==='armor'?5:reduced?5:13;for(let i=0;i<n&&particles.length<220;i++){const a=(i/n)*Math.PI*2+e.x*.014;particles.push({x:e.x,y:e.y,vx:Math.cos(a)*(55+i*7),vy:Math.sin(a)*(55+i*7),life:.42+i*.012,max:.6,c:col,r:2+i%3});}if(rings.length<30)rings.push({x:e.x,y:e.y,r:8,life:.36,c:col});if(e.combo>=4&&e.combo%4===0)soundlessToast(e.combo+' CRYSTAL COMBO!');}
  else if(e.type==='power')soundlessToast(powers[e.kind][2]);else if(e.type==='life')soundlessToast('ONE HEART LOST · LAUNCH AGAIN');else if(e.type==='shield')soundlessToast('SHIELD SAVED YOUR BALL!');else if(e.type==='focus')soundlessToast('FINAL CRYSTAL · AIM ASSIST');else if(e.type==='practice-retry')soundlessToast('NO PENALTY · LAUNCH AGAIN');else if(e.type==='bomb-warning')soundlessToast('RED BOMB · DODGE!');
  else if(e.type==='bomb-hit'){soundlessToast('BOMB HIT · ONE HEART LOST');if(rings.length<30)rings.push({x:e.x,y:e.y,r:12,life:.5,c:'#ff6180'});}
  else if(e.type==='practice-bomb')soundlessToast('NO PENALTY · MOVE AWAY THIS TIME');
@@ -117,7 +126,7 @@ function frame(now){
  const realDt=Math.max(0,(now-last)/1000),dt=Math.min(.06,realDt);last=now;
  if(active()){const dir=(held.has('right')?1:0)-(held.has('left')?1:0);if(dir)G.move(state,state.paddle.x+dir*565*dt);G.step(state,dt,realDt);
   const e=state.events.splice(0);if(e.length)effects(e);
-  if(['won','lost','tutorial-done'].includes(state.status)){screen='result';held.clear();if(state.status==='won'||state.mode!=='campaign'&&!state.practice)save();}
+  if(['won','lost','tutorial-done'].includes(state.status)){screen='result';held.clear();audio.finish();if(state.status==='won'||state.mode!=='campaign'&&!state.practice)save();}
   sync();
  }
  if(toastUntil&&now>toastUntil){$('toast').hidden=true;toastUntil=0;}
