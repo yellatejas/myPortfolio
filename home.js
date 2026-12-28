@@ -29,30 +29,52 @@
   // assistive-technology destinations. Presentation copies make the loop seamless.
   const originals = [...shelf.children];
   const motion = document.getElementById('shelf-motion');
-  const PIXELS_PER_SECOND = 14;
+  const PIXELS_PER_SECOND = 16.1;
   const MANUAL_REST_MS = 7000;
-  let copies = [], cycle = 0, position = 0, lastFrame = 0, frameId = 0;
+  let before = [], after = [], origin = 0, cycle = 0, position = 0, lastFrame = 0, frameId = 0;
   let playing = !reduce.matches, visible = false, hovering = false, focused = false;
   let dragging = false, manualUntil = 0, normalizing = false;
 
   function buildCopies() {
-    const count = Math.min(originals.length, 4);
-    copies = originals.slice(0, count).map(card => {
+    function clone(card, side) {
       const copy = card.cloneNode(true);
-      copy.dataset.scrollCopy = 'true';
+      copy.dataset.scrollCopy = side;
       copy.setAttribute('aria-hidden', 'true');
+      copy.removeAttribute('id');
       copy.querySelectorAll('a').forEach(a => a.tabIndex = -1);
       copy.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
-      shelf.append(copy);
       return copy;
-    });
+    }
+    // Complete buffers on both sides allow a full viewport to scroll past
+    // either seam, even while autoplay is paused or on wide displays.
+    before = originals.map(card => clone(card, 'before'));
+    after = originals.map(card => clone(card, 'after'));
+    shelf.prepend(...before);
+    shelf.append(...after);
     shelf.dataset.motionReady = 'true';
   }
 
+  function wrap(left) {
+    const offset = ((left - origin) % cycle + cycle) % cycle;
+    // Scroll offsets may round to whole CSS pixels. Treat the subpixel
+    // equivalent of the start as the start, not the very end of a lap.
+    return origin + (cycle - offset < 1 ? 0 : offset);
+  }
+
   function measure() {
-    if (!copies.length) return;
-    cycle = copies[0].getBoundingClientRect().left - originals[0].getBoundingClientRect().left;
-    if (cycle > 0 && shelf.scrollLeft >= cycle) shelf.scrollLeft %= cycle;
+    if (!after.length) return;
+    const oldCycle = cycle;
+    const progress = oldCycle > 0 ? (wrap(shelf.scrollLeft) - origin) / oldCycle : 0;
+    const nextOrigin = originals[0].getBoundingClientRect().left - before[0].getBoundingClientRect().left;
+    const nextCycle = after[0].getBoundingClientRect().left - originals[0].getBoundingClientRect().left;
+    if (oldCycle > 0 && Math.abs(nextOrigin - origin) < .5 && Math.abs(nextCycle - cycle) < .5) {
+      updateShelf();
+      schedule();
+      return;
+    }
+    origin = nextOrigin;
+    cycle = nextCycle;
+    if (cycle > 0) shelf.scrollLeft = origin + progress * cycle;
     position = shelf.scrollLeft;
     lastFrame = 0;
     updateShelf();
@@ -60,9 +82,10 @@
   }
 
   function updateShelf() {
-    const left = shelf.scrollLeft;
-    arrows[0].disabled = left < 2 || cycle > 0 && left >= cycle - 2;
-    arrows[1].disabled = shelf.scrollWidth - shelf.clientWidth < 2;
+    const canLoop = cycle > shelf.clientWidth;
+    const overflow = shelf.scrollWidth - shelf.clientWidth > 2;
+    arrows[0].disabled = canLoop ? false : !overflow || shelf.scrollLeft < 2;
+    arrows[1].disabled = canLoop ? false : !overflow || shelf.scrollLeft >= shelf.scrollWidth - shelf.clientWidth - 2;
   }
 
   function setMotionButton() {
@@ -79,8 +102,8 @@
   function tick(now) {
     frameId = 0;
     if (canDrift(now)) {
-      if (!lastFrame) position = shelf.scrollLeft % cycle;
-      else position = (position + PIXELS_PER_SECOND * Math.min(0.1, (now - lastFrame) / 1000)) % cycle;
+      if (!lastFrame) position = wrap(shelf.scrollLeft);
+      else position = wrap(position + PIXELS_PER_SECOND * Math.min(0.1, (now - lastFrame) / 1000));
       lastFrame = now;
       shelf.scrollLeft = position;
     } else {
@@ -111,18 +134,20 @@
     resetMotion();
   }
 
-  // Native scrolling and the arrow buttons keep working. Once the presentation
-  // copy of the first card is in view, normalize to the identical original.
+  // Rebase to the identical card in the middle set before stepping.
+  // The smooth scroll can cross either seam without hitting a physical end.
   function page(direction) {
     rest();
     if (games.length < 2) return;
     const step = games[1].getBoundingClientRect().left - games[0].getBoundingClientRect().left;
     if (!(step > 0)) return;
     const count = Math.max(1, Math.round(shelf.clientWidth / step));
-    if (cycle > 0 && shelf.scrollLeft >= cycle - 2) shelf.scrollLeft = shelf.scrollLeft % cycle;
-    const offset = Math.round(shelf.scrollLeft / step);
-    const pageIndex = direction > 0 ? Math.floor(offset / count) + 1 : Math.ceil(offset / count) - 1;
-    const left = Math.max(0, Math.min(cycle || shelf.scrollWidth - shelf.clientWidth, pageIndex * count * step));
+    const canLoop = cycle > shelf.clientWidth;
+    const current = canLoop ? wrap(shelf.scrollLeft) : shelf.scrollLeft;
+    if (canLoop && Math.abs(current - shelf.scrollLeft) > 1) shelf.scrollLeft = current;
+    const offset = Math.round((current - (canLoop ? origin : 0)) / step);
+    const target = (canLoop ? origin : 0) + (offset + direction * count) * step;
+    const left = canLoop ? target : Math.max(0, Math.min(shelf.scrollWidth - shelf.clientWidth, target));
     shelf.scrollTo({left, behavior: reduce.matches ? 'instant' : 'smooth'});
   }
 
@@ -153,9 +178,10 @@
     addEventListener('pointercancel', finishDrag, {passive:true});
     shelf.addEventListener('wheel', rest, {passive:true});
     shelf.addEventListener('scroll', () => {
-      if (!normalizing && cycle > 0 && shelf.scrollLeft >= cycle) {
+      if (!normalizing && cycle > shelf.clientWidth &&
+          (shelf.scrollLeft < 2 || shelf.scrollLeft >= shelf.scrollWidth - shelf.clientWidth - 2)) {
         normalizing = true;
-        shelf.scrollLeft %= cycle;
+        shelf.scrollLeft = wrap(shelf.scrollLeft);
         normalizing = false;
       }
       updateShelf();
