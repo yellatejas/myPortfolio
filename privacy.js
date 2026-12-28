@@ -3,6 +3,7 @@
   // file's saves or clear the entire origin (other Pages sites can share it).
   if (!['https:', 'http:'].includes(location.protocol)) return;
   const games = new Map([
+    ['Foldline: Signal Geometry', ['foldline.v1', 'foldline.audio.v1']],
     ['Prism Break', ['prism-break.v1', 'prism-break.audio.v1']],
     ['Orbital Rescue', ['orbital-rescue.audio.v1']],
     ['Samurai Bow', ['samurai-bow.v1', 'stickman-bow.v1']],
