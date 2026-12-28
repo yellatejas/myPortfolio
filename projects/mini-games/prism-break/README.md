@@ -4,8 +4,11 @@ Original responsive arcade game. Use mouse, touch, arrows or A/D to move the pad
 ## Learn first
 A four-step playable, untimed tutorial teaches movement, launching and real ball collision, catching a bonus, and dodging a falling bomb with no penalties. Practice is isolated from records. How to Play remains available during gameplay. The top-right Fullscreen control uses native fullscreen where supported and a fit-to-window fallback elsewhere; exit using the same control or Escape.
 
+## Music and sound
+"Crystal Current" is a new original 32-second electronic arcade loop composed and synthesized entirely in `audio.js` (stereo 22.05 kHz, sixteen bars, no third-party samples or recordings). Crystal hits, launch, paddle bounces, armor, power-ups, portals, bombs, tutorial progress, victory and defeat have distinct gentle synthesized cues. Audio starts only from an intentional player action, music stops on pause/help/background or results, and it resumes at the same point. Separate Music and SFX buttons remain available during fullscreen; mute preferences are saved on-device in `prism-break.audio.v1`. The sound engine yields while creating the loop, catches unavailable audio/storage, bounds concurrent cues and has no network access or dependencies. Visual feedback always works without audio.
+
 ## Privacy and security
-Static HTML/CSS/JS and original vector art, optimized local WebP cover. No accounts, ads, PII, analytics, audio, external runtime dependencies or gameplay network. Restrictive CSP, bounded versioned local record schema (prism-break.v1, supports legacy campaign-only records), game-specific reset in game and portfolio Privacy page. Full QA and explicit owner PR approval before publishing.
+Static HTML/CSS/JS and original vector art, optimized local WebP cover. No accounts, ads, PII, analytics, external runtime dependencies or gameplay network. Restrictive CSP, bounded versioned local record schema (prism-break.v1, supports legacy campaign-only records), game-specific record reset in game and full record/audio-settings reset on the portfolio Privacy page. Full QA and explicit owner PR approval before publishing.
 
 ## QA
 Run node --test projects/mini-games/prism-break/logic.test.cjs and node _checks/verify.cjs. Pinned test-only browser workflow validates Chromium and WebKit desktop/mobile, real tutorial interactions, both challenge modes, fullscreen, help, pause and exit, isolated record deletion, zero prohibited network attempts, screenshots and catalog integration. Browser emulation is not physical device coverage.
