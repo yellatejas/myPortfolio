@@ -4,6 +4,7 @@
   if (!['https:', 'http:'].includes(location.protocol)) return;
   const games = new Map([
     ['Prism Break', ['prism-break.v1', 'prism-break.audio.v1']],
+    ['Orbital Rescue', ['orbital-rescue.audio.v1']],
     ['Samurai Bow', ['samurai-bow.v1', 'stickman-bow.v1']],
     ['Science Olympiad', ['science-olympiad.v1']],
     ['Math Olympiad', ['math-olympiad.v1']],

@@ -23,7 +23,17 @@
   const best=Array(G.M.length).fill(null);let particles=[],lastFrame=performance.now(),acc=0,keys=new Set(),pad=new Map(),pointer=null,clock=0,uiClock=0,lastTick=31;
   const visuals=random(7254);
   const keyNames={ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down',ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right',' ':'brake',Shift:'boost'};
-  let audio=null,soundOn=false;
+  let wasBoosting=false;
+  const audio=globalThis.OrbitalAudio.create(window,p=>{
+    for(const [id,key,label] of [['music','music','Music'],['sound','effects','SFX']]){
+      const button=by(id);button.setAttribute('aria-pressed',String(p[key]&&!p.unavailable));
+      button.disabled=p.unavailable;setText(id,label+(p.unavailable?' unavailable':p[key]?' on':' off'));
+    }
+    by('audio-retry').hidden=!p.blocked||p.unavailable;
+    by('silent-audio').hidden=!p.silentSupported;
+    by('silent-audio').setAttribute('aria-pressed',String(p.silentPlayback));
+    setText('silent-audio','Play in Silent Mode: '+(p.silentPlayback?'on':'off'));
+  });
   const flightPanel=by('flight-panel'),fullButton=by('fullscreen');
   let expanded=false,fullTransition=false,scrollBefore=0,lastFullExit=-Infinity;
   function nativeFull(){return (document.fullscreenElement||document.webkitFullscreenElement)===flightPanel;}
@@ -59,19 +69,7 @@
   }
   function fullChanged(){if(nativeFull())updateFull(true);else if(expanded&&!fullTransition)updateFull(false);lastFrame=performance.now();}
 
-  function sound(kind){
-    if(!soundOn||!audio||audio.state!=='running')return;
-    const start=audio.currentTime,osc=audio.createOscillator(),gain=audio.createGain();
-    osc.type=kind==='impact'?'triangle':'sine';const f=kind==='impact'?125:kind==='success'?620:kind==='pickup'?480:270;
-    osc.frequency.setValueAtTime(f,start);osc.frequency.exponentialRampToValueAtTime(kind==='impact'?48:f*1.38,start+.16);
-    gain.gain.setValueAtTime(.001,start);gain.gain.exponentialRampToValueAtTime(.075,start+.015);gain.gain.exponentialRampToValueAtTime(.001,start+.21);
-    osc.connect(gain);gain.connect(audio.destination);osc.start(start);osc.stop(start+.22);
-  }
-  async function toggleSound(){
-    if(soundOn){soundOn=false;by('sound').setAttribute('aria-pressed','false');setText('sound','Sound off');return;}
-    try{const A=window.AudioContext||window.webkitAudioContext;if(!A)throw Error('Audio unavailable');if(!audio)audio=new A();await audio.resume();soundOn=true;by('sound').setAttribute('aria-pressed','true');setText('sound','Sound on');sound('pickup');}
-    catch{soundOn=false;setText('sound','Sound unavailable');}
-  }
+  const sound=kind=>audio.play(kind);
   const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
   const shipPaths=['M4 21 20 3 36 21 26 19 20 29 14 19Z','M20 2 38 26 25 20 20 29 15 20 2 26Z','M20 3 34 12 38 26 24 23 20 29 16 23 2 26 6 12Z'];
   function setText(id,msg){const el=by(id);if(el.textContent!==String(msg))el.textContent=msg;}
@@ -84,18 +82,18 @@
   }
   function updateMenus(){const busy=screen==='flight'||screen==='paused';for(const b of document.querySelectorAll('.mission,.ship'))b.disabled=busy;by('difficulty').disabled=busy;by('pause').disabled=!busy;by('pause').textContent=screen==='paused'?'Resume':'Pause';setText('mission-index',String(mission+1).padStart(2,'0')+'/'+String(G.M.length).padStart(2,'0'));setText('total',String(best.reduce((n,b)=>n+(b?.points||0),0)).padStart(5,'0'));const cleared=best.filter(Boolean).length;setText('campaign-medals',cleared+' / '+G.M.length+' sectors cleared');by('campaign-progress').max=G.M.length;by('campaign-progress').value=cleared;}
   function clearControls(){keys.clear();pad.clear();pointer=null;for(const b of document.querySelectorAll('[data-key]'))b.classList.remove('active');}
-  function brief(){clearControls();s=G.create(mission,loadout,mode);particles=[];screen='brief';eventId=-1;lastTick=31;by('overlay').hidden=false;by('result-stats').hidden=true;by('next').hidden=true;setText('overlay-tag','SECTOR '+String(mission+1).padStart(2,'0')+' / '+String(G.M.length).padStart(2,'0'));setText('overlay-title',s.m.name);setText('overlay-copy',s.m.desc);setText('mission-intel','30 SEC · '+s.m.rocks.length+' DEBRIS · '+s.m.planets.length+' GRAVITY '+(s.m.planets.length===1?'WELL':'WELLS')+(s.m.heatZones.length?' · '+s.m.heatZones.length+' HEAT ZONE'+(s.m.heatZones.length===1?'':'S'):'')+(s.m.pods.some(p=>p.period)?' · '+s.m.pods.filter(p=>p.period).length+' DRIFTING PODS':'')+(s.hearts.length?' · '+s.hearts.length+' TIME HEART'+(s.hearts.length===1?'':'S')+' (+5s each)':''));setText('overlay-tip',s.m.tip);setText('launch','Launch mission ↗');buildMenus();updateMenus();updateHud();setText('status','Mission ready. Choose your flight path.');draw();}
+  function brief(){audio.pause();wasBoosting=false;clearControls();s=G.create(mission,loadout,mode);particles=[];screen='brief';eventId=-1;lastTick=31;by('overlay').hidden=false;by('result-stats').hidden=true;by('next').hidden=true;setText('overlay-tag','SECTOR '+String(mission+1).padStart(2,'0')+' / '+String(G.M.length).padStart(2,'0'));setText('overlay-title',s.m.name);setText('overlay-copy',s.m.desc);setText('mission-intel','30 SEC · '+s.m.rocks.length+' DEBRIS · '+s.m.planets.length+' GRAVITY '+(s.m.planets.length===1?'WELL':'WELLS')+(s.m.heatZones.length?' · '+s.m.heatZones.length+' HEAT ZONE'+(s.m.heatZones.length===1?'':'S'):'')+(s.m.pods.some(p=>p.period)?' · '+s.m.pods.filter(p=>p.period).length+' DRIFTING PODS':'')+(s.hearts.length?' · '+s.hearts.length+' TIME HEART'+(s.hearts.length===1?'':'S')+' (+5s each)':''));setText('overlay-tip',s.m.tip);setText('launch','Launch mission ↗');buildMenus();updateMenus();updateHud();setText('status','Mission ready. Choose your flight path.');draw();}
   function focusFlight(){
     // On phones the mission/ship panel may have scrolled far below the canvas.
     // Bring both the countdown and flight field into view before accepting a hold.
     if(!expanded&&window.matchMedia('(max-width:780px)').matches)document.querySelector('.flight-panel').scrollIntoView({block:'start',behavior:'auto'});
     canvas.focus({preventScroll:true});
   }
-  function launch(){if(screen==='paused'){resume();return;}s=G.create(mission,loadout,mode);particles=[];clearControls();screen='flight';acc=0;lastFrame=performance.now();eventId=-1;lastTick=31;by('overlay').hidden=true;updateMenus();updateHud();setText('status','Rescue the green signals. Return to the docking ring.');focusFlight();}
-  function pause(){if(screen!=='flight')return;screen='paused';clearControls();s.thrusting=s.boosting=s.braking=false;by('overlay').hidden=false;by('result-stats').hidden=true;by('next').hidden=true;setText('overlay-tag','HOLDING POSITION');setText('mission-intel',Math.max(0,s.limit-s.elapsed).toFixed(1)+' SECONDS REMAINING');setText('overlay-title','Flight paused');setText('overlay-copy','Your mission timer is stopped. Resume when ready.');setText('overlay-tip','Momentum is preserved when you resume.');setText('launch','Resume flight →');setText('status','Flight paused.');updateMenus();draw();}
-  function resume(){if(screen!=='paused')return;screen='flight';acc=0;lastFrame=performance.now();clearControls();by('overlay').hidden=true;updateMenus();setText('status','Flight resumed.');focusFlight();}
+  function launch(){if(screen==='paused'){resume();return;}audio.begin(true);sound('launch');wasBoosting=false;s=G.create(mission,loadout,mode);particles=[];clearControls();screen='flight';acc=0;lastFrame=performance.now();eventId=-1;lastTick=31;by('overlay').hidden=true;updateMenus();updateHud();setText('status','Rescue the green signals. Return to the docking ring.');focusFlight();}
+  function pause(){if(screen!=='flight')return;screen='paused';audio.pause();wasBoosting=false;clearControls();s.thrusting=s.boosting=s.braking=false;by('overlay').hidden=false;by('result-stats').hidden=true;by('next').hidden=true;setText('overlay-tag','HOLDING POSITION');setText('mission-intel',Math.max(0,s.limit-s.elapsed).toFixed(1)+' SECONDS REMAINING');setText('overlay-title','Flight paused');setText('overlay-copy','Your mission timer is stopped. Resume when ready.');setText('overlay-tip','Momentum is preserved when you resume.');setText('launch','Resume flight →');setText('status','Flight paused.');updateMenus();draw();}
+  function resume(){if(screen!=='paused')return;screen='flight';audio.resume();acc=0;lastFrame=performance.now();clearControls();by('overlay').hidden=true;updateMenus();setText('status','Flight resumed.');focusFlight();}
   function finish(){
-    screen='result';clearControls();const win=s.status==='won',sc=G.score(s);sound(win?'success':'impact');
+    screen='result';clearControls();const win=s.status==='won',sc=G.score(s);sound(win?'success':'failure');audio.finish();
     if(win&&(!best[mission]||sc.points>best[mission].points||sc.stars>best[mission].stars)){const old=best[mission];best[mission]={points:Math.max(sc.points,old?.points||0),stars:Math.max(sc.stars,old?.stars||0)};}
     by('overlay').hidden=false;by('result-stats').hidden=false;by('next').hidden=!win||mission===G.M.length-1;
     setText('overlay-tag',win?'MISSION COMPLETE':'MISSION INCOMPLETE');setText('mission-intel',win?(s.limit-s.elapsed).toFixed(1)+' SECONDS TO SPARE':s.rescued+' / '+s.pods.length+' CREW RESCUED');setText('overlay-title',win?(mission===G.M.length-1?'Crew recovered.':'Rescue successful!'):'Return to command');setText('overlay-copy',win?'All '+s.rescued+' crew members are safely aboard. Fly again for a higher medal or move to the next sector.':s.event);setText('overlay-tip',win?stars(sc.stars)+'  '+sc.rank+' FLIGHT':'Tip: '+s.m.tip);setText('rank',win?sc.rank:'—');setText('points',sc.points.toLocaleString('en-US'));setText('result-time',Math.ceil(s.elapsed)+'s');setText('launch',win?'Fly again ↻':'Retry mission ↻');buildMenus();updateMenus();updateHud();setText('status',s.event);
@@ -103,11 +101,12 @@
   function updateHud(){
     const remaining=Math.max(0,s.limit-s.elapsed),whole=Math.ceil(remaining);
     setText('time',remaining.toFixed(1));by('time-bar').max=s.limit;by('time-bar').value=remaining;const bonus=by('time-bonus');bonus.hidden=!s.hearts.length;setText('time-bonus','♥ +'+s.timeBonus+'s · '+s.hearts.filter(h=>h.used).length+'/'+s.hearts.length);bonus.classList.toggle('earned',s.timeBonus>0);by('clock-hud').classList.toggle('urgent',remaining<=10);
-    if(screen==='flight'&&whole!==lastTick){lastTick=whole;if(whole>0&&whole<=5)sound('alert');if(whole===10)setText('status','Ten seconds left! Return to the station when the crew is aboard.');}by('fuel-bar').max=s.maxFuel;by('fuel-bar').value=s.fuel;by('hull-bar').max=s.maxShield;by('hull-bar').value=s.shield;setText('heat',Math.round(s.heat)+'%');by('heat-bar').value=s.heat;by('heat').classList.toggle('hot',s.heat>=75||s.overheated);
+    if(screen==='flight'&&whole!==lastTick){lastTick=whole;if(whole>0&&whole<=5)sound('countdown');if(whole===10){sound('alert');setText('status','Ten seconds left! Return to the station when the crew is aboard.');}}by('fuel-bar').max=s.maxFuel;by('fuel-bar').value=s.fuel;by('hull-bar').max=s.maxShield;by('hull-bar').value=s.shield;setText('heat',Math.round(s.heat)+'%');by('heat-bar').value=s.heat;by('heat').classList.toggle('hot',s.heat>=75||s.overheated);
     // Display percentages relative to ship capacity, not raw tank units.
     setText('fuel',Math.round(100*s.fuel/s.maxFuel)+'%');setText('hull',Math.round(100*s.shield/s.maxShield)+'%');setText('cargo',s.rescued+' / '+s.pods.length);
     const speed=Math.round(Math.hypot(s.vx,s.vy));setText('speed','ΔV '+speed);setText('sector',s.m.zone);const field=G.gravity(s);setText('field','GRAV '+Math.round(Math.hypot(field.x,field.y))+' · HEAT '+Math.round(s.thermal)+(s.overheated?' LOCK':''));const target=G.objective(s);setText('guidance',s.rescued===s.pods.length?'OBJECTIVE: RETURN TO DOCK':'OBJECTIVE: ESCAPE POD');setText('distance',Math.round(G.dist(s,target))+' m');
-    if(screen==='flight'&&s.eventId!==eventId){eventId=s.eventId;setText('status',s.event);if(s.eventId>0)sound(s.event.includes('impact')?'impact':s.event.includes('pod')||s.event.includes('aboard')||s.event.includes('cell')||s.event.includes('Time heart')?'pickup':'alert');}
+    if(screen==='flight'&&s.eventId!==eventId){eventId=s.eventId;setText('status',s.event);if(s.eventId>0)sound(s.event.includes('impact')?'impact':s.event.includes('Time heart')?'heart':s.event.includes('overheated')?'overheat':s.event.includes('pod')||s.event.includes('aboard')||s.event.includes('cell')?'pickup':'alert');}
+    if(screen==='flight'&&s.boosting&&!wasBoosting)sound('boost');wasBoosting=screen==='flight'&&s.boosting;
   }
   function control(){
     const held=name=>keys.has(name)||Array.from(pad.values()).includes(name);
@@ -122,7 +121,11 @@
   function mapPointer(e){const rect=canvas.getBoundingClientRect(),scale=Math.min(rect.width/W,rect.height/H),left=rect.left+(rect.width-W*scale)/2,top=rect.top+(rect.height-H*scale)/2;return {id:e.pointerId,x:G.clamp((e.clientX-left)/scale,0,W),y:G.clamp((e.clientY-top)/scale,0,H)};}
   function bind(){
     fullButton.addEventListener('click',toggleFull);document.addEventListener('fullscreenchange',fullChanged);document.addEventListener('webkitfullscreenchange',fullChanged);
-    by('sound').addEventListener('click',toggleSound);by('launch').addEventListener('click',launch);by('next').addEventListener('click',()=>{if(screen==='result'&&s.status==='won'&&mission<G.M.length-1){mission++;brief();}});by('restart').addEventListener('click',brief);by('pause').addEventListener('click',()=>screen==='paused'?resume():pause());by('difficulty').addEventListener('change',()=>{const n=Number(by('difficulty').value);if(n>=0&&n<G.MODE.length&&screen!=='flight'&&screen!=='paused'){mode=n;brief();}});
+    by('music').addEventListener('click',()=>audio.toggle('music'));
+    by('sound').addEventListener('click',()=>audio.toggle('effects'));
+    by('audio-retry').addEventListener('click',()=>audio.retry());
+    by('retry-audio').addEventListener('click',()=>{audio.retry();setText('audio-help-status','Audio retry requested. Resume flight to check the sound.');});
+    by('silent-audio').addEventListener('click',()=>audio.toggle('silentPlayback'));by('launch').addEventListener('click',launch);by('next').addEventListener('click',()=>{if(screen==='result'&&s.status==='won'&&mission<G.M.length-1){mission++;brief();}});by('restart').addEventListener('click',brief);by('pause').addEventListener('click',()=>screen==='paused'?resume():pause());by('difficulty').addEventListener('change',()=>{const n=Number(by('difficulty').value);if(n>=0&&n<G.MODE.length&&screen!=='flight'&&screen!=='paused'){mode=n;brief();}});
     by('help').addEventListener('click',()=>{pause();by('manual').showModal();});by('close-help').addEventListener('click',()=>by('manual').close());
     window.addEventListener('keydown',e=>{if(by('manual').open)return;if(e.key==='Escape'&&(expanded||nativeFull()||performance.now()-lastFullExit<300)){if(expanded&&!nativeFull()){e.preventDefault();toggleFull();}return;}if(e.key===' '&&e.target?.tagName==='BUTTON')return;if((e.key==='p'||e.key==='P'||e.key==='Escape')&&!e.repeat&&(screen==='flight'||screen==='paused')){e.preventDefault();screen==='paused'?resume():pause();return;}const name=Object.hasOwn(keyNames,e.key)?keyNames[e.key]:null;if(name&&screen==='flight'&&!['INPUT','SELECT','TEXTAREA'].includes(e.target?.tagName)){e.preventDefault();keys.add(name);}});
     window.addEventListener('keyup',e=>{if(Object.hasOwn(keyNames,e.key))keys.delete(keyNames[e.key]);});

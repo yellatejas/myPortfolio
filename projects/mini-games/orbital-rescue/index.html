@@ -7,9 +7,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Orbital Rescue: Signal Lost | Mini Games</title>
   <link rel="icon" href="thumbnail.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="game.css?v=flight-focus-1">
+  <link rel="stylesheet" href="game.css?v=flight-audio-1">
   <script defer src="logic.js?v=time-hearts-1"></script>
-  <script defer src="game.js?v=flight-focus-1"></script>
+  <script defer src="audio.js?v=1"></script>
+  <script defer src="game.js?v=flight-audio-1"></script>
 </head>
 <body>
 <main class="shell">
@@ -66,7 +67,7 @@
           <button type="button" data-key="right" class="right" aria-label="Thrust right">→</button>
         </div>
         <div class="control-caption"><strong>Flight controls</strong><span>Hold a direction, or drag on the starfield. Coast when you release.</span></div>
-        <div class="flight-utilities" aria-label="Flight options"><button id="sound" class="plain" type="button" aria-pressed="false">Sound off</button><button id="help" class="plain" type="button">Flight manual <span aria-hidden="true">?</span></button></div>
+        <div class="flight-utilities" aria-label="Flight audio and help"><button id="music" class="plain audio-control" type="button" aria-label="Music" aria-pressed="true">Music on</button><button id="sound" class="plain audio-control" type="button" aria-label="Sound effects (SFX)" aria-pressed="true">SFX on</button><button id="audio-retry" class="plain" type="button" hidden>Enable audio</button><button id="help" class="plain" type="button">Flight manual <span aria-hidden="true">?</span></button></div>
         <div class="action-pad">
           <button type="button" data-key="brake" aria-label="Brake"><span>◉</span> BRAKE<small>SPACE</small></button>
           <button type="button" data-key="boost" aria-label="Boost"><span>»</span> BOOST<small>SHIFT</small></button>
@@ -93,7 +94,8 @@
 </main>
 <dialog id="manual" aria-labelledby="manual-title">
   <div class="manual-inner"><p class="kicker">PILOT BRIEFING</p><h2 id="manual-title">Flight manual</h2>
-  <ul><li><strong>Thrust:</strong> arrows / WASD, hold direction buttons, or drag on the starfield.</li><li><strong>Brake:</strong> space or Brake reduces velocity; boost uses Shift or Boost and produces heat.</li><li><strong>Rescue:</strong> reach the green signal at low speed. After all pods, fly to the blue docking ring and slow down.</li><li><strong>Hazards:</strong> planets attract your ship; moving rocks damage your hull on contact. Orange heat zones pulse with solar flares; in expert sectors they can drift. Moving pods have green drift tracks; approach at a safe relative speed. Overheating locks boost and can damage your hull until you escape and cool down. Yellow cells restore fuel. Turn on sound using the Sound control if you want audio feedback.</li><li><strong>Countdown:</strong> all sectors and all difficulty settings start with a 30-second countdown. Sectors 13–20 contain one or two pink time hearts; each can be collected once for five extra seconds. Resume preserves the remaining time. The timer flashes red at ten seconds.</li><li><strong>Score:</strong> earn points for saving crew, remaining time, fuel and hull. Gold needs par time and healthy hull. Ace earns more points.</li><li><strong>Fullscreen:</strong> Select the four-corner icon in the flight panel to focus on the starfield, timer and controls only. Select the icon again or press Escape to exit; the mission continues from its current state.</li><li><strong>Pause:</strong> P or Pause. Progress and medals last for this session only. Try each ship and difficulty.</li></ul>
+  <ul><li><strong>Thrust:</strong> arrows / WASD, hold direction buttons, or drag on the starfield.</li><li><strong>Brake:</strong> space or Brake reduces velocity; boost uses Shift or Boost and produces heat.</li><li><strong>Rescue:</strong> reach the green signal at low speed. After all pods, fly to the blue docking ring and slow down.</li><li><strong>Hazards:</strong> planets attract your ship; moving rocks damage your hull on contact. Orange heat zones pulse with solar flares; in expert sectors they can drift. Moving pods have green drift tracks; approach at a safe relative speed. Overheating locks boost and can damage your hull until you escape and cool down. Yellow cells restore fuel. Distinct sound effects warn about impacts, overheating, countdown and rescue signals.</li><li><strong>Countdown:</strong> all sectors and all difficulty settings start with a 30-second countdown. Sectors 13–20 contain one or two pink time hearts; each can be collected once for five extra seconds. Resume preserves the remaining time. The timer flashes red at ten seconds.</li><li><strong>Score:</strong> earn points for saving crew, remaining time, fuel and hull. Gold needs par time and healthy hull. Ace earns more points.</li><li><strong>Fullscreen:</strong> Select the four-corner icon in the flight panel to focus on the starfield, timer and controls only. Select the icon again or press Escape to exit; the mission continues from its current state.</li><li><strong>Pause:</strong> P or Pause. Progress and medals last for this session only. Try each ship and difficulty.</li></ul>
+  <div class="audio-help"><strong>Audio settings</strong><p>Music and SFX start after you tap Launch. Use the switches below the starfield to turn either off. On iPhone, turn Silent Mode off and raise media volume. If audio is interrupted, tap Retry audio and resume flight.</p><div class="audio-help-actions"><button type="button" id="retry-audio" class="secondary">Retry audio</button><button type="button" id="silent-audio" class="secondary" aria-pressed="false" hidden>Play in Silent Mode: off</button></div><p class="subnote">When available, playing in Silent Mode is optional and can interrupt other media on your device.</p><p id="audio-help-status" role="status"></p></div>
   <button type="button" id="close-help" class="primary">Ready to fly</button></div>
 </dialog>
 </body>
