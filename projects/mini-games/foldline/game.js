@@ -3,11 +3,20 @@
 const G=globalThis.Foldline,levels=globalThis.FoldlineLevels,$=id=>document.getElementById(id),arena=$('arena'),board=$('board');
 if(!G||!levels||!globalThis.FoldlineAudio){return;}
 const actNames=['01 · Mirrors','02 · Key signals','03 · Locked routes','04 · Constellations'];
-const lessonText=[
- 'The cyan stencil and gold dock face each other. The vertical gate is selected: press Fold stencil to mirror it onto the dock.',
- 'Choose the vertical gate first. Then choose the diagonal gate: changing the order changes the final position.',
- 'The diagonal is blocked by a barrier. Mirror vertically first to collect the teal seal, then use the diagonal to dock.'
-];
+const guidedCount=8;
+const simpleGate=id=>id[0]==='x'?'Flip left ↔ right':id[0]==='y'?'Flip up ↕ down':id==='d'?'Flip across rising diagonal':id==='a'?'Flip across falling diagonal':id==='r'?'Turn right 90°':'Turn left 90°';
+const gateLabel=id=>simpleGate(id)+(level.gates.filter(g=>g[0]===id[0]).length>1?' · '+id[1]:'');
+const guideWhy=id=>id[0]==='x'?'The purple vertical line flips your shape left/right.':id[0]==='y'?'The horizontal line flips your shape up/down.':id==='d'||id==='a'?'The diagonal line flips your shape across it.':'The purple circle marks the center of the turn.';
+const actionName=id=>id==='r'||id==='l'?'Turn shape':'Flip shape';
+let guideSkipped=false,guideRoute=null;
+const beginner=()=>lesson<0&&mode==='campaign'&&index<guidedCount;
+const guided=()=>!guideSkipped&&(lesson>=0||beginner());
+const unlimited=()=>lesson>=0||beginner();
+function nextGuide(){
+ if(!guided()||run.status!=='play')return null;
+ const key=G.stateKey(run.p,run.mask);if(guideRoute?.key!==key)guideRoute={key,gate:G.solve(level,run)?.[0]??null};
+ return guideRoute.gate;
+}
 const C={cyan:'#7ce8d2',gold:'#ffdb8b',violet:'#c8a3ff',red:'#f27c88',muted:'#8ca1c5'};
 let mode='campaign',index=0,lesson=-1,level=levels[0],run=G.makeRun(level),selected=level.gates[0],screen='welcome',focusMode=false,changingFull=false,wasNative=false,scrollBefore=0,storageOK=true,records=G.clean(null,levels.length),day=new Date().toISOString().slice(0,10),labSeed=Date.now()>>>0;
 try{records=G.clean(localStorage.getItem(G.STORE),levels.length);}catch{storageOK=false;$('storage').textContent='Local storage is unavailable. Records are session-only.';}
@@ -34,8 +43,8 @@ function drawGate(parent,id,on){
 function draw(){
  const frag=document.createDocumentFragment();add(frag,'rect',{x:36,y:36,width:448,height:448,rx:15,fill:'#121f37',stroke:'#536989','stroke-width':1.5});
  for(let y=0;y<9;y++)for(let x=0;x<9;x++)add(frag,'rect',{x:X(x)-23,y:Y(y)-23,width:46,height:46,rx:4,fill:(x+y)%2?'#192943':'#17263e',stroke:'#283c56','stroke-width':.8});
- for(let i=0;i<9;i++){add(frag,'text',{x:X(i),y:505,fill:'#a8bbd2','font-size':12,'text-anchor':'middle'},i);add(frag,'text',{x:22,y:Y(i)+4,fill:'#a8bbd2','font-size':12,'text-anchor':'middle'},i);}
- add(frag,'text',{x:488,y:505,fill:C.cyan,'font-size':12,'font-weight':800},'x →');add(frag,'text',{x:8,y:29,fill:C.cyan,'font-size':12,'font-weight':800},'y ↑');
+ if(!guided())for(let i=0;i<9;i++){add(frag,'text',{x:X(i),y:505,fill:'#a8bbd2','font-size':12,'text-anchor':'middle'},i);add(frag,'text',{x:22,y:Y(i)+4,fill:'#a8bbd2','font-size':12,'text-anchor':'middle'},i);}
+ if(!guided()){add(frag,'text',{x:488,y:505,fill:C.cyan,'font-size':12,'font-weight':800},'x →');add(frag,'text',{x:8,y:29,fill:C.cyan,'font-size':12,'font-weight':800},'y ↑');}else{add(frag,'text',{x:36,y:25,fill:C.cyan,'font-size':15,'font-weight':850},'TEAL SHAPE → GOLD OUTLINE');}
  for(const id of level.gates)if(id!==selected)drawGate(frag,id,false);
  for(const p of level.blocks){drawTile(frag,p,{fill:'#562b49',stroke:'#b95573','stroke-width':2});const [x,y]=p;add(frag,'path',{d:'M'+(X(x)-13)+' '+(Y(y)-13)+'l26 26m0-26-26 26',stroke:'#f48394','stroke-width':2.2,opacity:.8});}
  for(let i=0;i<level.seals.length;i++){const p=level.seals[i],used=!!(run.mask&(1<<i)),x=X(p[0]),y=Y(p[1]);add(frag,'circle',{cx:x,cy:y,r:17,fill:used?'#124b4b':'#1c5865',stroke:used?'#82c9ba':'#85f0ed','stroke-width':2.3,'stroke-dasharray':used?'4 3':'none'});add(frag,'text',{x,y:y+5,'font-size':18,'font-weight':800,fill:used?'#83d3c4':'#98ffff','text-anchor':'middle'},used?'✓':'✦');}
@@ -71,38 +80,49 @@ function modeUI(){
  else if(mode==='lab'){set('challenge-description','Remix a new solvable board at any time.');set('challenge-record','Lab boards are practice: campaign records stay separate.');}
 }
 function gatesUI(){
- const frag=document.createDocumentFragment();level.gates.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.className='gate';b.dataset.gate=id;b.setAttribute('aria-label',(i+1)+': '+G.gates[id][1]);const icon=document.createElement('span');icon.className='gate-symbol';icon.textContent=G.gates[id][0];const name=document.createElement('span');name.textContent=id==='r'?'Turn 90° right':id==='l'?'Turn 90° left':id==='a'?'Mirror x+y=8':G.gates[id][1];const key=document.createElement('span');key.className='gate-key';key.textContent=String(i+1);b.append(icon,name,key);b.addEventListener('click',()=>select(id));frag.append(b);});$('gates').replaceChildren(frag);
+ const frag=document.createDocumentFragment();level.gates.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.className='gate';b.dataset.gate=id;b.setAttribute('aria-label',(i+1)+': '+gateLabel(id));const icon=document.createElement('span');icon.className='gate-symbol';icon.textContent=G.gates[id][0];const name=document.createElement('span');name.textContent=gateLabel(id);const key=document.createElement('span');key.className='gate-key';key.textContent=String(i+1);b.append(icon,name,key);b.addEventListener('click',()=>select(id));frag.append(b);});$('gates').replaceChildren(frag);
 }
 function status(msg){set('feedback',msg);}
 function sync(){
- const live=screen==='play',tutorial=lesson>=0;
- set('stage-tag',tutorial?'TUTORIAL':mode==='daily'?'DAILY SIGNAL':mode==='lab'?'ENDLESS LAB':'ACT '+(level.tier+1)+' / 4');
- set('stage-title',level.name);set('moves-left',tutorial?'∞':Math.max(0,level.budget-run.moves));set('par',tutorial?'—':level.par);set('seal-count',run.mask.toString(2).split('1').length-1+' / '+level.seals.length);
- $('pause').disabled=!['play','paused'].includes(screen);set('pause',screen==='paused'?'Resume':'Pause');$('coach').hidden=!tutorial||screen==='welcome';if(tutorial){set('lesson-number','LESSON '+(lesson+1)+' / 3');set('lesson-title',G.TUTORIAL[lesson].name);set('lesson-copy',lessonText[lesson]);}
+ const live=screen==='play',tutorial=lesson>=0,guide=guided(),next=nextGuide();
+ arena.classList.toggle('guided',guide);
+ set('stage-tag',tutorial?'TUTORIAL':beginner()?'GUIDED LEVEL '+(index+1):mode==='daily'?'DAILY SIGNAL':mode==='lab'?'ENDLESS LAB':'ACT '+(level.tier+1)+' / 4');
+ set('stage-title',level.name);set('moves-left',unlimited()?'∞':Math.max(0,level.budget-run.moves));set('par',unlimited()?'—':level.par);set('seal-count',run.mask.toString(2).split('1').length-1+' / '+level.seals.length);
+ $('pause').disabled=!['play','paused'].includes(screen);set('pause',screen==='paused'?'Resume':'Pause');
+ $('coach').hidden=!guide||screen!=='play';
+ if(guide){
+  set('lesson-number',tutorial?'LESSON '+(lesson+1)+' / 3':'GUIDED LEVEL '+(index+1)+' / '+guidedCount);
+  set('lesson-title',next?(selected===next?'Step '+(run.moves+1)+': make the move':'Step '+(run.moves+1)+': choose the highlighted gate'):'Try undo to find a route');
+  set('lesson-copy',next?(selected===next?(level.seals.length&&G.preview(level,run,next).mask!==run.mask?'Land the white diamond on the teal star. ':guideWhy(next)+' ')+'Press '+actionName(next)+' when ready.':'Tap “'+gateLabel(next)+'”, then '+actionName(next)+'.'):'Undo your last move or restart. There is no move limit.');
+  set('tutorial-exit',tutorial?'Skip / exit':'Hide guide');
+ }
+ $('legend-seals').hidden=!level.seals.length;$('legend-barriers').hidden=!level.blocks.length;
+ $('math-panel').hidden=guide;
+
  const n=selected?G.preview(level,run,selected):null;
- for(const b of $('gates').querySelectorAll('button')){b.disabled=!live;b.setAttribute('aria-pressed',String(selected===b.dataset.gate));b.classList.toggle('illegal',!G.preview(level,run,b.dataset.gate).valid);}
- $('commit').disabled=!live||!n?.valid;set('commit',selected==='r'||selected==='l'?'Turn stencil →':'Fold stencil →');
+ for(const b of $('gates').querySelectorAll('button')){b.disabled=!live;b.setAttribute('aria-pressed',String(selected===b.dataset.gate));b.classList.toggle('illegal',!G.preview(level,run,b.dataset.gate).valid);b.classList.toggle('guide-pick',guide&&live&&b.dataset.gate===next&&selected!==next);}
+ $('commit').disabled=!live||!n?.valid;set('commit',actionName(selected)+' →');$('commit').classList.toggle('guide-pick',guide&&live&&next===selected);
  $('undo').disabled=!live||!run.history.length;$('hint').disabled=!live;$('restart').disabled=screen==='welcome';
- if(selected){set('formula',G.gates[selected][2]);const marker=run.p[0],dst=n?.p?.[0];set('coordinate',dst?'Marked corner: ('+marker.join(', ')+') → ('+dst.join(', ')+')':'');set('landing',n?.reason||'');$('landing').classList.toggle('blocked',!n?.valid);set('math-title',selected==='r'||selected==='l'?'Rotation':'Reflection');set('math-copy',G.gates[selected][2]+' Distances and angles are preserved.');}
+ if(selected){set('formula',guide?simpleGate(selected):G.gates[selected][2]);const marker=run.p[0],dst=n?.p?.[0];set('coordinate',dst?'Marked corner: ('+marker.join(', ')+') → ('+dst.join(', ')+')':'');set('landing',n?.reason||'');$('landing').classList.toggle('blocked',!n?.valid);set('math-title',selected==='r'||selected==='l'?'Rotation':'Reflection');set('math-copy',G.gates[selected][2]+' Distances and angles are preserved.');}
  draw();modeUI();
 }
 function overlay(tag,title,copy,detail,action,secondary,stars){$('overlay').hidden=false;set('overlay-tag',tag);set('overlay-title',title);set('overlay-copy',copy);set('overlay-detail',detail||'');set('overlay-action',action);set('overlay-secondary',secondary||'');$('overlay-secondary').hidden=!secondary;$('overlay-skip').hidden=lesson<0;$('result-stars').hidden=!stars;if(stars)set('result-stars','★'.repeat(stars)+'☆'.repeat(3-stars));}
-function startLevel(l){level=l;run=G.makeRun(l);selected=l.gates[0];screen='play';$('overlay').hidden=true;audio.begin(true);gatesUI();refreshLevelButtons();status('Match the gold dock. Select a gate, preview its landing and commit.');sync();if(!focusMode)arena.scrollIntoView({block:'start',behavior:'auto'});}
-function tutorialStart(i=0){lesson=i;startLevel(G.TUTORIAL[i]);status(lessonText[i]);}
-function exitTutorial(){lesson=-1;startLevel(currentModeLevel());}
+function startLevel(l){level=l;run=G.makeRun(l);guideSkipped=false;guideRoute=null;selected=l.gates[0];screen='play';$('overlay').hidden=true;audio.begin(true);gatesUI();refreshLevelButtons();status('Match the teal shape to the gold outline.');sync();if(!focusMode)arena.scrollIntoView({block:'start',behavior:'auto'});}
+function tutorialStart(i=0){lesson=i;startLevel(G.TUTORIAL[i]);}
+function exitTutorial(){if(lesson<0){guideSkipped=true;sync();return;}lesson=-1;startLevel(currentModeLevel());}
 function currentModeLevel(){
  if(mode==='daily')return dailyLevel();
  if(mode==='lab')return labLevel(false);
  return levels[index];
 }
-function dailyLevel(){const seed=G.dateSeed(day),l=G.generate(seed,2,'Daily Signal');return l||{...levels[14+seed%5],name:'Daily Signal'};}
-function labLevel(remix){if(remix)labSeed=(labSeed+0x9e3779b9)>>>0;const tier=Number($('difficulty').value);return G.generate(labSeed,tier,'Lab '+(labSeed%10000).toString().padStart(4,'0'))||{...levels[[5,10,17,23][tier]],name:'Lab remix'};}
-function select(id){if(screen!=='play'||!level.gates.includes(id))return;selected=id;const n=G.preview(level,run,id);audio.play(n.valid?'select':'blocked');status(n.valid?'Preview the violet outline, then commit.':n.reason);sync();}
+function dailyLevel(){const seed=G.dateSeed(day),l=G.generate(seed,0,'Daily Signal');return l||G.generate(1,0,'Daily Signal');}
+function labLevel(remix){if(remix)labSeed=(labSeed+0x9e3779b9)>>>0;const tier=Number($('difficulty').value);return G.generate(labSeed,tier,'Lab '+(labSeed%10000).toString().padStart(4,'0'))||G.generate(1,tier,'Lab remix');}
+function select(id){if(screen!=='play'||!level.gates.includes(id))return;selected=id;const n=G.preview(level,run,id);audio.play(n.valid?'select':'blocked');status(n.valid?'Preview the purple outline, then '+actionName(id).toLowerCase()+'.':n.reason);sync();}
 function commit(){
  if(screen!=='play')return;
- const res=G.step(level,run,selected,lesson>=0);if(!res.ok){audio.play('blocked');status(res.reason);return;}audio.play(res.reason==='Seal collected!'?'seal':'fold');board.classList.remove('flash');void board.getBoundingClientRect();board.classList.add('flash');
- status(res.reason==='Seal collected!'?'Seal collected! The dock unlocks after every seal.':'Fold '+run.moves+' · look for the next transformation.');
- if(run.status==='won')finish();else if(run.status==='lost'){screen='lost';audio.play('failure');audio.finish();overlay('OUT OF FOLDS','Try a new route','Your stencil has not reached the dock yet. Undo the last move or reset the board.','Every correct landing gets you closer.','Restart puzzle','Undo last fold');}
+ const res=G.step(level,run,selected,unlimited());if(!res.ok){audio.play('blocked');status(res.reason);return;}audio.play(res.reason==='Seal collected!'?'seal':'fold');board.classList.remove('flash');void board.getBoundingClientRect();board.classList.add('flash');
+ status(res.reason==='Seal collected!'?'Seal collected! The dock unlocks after every seal.':'Move '+run.moves+' · keep matching the gold outline.');
+ if(run.status==='won')finish();else if(run.status==='lost'){screen='lost';audio.play('failure');audio.finish();overlay('OUT OF MOVES','Try a new route','Your stencil has not reached the dock yet. Undo the last move or reset the board.','Every correct landing gets you closer.','Restart puzzle','Undo last fold');}
  sync();
 }
 function finish(){
@@ -110,10 +130,10 @@ function finish(){
  if(lesson>=0){overlay('LESSON COMPLETE',lesson===2?'You are ready!':'Great reflection!','You matched the marked shape, not just its position.',lesson===2?'Practice never changes your campaign record.':'Next lesson adds a new decision.',lesson===2?'Start adventure →':'Next lesson →','Replay lesson',lesson===2?3:0);return;}
  const rec={moves:run.moves,stars:mark};if(mode==='campaign'){records.levels[index]=G.better(records.levels[index],rec);save();}
  else if(mode==='daily'){const old=records.daily?.day===day?records.daily:null;records.daily={day,...G.better(old,rec)};save();}
- refreshLevelButtons();overlay('DOCK COMPLETE','Signal restored!',run.moves+' folds · par '+level.par+' · '+run.hints+' hint'+(run.hints===1?'':'s'),mark===3?'Perfect route!': 'Try fewer folds to earn more stars.',mode==='campaign'&&index<levels.length-1?'Next puzzle →':mode==='lab'?'New puzzle →':'Play again →','Replay puzzle',mark);
+ refreshLevelButtons();overlay('DOCK COMPLETE','You matched the shape!',run.moves+' move'+(run.moves===1?'':'s')+' · best route '+level.par+' · '+run.hints+' hint'+(run.hints===1?'':'s'),mark===3?'Perfect route!': 'Try fewer moves to earn more stars.',mode==='campaign'&&index<levels.length-1?'Next puzzle →':mode==='lab'?'New puzzle →':'Play again →','Replay puzzle',mark);
 }
 function undo(){if(!G.undo(run))return;screen='play';$('overlay').hidden=true;audio.resume();audio.play('undo');status('Undo restored the stencil and collected seals.');sync();}
-function hint(){if(screen!=='play')return;const id=G.hint(level,run,lesson>=0);if(id){selected=id;audio.play('hint');status('Hint: select '+G.gates[id][1]+' and commit.');}else{status('No route fits the remaining folds. Undo or restart.');audio.play('blocked');}sync();}
+function hint(){if(screen!=='play')return;const id=G.hint(level,run,unlimited());if(id){selected=id;audio.play('hint');status('Hint: choose '+gateLabel(id)+' then '+actionName(id).toLowerCase()+'.');}else{status('No route fits the remaining folds. Undo or restart.');audio.play('blocked');}sync();}
 function restart(){if(screen==='welcome')return;startLevel(level);}
 function pause(){if(screen!=='play')return;screen='paused';audio.pause();overlay('PAUSED','Take your time','Your stencil, seals and folds are preserved.','There is no time limit.','Resume puzzle →','Restart puzzle');sync();}
 function resume(){if(screen!=='paused')return;screen='play';$('overlay').hidden=true;audio.resume();sync();}

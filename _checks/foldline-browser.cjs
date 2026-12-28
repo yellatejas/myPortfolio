@@ -33,15 +33,34 @@ const shots=process.env.QA_SCREENSHOTS;
     await p.waitForLoadState('networkidle');await context.setOffline(true);const preload=requests.length;
     // Three guided, genuine tutorial boards: first move understandable immediately,
     // real reflection, wrong/blocked route, collect seal, finish without a record.
-    const begin=Date.now();await click(id('tutorial-start'));await tx('lesson-number','LESSON 1 / 3');assert(await id('commit').isEnabled());assert.match(await id('lesson-copy').textContent(),/press Fold stencil/);
+    const begin=Date.now();await click(id('tutorial-start'));await tx('lesson-number','LESSON 1 / 3');assert(await id('commit').isEnabled());assert.match(await id('lesson-copy').textContent(),/Press Flip shape/);
     await p.waitForFunction(()=>window.__audioQA.starts>0,null,{timeout:12000});const track=await p.evaluate(()=>window.__audioQA);assert(track.running&&track.looping&&track.duration===24&&track.energy>.006);
     const beforeFx=await p.evaluate(()=>window.__audioQA.effects);if(mobile)await fold();else{await id('board').focus();await p.keyboard.press('1');await p.keyboard.press('Enter');}await tx('overlay-tag','LESSON COMPLETE');assert(Date.now()-begin<20000,'Guided first move reachable within 20 seconds');await p.waitForFunction(n=>window.__audioQA.effects>n,beforeFx,{timeout:3000});
     await click(id('overlay-action'));await tx('lesson-number','LESSON 2 / 3');await strike('x3');await strike('d');await tx('overlay-tag','LESSON COMPLETE');await click(id('overlay-action'));await tx('lesson-number','LESSON 3 / 3');
     await gate('d');assert(await id('commit').isDisabled());assert.match(await id('landing').textContent(),/barrier/i);await tx('moves-left','∞');await strike('x4');await tx('seal-count','1 / 1');await strike('d');await tx('overlay-title','You are ready!');assert.equal(await p.evaluate(()=>localStorage.getItem('foldline.v1')),null);
-    assert(await id('overlay-skip').isVisible());await click(id('overlay-secondary'));await tx('lesson-number','LESSON 3 / 3');await click(id('tutorial-exit'));await tx('stage-title','First Light');await strike('x3');await tx('overlay-tag','DOCK COMPLETE');assert.match(await id('result-stars').textContent(),/★★★/);
-    assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('foldline.v1')).levels[0].stars),3);
+    assert(await id('overlay-skip').isVisible());await click(id('overlay-secondary'));await tx('lesson-number','LESSON 3 / 3');await click(id('tutorial-exit'));await tx('stage-title','First Light');
+    // Default campaign begins with the guided overlay. Every beginner move
+    // highlights the appropriate actual gate or flip button, not a static hint.
+    for(let i=0;i<8;i++){
+     await tx('stage-title',levels[i].name);await tx('lesson-number','GUIDED LEVEL '+(i+1)+' / 8');await tx('moves-left','∞');
+     assert(await id('coach').isVisible());
+     if(i===3){ // Deliberately flip a different gate: guide adapts to real pose.
+      await strike('y4');await click(id('undo'));assert(await id('commit').isEnabled());
+      await click(id('tutorial-exit'));assert(!(await id('coach').isVisible()));await tx('moves-left','∞');await click(id('restart'));assert(await id('coach').isVisible());
+     }
+     if(i===5){await gate('d');assert(await id('commit').isDisabled());assert.equal(await p.locator('.gate.guide-pick').getAttribute('data-gate'),'x4');}
+     for(let j=0;j<12&&!(await id('overlay').isVisible());j++){
+      const target=p.locator('.guide-pick');assert.equal(await target.count(),1,'one clear next action');
+      if(shots&&engine==='Chromium'&&i===3&&j===0)await p.screenshot({path:path.join(shots,mobile?'mobile-guided.png':'desktop-guided.png'),fullPage:true});
+      await click(target);
+     }
+     await tx('overlay-tag','DOCK COMPLETE');assert.match(await id('result-stars').textContent(),/★★★/);
+     assert.equal(await p.evaluate(i=>JSON.parse(localStorage.getItem('foldline.v1')).levels[i].stars,i),3);
+     await click(id('overlay-action'));
+    }
+    await tx('stage-title',levels[8].name);assert(!(await id('coach').isVisible()));assert(!(await p.locator('.guide-pick').count()));
     // Real move/undo/hint/pause; budget, score and pose survive fullscreen transitions.
-    await click(id('overlay-action'));await tx('stage-title',levels[1].name);
+    await click(p.locator('[data-level="4"]'));await tx('stage-title',levels[4].name);
     await strike('x3');const marker=await id('board').getAttribute('aria-label');await click(id('undo'));assert.notEqual(await id('board').getAttribute('aria-label'),marker);await click(id('hint'));assert.equal(await p.locator('[data-gate="x3"]').getAttribute('aria-pressed'),'true');
     const starts=await p.evaluate(()=>window.__audioQA.starts);await click(id('pause'));await tx('overlay-tag','PAUSED');const paused=await id('moves-left').textContent(),stopCount=await p.evaluate(()=>window.__audioQA.stops);assert(stopCount>0);
     assert.equal(await id('fullscreen').evaluate(b=>b.closest('#arena')!==null),true);
@@ -57,7 +76,7 @@ const shots=process.env.QA_SCREENSHOTS;
     // separate. Daily puzzle uses the exact UTC day and persists one result.
     const solveWithHints=async()=>{for(let i=0;i<16;i++){if(await id('overlay').isVisible())break;await click(id('hint'));assert(await id('commit').isEnabled());await fold();}await tx('overlay-tag','DOCK COMPLETE');};
     await click(p.locator('[data-mode="daily"]'));await tx('stage-title','Daily Signal');await solveWithHints();assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('foldline.v1')).daily.day),new Date().toISOString().slice(0,10));
-    const beforeLab=await p.evaluate(()=>localStorage.getItem('foldline.v1'));await click(p.locator('[data-mode="lab"]'));
+    const beforeLab=await p.evaluate(()=>localStorage.getItem('foldline.v1'));await click(p.locator('[data-mode="lab"]'));assert.equal(await id('difficulty').inputValue(),'0');
     for(const tier of ['0','1','2','3']){await id('difficulty').selectOption(tier);await solveWithHints();}assert.equal(await p.evaluate(()=>localStorage.getItem('foldline.v1')),beforeLab);await click(id('remix'));assert(!(await id('overlay').isVisible()));
     // Independent toggles, audio recovery and offline persistence. No game requests
     // after preload, no errors, no external attempts, no trusted global score.
@@ -65,7 +84,7 @@ const shots=process.env.QA_SCREENSHOTS;
     await click(id('sfx'));assert.equal(await id('sfx').getAttribute('aria-pressed'),'false');const muted=await p.evaluate(()=>({...window.__audioQA}));await click(id('restart'));await click(id('hint'));await fold();await p.waitForTimeout(350);assert.equal(await p.evaluate(()=>window.__audioQA.starts),muted.starts);assert.equal(await p.evaluate(()=>window.__audioQA.effects),muted.effects);
     await click(id('help'));assert(await id('help-dialog').evaluate(d=>d.open));await click(id('retry-audio'));await click(id('help-close'));
     assert(await p.evaluate(w=>document.documentElement.scrollWidth<=w,viewport.width));assert.equal(requests.length,preload);assert.deepEqual(external,[]);assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);
-    await context.setOffline(false);gameOnly=false;await p.reload({waitUntil:'domcontentloaded'});await p.locator('[data-level="23"]').waitFor();assert.equal(await id('music').getAttribute('aria-pressed'),'false');assert.equal(await id('sfx').getAttribute('aria-pressed'),'false');assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('foldline.v1')).levels[23].stars),3);assert.deepEqual(await p.evaluate(()=>[window.__audioQA.starts,window.__audioQA.effects]),[0,0]);
+    await context.setOffline(false);gameOnly=false;await p.reload({waitUntil:'domcontentloaded'});await p.locator('[data-level="23"]').waitFor();assert.equal(await id('music').getAttribute('aria-pressed'),'false');assert.equal(await id('sfx').getAttribute('aria-pressed'),'false');assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('foldline.v1')).levels[23].stars),3);assert.deepEqual(await p.evaluate(()=>[window.__audioQA.starts,window.__audioQA.effects]),[0,0]);await click(id('overlay-action'));await tx('lesson-number','GUIDED LEVEL 1 / 8');assert(await id('coach').isVisible());assert(await id('commit').evaluate(e=>e.classList.contains('guide-pick')));
     await p.evaluate(()=>localStorage.setItem('qa-other-game','keep'));await p.goto(origin+base+'privacy.html');await p.locator('#saved-game').selectOption('Foldline: Signal Geometry');p.once('dialog',d=>d.accept());await click(id('reset'));assert.match(await id('reset-status').textContent(),/No saved data remains/);assert.equal(await p.evaluate(()=>localStorage.getItem('foldline.v1')),null);assert.equal(await p.evaluate(()=>localStorage.getItem('foldline.audio.v1')),null);assert.equal(await p.evaluate(()=>localStorage.getItem('qa-other-game')),'keep');
     console.log('PASS',engine,viewport.width+'px: 16-game integration, tutorial three boards/blocked/seals, real campaign/expert, daily, four Lab tiers, audio and cues, independent mute/persistence, arena native/fallback fullscreen, landscape, pause/undo/hints, privacy, offline and zero prohibited requests');
    }finally{await context.close();}

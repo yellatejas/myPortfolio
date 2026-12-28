@@ -112,7 +112,7 @@ function step(level,run,id,tutorial=false){
 function undo(run){if(!run.history.length)return false;const old=run.history.pop();run.p=old.p;run.mask=old.mask;run.moves=old.moves;run.status='play';return true;}
 function stars(level,run){return run.status!=='won'?0:run.moves===level.par&&run.hints===0?3:run.moves<=level.par+1&&run.hints<=1?2:1;}
 function hint(level,run,unlimited=false){if(run.status!=='play')return null;const path=solve(level,run,unlimited?18:Math.min(18,Math.max(0,level.budget-run.moves)));run.hints++;return path?.[0]??null;}
-function cleanRecord(v){return v&&Number.isInteger(v.moves)&&v.moves>=1&&v.moves<=24&&Number.isInteger(v.stars)&&v.stars>=1&&v.stars<=3?{moves:v.moves,stars:v.stars}:null;}
+function cleanRecord(v){return v&&Number.isInteger(v.moves)&&v.moves>=1&&v.moves<=10000&&Number.isInteger(v.stars)&&v.stars>=1&&v.stars<=3?{moves:v.moves,stars:v.stars}:null;}
 function clean(raw,count){try{const v=JSON.parse(raw);if(!v||v.v!==VERSION)return {v:VERSION,levels:Array(count).fill(null),daily:null};return {v:VERSION,levels:Array.from({length:count},(_,i)=>cleanRecord(Array.isArray(v.levels)?v.levels[i]:null)),daily:v.daily&&/^\d{4}-\d{2}-\d{2}$/.test(v.daily.day||'')&&cleanRecord(v.daily)?{day:v.daily.day,...cleanRecord(v.daily)}:null};}catch{return {v:VERSION,levels:Array(count).fill(null),daily:null};}}
 function better(old,next){return !old||next.stars>old.stars||next.stars===old.stars&&next.moves<old.moves?next:old;}
 function dateSeed(day){let v=2166136261;for(const c of day)v=Math.imul(v^c.charCodeAt(0),16777619);return v>>>0;}

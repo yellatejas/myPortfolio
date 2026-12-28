@@ -25,13 +25,13 @@ test('barriers, outside cells and no-op moves are rejected without consuming fol
 });
 test('every one of 24 curated levels has a verified shortest route, unique board and increasing par',()=>{
  assert.equal(levels.length,24);let last=0;const keys=new Set();
- for(const l of levels){assert(G.validPose(l.start)&&G.validPose(l.target));assert(l.gates.length>=1&&l.gates.length<=5&&new Set(l.gates).size===l.gates.length);assert(l.blocks.every(G.inBoard)&&l.seals.every(G.inBoard));assert(l.par>=last&&l.par<=10);last=l.par;assert.equal(l.budget,l.par+3);
+ for(const l of levels){assert(G.validPose(l.start)&&G.validPose(l.target));assert(l.gates.length>=1&&l.gates.length<=5&&new Set(l.gates).size===l.gates.length);assert(l.blocks.every(G.inBoard)&&l.seals.every(G.inBoard));assert(l.par>=last&&l.par<=7);last=l.par;assert.equal(l.budget,l.par+5);
  const path=G.solve(l);assert.equal(path.length,l.par,l.name);const r=G.makeRun(l);for(const id of path)assert(G.step(l,r,id).ok,l.name);assert.equal(r.status,'won',l.name);assert.equal(G.stars(l,r),3);assert.equal(r.mask,G.fullMask(l));
  const signature=JSON.stringify([l.start,l.gates,l.target,l.blocks,l.seals]);assert(!keys.has(signature));keys.add(signature);}
- assert(levels.some(l=>l.gates.includes('r'))&&levels.some(l=>l.seals.length===2)&&levels.some(l=>l.blocks.length>=10));
+ assert(levels.some(l=>l.gates.includes('r'))&&levels.some(l=>l.seals.length===2)&&levels.some(l=>l.blocks.length>=7));
 });
 test('late boards have genuine route choices, daily lab generator is deterministic and solvable for all four tiers',()=>{
- for(let i=8;i<levels.length;i++){const l=levels[i],p=G.solve(l),r=G.makeRun(l);assert(p.length>=4);assert(G.enumerate(l,6).length>=5);for(const id of p.slice(0,-1))G.step(l,r,id);assert.notEqual(r.status,'won');}
+ for(let i=8;i<levels.length;i++){const l=levels[i],p=G.solve(l),r=G.makeRun(l);assert(p.length>=3);assert(G.enumerate(l,6).length>=5);for(const id of p.slice(0,-1))G.step(l,r,id);assert.notEqual(r.status,'won');}
  const t=Date.now();for(let tier=0;tier<4;tier++)for(let i=0;i<24;i++){const seed=G.dateSeed('2026-12-'+String(i+1).padStart(2,'0'))+tier,one=G.generate(seed,tier),two=G.generate(seed,tier);assert(one);assert.deepEqual(one,two);const path=G.solve(one);assert.equal(path.length,one.par);assert(one.par>=1&&one.budget===one.par+3);}
  assert(Date.now()-t<15000,'96 generated boards bounded runtime');
 });
@@ -45,4 +45,13 @@ test('malformed records and unknown fields are sanitized; daily and campaign are
  assert.equal(G.clean('garbage',24).levels.length,24);
  const r=G.clean(JSON.stringify({v:1,levels:[{moves:2,stars:3,foo:'x'},{moves:-2,stars:999}],daily:{day:'2026-12-28',moves:6,stars:2,foo:'x'},other:true}),24);
  assert.deepEqual(r.levels[0],{moves:2,stars:3});assert.equal(r.levels[1],null);assert.deepEqual(r.daily,{day:'2026-12-28',moves:6,stars:2});assert.equal(r.other,undefined);assert.equal(G.clean('{"v":1,"daily":{"day":"x","moves":1,"stars":3}}',24).daily,null);assert.deepEqual(G.better({moves:4,stars:3},{moves:2,stars:2}),{moves:4,stars:3});
+});
+
+test('campaign eases the player in, with three one-move boards and eight guided beginner routes',()=>{
+ assert.deepEqual(levels.slice(0,8).map(l=>l.par),[1,1,1,2,2,2,3,3]);
+ assert(levels.slice(0,3).every(l=>l.gates.length===1&&!l.blocks.length&&!l.seals.length));
+ assert(levels.slice(0,5).every(l=>!l.seals.length&&!l.blocks.length));
+ assert(levels[5].seals.length===1&&levels[5].blocks.length===1);
+ for(const l of levels.slice(0,8)){const r=G.makeRun(l);for(const g of G.solve(l))assert(G.step(l,r,g,true).ok);assert.equal(r.status,'won');}
+ assert(levels.slice(8,19).every(l=>l.par<=5));assert.equal(levels[23].par,7);
 });
