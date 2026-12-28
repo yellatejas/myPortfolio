@@ -76,3 +76,14 @@ body.flight-focused .layout{display:block}
   .flight-panel.flight-focused .statusbar{min-height:27px}.flight-panel.flight-focused .statusbar .plain{min-height:25px}
   .flight-panel.flight-focused .overlay-content{overflow:auto}.flight-panel.flight-focused .overlay h2{font-size:1.8rem}.flight-panel.flight-focused .overlay p{font-size:.76rem}
 }
+
+/* Independent, clearly labeled audio switches fit the immersive control rail. */
+.flight-utilities{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.flight-utilities #help,.flight-utilities #audio-retry{grid-column:1/-1}
+.flight-utilities .audio-control[aria-pressed=true]{border-color:#52b9cb;color:#a5f5ff;background:#153b4b}
+.flight-utilities .audio-control[aria-pressed=false]{border-color:#3a4d68;color:#9dafc4;background:#111f32}
+.flight-utilities #audio-retry{color:#ffd87c;border-color:#987948}
+.audio-help{background:#101d30;border:1px solid #476583;border-radius:9px;padding:10px 12px;margin:10px 0;color:#c8d9ed}
+.audio-help strong{color:#8af3ee}.audio-help p{font-size:.78rem;line-height:1.45;margin:5px 0 8px}.audio-help-actions{display:flex;flex-wrap:wrap;gap:6px}.audio-help-actions button{min-height:36px;font-size:.75rem;padding:5px 9px}.audio-help .subnote{color:#9bb0c9;font-size:.71rem}.audio-help #audio-help-status:empty{display:none}
+@media(max-width:430px){.flight-utilities .plain{padding:3px 4px;font-size:.6rem;min-height:30px}}
+@media(max-height:500px) and (orientation:landscape){.flight-panel.flight-focused .flight-utilities .plain{padding:2px 4px;min-height:26px}}
