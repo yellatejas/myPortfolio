@@ -6,6 +6,7 @@ Play directly in your browser without a download or installation.
 
 [Privacy and saved games](privacy.html) · [Security checklist for contributors](SECURITY.md)
 
+- **[Skyline: Jet Trials](https://yellatejas.github.io/myPortfolio/projects/mini-games/skyline/)** — Cinematic arcade flight through glowing rings, boost and shield pickups across 12 trials, Daily Flight and an escalating Endless run.
 - **[Prism Break](https://yellatejas.github.io/myPortfolio/projects/mini-games/prism-break/)** — Original crystal arcade with 15 campaign stages, 60-second Reactor Rush and Bomb Run, moving rows, falling bombs, warp portals, phase crystals, cores and six bonuses.
 - **[Orbital Rescue: Signal Lost](https://yellatejas.github.io/myPortfolio/projects/mini-games/orbital-rescue/)** — Fly through 20 thirty-second space rescue missions with dense moving debris, strong gravity wells, moving heat clouds and drifting rescue pods, three ships and three difficulty settings.
 - **[Samurai Bow](https://yellatejas.github.io/myPortfolio/projects/mini-games/samurai-bow/)** — Shoot down arrows and take on Bow Masters in Survival or chase bullseyes in a 60-second Target Rush.
