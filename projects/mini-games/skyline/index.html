@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#091321">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Skyline: Jet Trials | Mini Games</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="game.css?v=1">
+<script defer src="flight-core.js?v=1"></script><script defer src="flight-render.js?v=1"></script><script defer src="audio.js?v=1"></script><script defer src="game.js?v=1"></script>
+</head><body><main>
+<header class="top"><a href="../index.html">← Mini Games</a><span>SKYLINE / ORIGINAL ARCADE FLIGHT</span><button id="help-top" type="button">HOW TO PLAY</button></header>
+<div class="hero"><div><small>SKYLINE • JET TRIALS</small><h1>CHASE <em>THE HORIZON.</em></h1><p>Fly through glowing rings. Dodge orange barriers. Keep the streak alive.</p></div><div class="legend"><b id="medal-total">0 / 36 ★</b><span id="completed-total">0 of 12 trials cleared</span></div></div>
+<section class="arena" id="arena" aria-label="Skyline game window">
+<div class="hud">
+<div class="identity"><small id="mode">TRIAL 01 / 12</small><strong id="course">FIRST FLIGHT</strong></div>
+<div><small>SCORE</small><strong id="score">000000</strong></div>
+<div><small id="ring-label">RINGS / GOAL</small><strong id="rings">0 / 5</strong></div>
+<div><small>SHIELD</small><strong id="shield" aria-label="3 shields">◆ ◆ ◆</strong></div>
+<div class="hudbuttons"><button id="help" aria-label="How to play" title="How to play" type="button">?</button><button id="pause" aria-label="Pause flight" title="Pause flight" type="button" disabled>Ⅱ</button><button id="full" title="Game fullscreen" aria-label="Enter game fullscreen" aria-pressed="false" type="button"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="expand-icon" d="M9 3H3v6 M15 3h6v6 M3 15v6h-6 M21 15v6h-6"/><path class="shrink-icon" d="M3 9h6V3 M21 9h-6V3 M9 21v-6H3 M15 21v-6h6"/></svg></button></div>
+</div>
+<div class="flight" id="flight">
+<canvas id="screen" aria-label="Flight view: steer the jet through the glowing rings" tabindex="0"></canvas>
+<div class="toast" id="toast" aria-live="polite">STEER INTO THE GLOWING RING</div><div class="chain" id="chain">COMBO ×0</div>
+<div class="training" id="training" hidden><span id="step-label">STEP 1 / 5</span><strong id="step-title" aria-live="polite">Fly through the first ring</strong><span id="step-copy">Let the ring come to your jet.</span><button type="button" id="skip" class="secondary">Exit practice</button></div>
+<div class="bottomhud"><span id="guide">ARROWS / WASD OR DRAG TO STEER</span><div class="audio-controls"><button id="music" type="button" aria-label="Music" aria-pressed="true">Music on</button><button id="sfx" type="button" aria-label="Sound effects" aria-pressed="true">SFX on</button><button id="audio-retry" type="button" hidden>Enable audio</button></div><div class="boost-meter"><small>BOOST</small><progress id="energy" max="100" value="60" aria-label="Boost energy"></progress></div><button id="boost" class="boost" type="button" aria-label="Tap or hold to boost">⚡ BOOST</button></div>
+<div id="overlay" class="overlay"><div class="card"><small id="badge">SKYLINE • FLIGHT ACADEMY</small><h2 id="title">Ready to fly?</h2><p id="desc">Learn to steer in five safe steps. No timer, no penalties.</p><div id="results" class="results" hidden><div><small>POINTS</small><b id="result-score">0</b></div><div><small id="result-middle-label">RINGS</small><b id="result-middle">0</b></div><div><small>PERSONAL BEST</small><b id="result-best">0</b></div></div><div id="stars" class="stars" hidden>★★★</div><button id="start" class="primary" type="button" disabled>LOADING FLIGHT…</button><button id="secondary" class="secondary" type="button" disabled>SKIP TO FIRST TRIAL</button><button id="overlay-help" class="textbutton" type="button">? How to play</button></div></div>
+</div>
+<dialog id="help-dialog" aria-labelledby="help-title"><h2 id="help-title">How to fly</h2><div class="help-steps">
+<article><b>1 · Steer through rings</b><p>Move with arrows or WASD, or hold and drag on the flight view. Aim at the center of the next bright ring as it approaches. In practice, the ring waits until you align.</p></article>
+<article><b>2 · Ride the streak</b><p>A ring scores 100 points; a perfect center scores 160. Consecutive rings add up to 150 extra points. Miss a ring and the combo resets. The HUD shows the required ring count, not a countdown.</p></article>
+<article><b>3 · Boost and collect</b><p>Hold Space or tap/hold Boost for faster flight and 35 extra points per ring. Rings refill energy. Gold diamonds give 250 points and energy; teal plus signs restore a shield.</p></article>
+<article><b>4 · Avoid orange barriers</b><p>Barriers cost a shield. You have three, with a short recovery window after a hit. Finish a trial with the required rings to win. Clear every ring, at least 40% perfectly and no hits, for three stars.</p></article>
+<article><b>5 · Replay your way</b><p>12 trials, a new Daily Flight every UTC day, and an escalating Endless run. In Endless, three consecutive missed rings cost a shield. Records stay on this device; practice never counts.</p></article>
+</div><p class="key-note">P pauses. Use the four-corner button for game-only fullscreen; Escape exits the immersive fallback. Sound is optional.</p><section class="audio-help"><b>Audio</b><p>Sound starts after a tap or key action. On iPhone, check media volume and Silent Mode. Use retry after an interruption; supported devices can opt in to Silent Mode playback.</p><button id="retry-audio" type="button">Retry audio</button><button id="silent-audio" type="button" hidden aria-pressed="false">Play in Silent Mode: off</button><p id="audio-status" role="status"></p></section><div class="help-actions"><button id="help-practice" class="secondary" type="button">Practice flight</button><button id="close" class="primary" type="button">BACK TO FLIGHT</button></div></dialog>
+</section>
+<section class="route-deck" aria-label="Choose a flight">
+<div class="modebar" role="group" aria-label="Game modes"><button data-mode="course" class="mode selected" aria-pressed="true" type="button">✦ TRIALS <small>12 tuned flight challenges</small></button><button data-mode="daily" class="mode" aria-pressed="false" type="button">◉ DAILY FLIGHT <small id="daily-best">A fresh course every day</small></button><button data-mode="endless" class="mode" aria-pressed="false" type="button">∞ ENDLESS <small id="endless-best">One continuous high score run</small></button></div>
+<div class="route-head"><div><p class="overline">FLIGHT MAP</p><h2>Four skyways. Twelve trials.</h2></div><button id="practice" class="secondary" type="button">▶ Guided practice</button></div><div id="map" class="map"></div></section>
+<footer><a href="../../../privacy.html">Privacy &amp; saved games</a><span>Original offline arcade · No accounts or tracking</span><button id="reset-records" type="button">Clear flight records</button></footer><p id="storage" class="storage" role="status">Flight records and sound preferences stay in this browser.</p>
+</main></body></html>
