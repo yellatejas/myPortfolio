@@ -21,7 +21,7 @@ function observe(){
   const launchCfg={headless:true};
   if(process.env.QA_LOCAL_CHROMIUM){const lambda=require(process.env.QA_LOCAL_CHROMIUM);launchCfg.executablePath=await lambda.executablePath();launchCfg.args=lambda.args.filter(x=>x!=='--single-process');}
   const browser=await launcher.launch(launchCfg);
-  try{for(const viewport of [{width:1365,height:900},{width:375,height:812}]){
+  try{for(const viewport of [{width:1365,height:900},{width:375,height:812}].filter(v=>!process.env.QA_PROFILE||(process.env.QA_PROFILE==='mobile'?v.width<500:v.width>=500))){
    const mobile=viewport.width<500,context=await browser.newContext({viewport,hasTouch:mobile,reducedMotion:'reduce',serviceWorkers:'block'}),errors=[],violations=[],failed=[],requests=[];let gameOnly=false;
    try{
     await context.route('**/*',r=>{const u=new URL(r.request().url());if(u.origin!==origin||gameOnly&&!allow.has(u.pathname)){if(gameOnly)violations.push(u.href);return r.abort();}return r.continue();});
@@ -45,7 +45,7 @@ function observe(){
       else await aim();
       if(v.mode==='practice'&&v.rings===3){if(mobile)await click(id('boost'));else await p.keyboard.down(' ');}
       else if(!mobile)await p.keyboard.up(' ');
-      prev=v;await p.waitForTimeout(110);
+      prev=v;await p.waitForTimeout(mobile?65:95);
      }throw Error('Flight follow timeout '+JSON.stringify(await state()));
     };
     // Help inside the arena and real introductory practice.

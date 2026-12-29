@@ -143,8 +143,11 @@ function make(canvas){
    for(let j=0;j<8;j++){const angle=j*TAU/8+.12,alpha=angle+.18;c.beginPath();c.ellipse(v.x,v.y,rx+4*v.scale,ry+4*v.scale,0,angle,alpha);c.strokeStyle=j%2?'#f9ffea':'#ffda89';c.lineWidth=Math.max(1,5.7*v.scale);c.stroke();}
    if(active){c.beginPath();c.ellipse(v.x,v.y,rx*.35,ry*.35,0,0,TAU);c.strokeStyle='#e8ffef7a';c.lineWidth=Math.max(.7,1.5*v.scale);c.setLineDash([3,4]);c.stroke();c.setLineDash([]);
     const textY=v.y-ry-Math.max(5,10*v.scale);c.font='800 '+Math.max(9,Math.round(15*v.scale))+'px system-ui';c.textAlign='center';c.fillStyle='#ebfff5';c.fillText('NEXT GATE',v.x,textY);
-    if((s.mode==='practice'||s.mode==='course'&&s.cfg===G.COURSES[0])&&s.rings<5&&d>.5){
-     const aim=transform(s,point.x,point.y,0);c.strokeStyle='#e5fff3a1';c.lineWidth=1.5;c.setLineDash([5,7]);c.beginPath();c.moveTo(v.x,v.y);c.lineTo(aim.x,aim.y);c.stroke();c.setLineDash([]);c.beginPath();c.arc(aim.x,aim.y,Math.max(8,span()*.055),0,TAU);c.stroke();c.font='800 10px system-ui';if(Math.hypot(s.x-point.x,s.y-point.y)>.15){c.fillText('ALIGN HERE',aim.x,aim.y-Math.max(17,span()*.075));}
+    if(d>.5){
+     // The alignment reticle is at the approaching ring's expected screen-plane
+     // position, so players can steer without guessing perspective depth.
+     const future=G.at(e,s.t+d/(s.cfg.speed*(s.boosting?1.5:1))),aim=transform(s,future.x,future.y,0),guided=s.mode==='practice'||(s.mode==='course'&&s.cfg===G.COURSES[0]&&s.rings<5);
+     c.strokeStyle=guided?'#e5fff3b8':'#e5fff375';c.lineWidth=1.5;c.setLineDash([5,7]);c.beginPath();c.moveTo(v.x,v.y);c.lineTo(aim.x,aim.y);c.stroke();c.setLineDash([]);c.beginPath();c.arc(aim.x,aim.y,Math.max(8,span()*.055),0,TAU);c.stroke();c.font='800 10px system-ui';if(guided&&Math.hypot(s.x-future.x,s.y-future.y)>.15)c.fillText('ALIGN HERE',aim.x,aim.y-Math.max(17,span()*.075));
     }
    }
   }

@@ -18,12 +18,12 @@ const COURSES=[
  {name:'Coastal Glide',region:1,seed:111,count:15,spacing:25,speed:20,r:.36,q:.6,spread:.60,hazards:.15,motion:.10,bonus:.25,repair:.13},
  {name:'Wave Rider',region:1,seed:222,count:19,spacing:25,speed:22,r:.32,q:.63,spread:.72,hazards:.25,motion:.20,bonus:.5,sprint:true},
  {name:'Silver Surge',region:1,seed:333,count:21,spacing:24,speed:23,r:.32,q:.65,spread:.75,hazards:.32,motion:.25,bonus:.3,repair:.25},
- {name:'Northern Lights',region:2,seed:451,count:18,spacing:25,speed:23,r:.31,q:.66,spread:.77,hazards:.30,motion:.30,bonus:.35,repair:.12},
- {name:'Glacier Weave',region:2,seed:522,count:21,spacing:24,speed:24,r:.29,q:.68,spread:.79,hazards:.36,motion:.40,bonus:.45,repair:.15},
- {name:'Polar Pulse',region:2,seed:639,count:23,spacing:24,speed:25,r:.28,q:.70,spread:.80,hazards:.38,motion:.48,bonus:.4,sprint:true},
- {name:'After Hours',region:3,seed:712,count:22,spacing:23,speed:25,r:.27,q:.72,spread:.80,hazards:.40,motion:.45,bonus:.55,repair:.2},
- {name:'Electric Skyline',region:3,seed:861,count:26,spacing:23,speed:26,r:.26,q:.74,spread:.82,hazards:.46,motion:.52,bonus:.65,sprint:true},
- {name:'Final Velocity',region:3,seed:911,count:30,spacing:22,speed:27,r:.25,q:.75,spread:.84,hazards:.52,motion:.55,bonus:.5,repair:.18,sprint:true},
+ {name:'Northern Lights',region:2,seed:451,count:18,spacing:25,speed:23,r:.32,q:.66,spread:.77,hazards:.30,motion:.30,bonus:.35,repair:.12},
+ {name:'Glacier Weave',region:2,seed:522,count:21,spacing:24,speed:24,r:.31,q:.67,spread:.79,hazards:.36,motion:.40,bonus:.45,repair:.15},
+ {name:'Polar Pulse',region:2,seed:639,count:23,spacing:24,speed:25,r:.30,q:.68,spread:.80,hazards:.38,motion:.48,bonus:.4,sprint:true},
+ {name:'After Hours',region:3,seed:712,count:22,spacing:23,speed:25,r:.29,q:.68,spread:.80,hazards:.40,motion:.45,bonus:.55,repair:.2},
+ {name:'Electric Skyline',region:3,seed:861,count:26,spacing:23,speed:26,r:.28,q:.69,spread:.82,hazards:.46,motion:.52,bonus:.65,sprint:true},
+ {name:'Final Velocity',region:3,seed:911,count:30,spacing:22,speed:27,r:.27,q:.70,spread:.84,hazards:.52,motion:.55,bonus:.5,repair:.18,sprint:true},
 ];
 function rng(seed){let v=(seed>>>0)||1;return ()=>{v^=v<<13;v^=v>>>17;v^=v<<5;return (v>>>0)/4294967296;};}
 function hash(s){let n=2166136261;for(const c of String(s).slice(0,80))n=Math.imul(n^c.charCodeAt(0),16777619);return n>>>0;}
@@ -66,8 +66,8 @@ function update(s,input,dt){
  // Inputs are normalized, not real flight controls. Direct drag and key
  // movement share a single fast but gently smoothed response.
  let vx=clamp(finite(input?.x),-1,1)*1.9,vy=clamp(finite(input?.y),-1,1)*1.8;
- if(Number.isFinite(input?.targetX)&&Number.isFinite(input?.targetY)){vx=clamp((clamp(input.targetX,-1,1)-s.x)*9,-2.4,2.4);vy=clamp((clamp(input.targetY,-.82,.82)-s.y)*9,-2.15,2.15);}
- const easing=1-Math.exp(-13*dt);s.vx+=(vx-s.vx)*easing;s.vy+=(vy-s.vy)*easing;
+ if(Number.isFinite(input?.targetX)&&Number.isFinite(input?.targetY)){vx=clamp((clamp(input.targetX,-1,1)-s.x)*11,-3.0,3.0);vy=clamp((clamp(input.targetY,-.82,.82)-s.y)*11,-2.8,2.8);}
+ const easing=1-Math.exp(-15*dt);s.vx+=(vx-s.vx)*easing;s.vy+=(vy-s.vy)*easing;
  const ox=s.x,oy=s.y;s.x=clamp(s.x+s.vx*dt,-1,1);s.y=clamp(s.y+s.vy*dt,-.82,.82);
  s.bank+=(clamp(s.vx/2.2,-1,1)-s.bank)*(1-Math.exp(-8*dt));
  if(s.mode==='practice'){s.boost=Math.max(s.boost,50);s.boostLocked=false;}
