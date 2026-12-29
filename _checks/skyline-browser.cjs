@@ -16,7 +16,7 @@ function observe(){
 }
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;if(shots)await mkdir(shots,{recursive:true});
- const launchers=process.env.QA_LOCAL_CHROMIUM? [['Chromium',chromium]]:[['Chromium',chromium],['WebKit',webkit]];
+ const launchers=(process.env.QA_LOCAL_CHROMIUM? [['Chromium',chromium]]:[['Chromium',chromium],['WebKit',webkit]]).filter(([name])=>!process.env.QA_ENGINE||name===process.env.QA_ENGINE);
  try{for(const [engine,launcher] of launchers){
   const launchCfg={headless:true};
   if(process.env.QA_LOCAL_CHROMIUM){const lambda=require(process.env.QA_LOCAL_CHROMIUM);launchCfg.executablePath=await lambda.executablePath();launchCfg.args=lambda.args.filter(x=>x!=='--single-process');}
@@ -93,6 +93,11 @@ function observe(){
     await click(id('music'));assert.equal(await id('music').getAttribute('aria-pressed'),'false');assert.equal(await id('sfx').getAttribute('aria-pressed'),'true');await click(id('sfx'));assert.equal(await id('sfx').getAttribute('aria-pressed'),'false');
     const muted=await p.evaluate(()=>({...window.__audioQA}));await p.waitForTimeout(1800);assert.equal(await p.evaluate(()=>window.__audioQA.starts),muted.starts);assert.equal(await p.evaluate(()=>window.__audioQA.effects),muted.effects);
     await click(id('pause'));const stop=await state();await p.waitForTimeout(400);assert.equal((await state()).z,stop.z);
+    // Default-motion actual play, separate from the reduced-motion sweep.
+    // Measure real browser scheduling rather than claiming hardware FPS.
+    await p.emulateMedia({reducedMotion:'no-preference'});await click(id('help'));await click(id('help-practice'));await p.waitForFunction(()=>window.__flightQA.rings>=1,null,{timeout:15000});
+    const sample=await p.evaluate(()=>new Promise(resolve=>{let start=performance.now(),frames=0;function step(t){frames++;if(t-start<3000)requestAnimationFrame(step);else resolve({fps:Math.round(frames*1000/(t-start)*10)/10,frames,canvas:[document.getElementById('screen').width,document.getElementById('screen').height]});}requestAnimationFrame(step);}));
+    assert(sample.frames>=3,'Default motion rendering must remain live');console.log('PERFORMANCE',engine,viewport.width,JSON.stringify(sample));await click(id('skip'));await p.emulateMedia({reducedMotion:'reduce'});
     assert.equal(requests.length,preload);assert.deepEqual(violations,[]);assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);
     await context.setOffline(false);gameOnly=false;await p.reload({waitUntil:'domcontentloaded'});await p.waitForFunction(()=>document.getElementById('start').textContent==='START GUIDED FLIGHT');assert.equal(await id('music').getAttribute('aria-pressed'),'false');assert.equal(await id('sfx').getAttribute('aria-pressed'),'false');assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem('skyline.v1')).endless),endRecord);
     await click(id('secondary'));assert.equal((await state()).mode,'course');await click(id('help'));await click(id('help-practice'));await p.waitForFunction(()=>window.__flightQA.mode==='practice');assert(await id('skip').isVisible());await click(id('skip'));assert.equal((await state()).mode,'course');assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem('skyline.v1')).endless),endRecord);
