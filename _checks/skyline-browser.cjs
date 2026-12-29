@@ -33,19 +33,23 @@ function observe(){
     const t=Date.now();await click(p.locator('.project-card:visible').first());await p.waitForURL(origin+game+'index.html');await p.waitForFunction(()=>document.getElementById('start').textContent==='START GUIDED FLIGHT',{},{timeout:12000});assert(Date.now()-t<12000);assert.equal(await p.locator('[data-level]').count(),12);assert.match(await p.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content'),/connect-src 'none'/);assert.deepEqual(await p.evaluate(()=>[window.__audioQA.starts,window.__audioQA.effects]),[0,0]);
     await p.waitForLoadState('networkidle');const preload=requests.length;for(const name of assets.filter(n=>n.endsWith('.webp')))assert(requests.some(x=>x.endsWith(name)),name+' preloaded');await context.setOffline(true);
     const tapAt=async(x,y)=>{const box=await id('screen').boundingBox(),span=Math.min(box.width*.41,box.height*.34),px=box.x+box.width*.5+x*span,py=box.y+box.height*.61+y*span;if(mobile)await p.touchscreen.tap(px,py);else await p.mouse.click(px,py);};
-    const aim=async(kind='ring')=>{
-     const dest=await p.evaluate(kind=>{const s=window.__flightQA,e=s.items.find(e=>!e.done&&e.type===kind);if(!e)return null;return window.SkylineCore.at(e,s.t+Math.max(0,e.z-s.z)/s.cfg.speed);},kind);if(dest)await tapAt(dest.x,dest.y);
-    };
     const follow=async(check,timeout=85000,options={})=>{
      const stop=Date.now()+timeout;let prev=await state();
      while(Date.now()<stop){
-      const v=await state();if(check(v))return v;if(v.status!=='play')return v;
+      // Combine observation and pointer coordinate in a single browser read.
+      // Avoid protocol round-trip lag that otherwise causes artificial misses
+      // on faster routes, especially in touch emulation.
+      const v=await p.evaluate(collectBonus=>{
+       const s=window.__flightQA,bonus=collectBonus&&s.bonuses===0?s.items.find(e=>!e.done&&e.type==='bonus'&&e.z-s.z<8):null;
+       const e=bonus||s.items.find(e=>!e.done&&e.type==='ring'),r=document.getElementById('screen').getBoundingClientRect(),span=Math.min(r.width*.41,r.height*.34),pt=e&&window.SkylineCore.at(e,s.t+Math.max(0,e.z-s.z)/s.cfg.speed);
+       return {mode:s.mode,status:s.status,rings:s.rings,score:s.score,z:s.z,t:s.t,zone:s.zone,x:s.x,y:s.y,shield:s.shield,boost:s.boost,boosting:s.boosting,bonuses:s.bonuses,repairs:s.repairs,misses:s.misses,speed:s.cfg.speed,r:s.cfg.r,pt:pt&&{x:r.left+r.width*.5+pt.x*span,y:r.top+r.height*.61+pt.y*span}};
+      },!!options.bonus);
+      if(check(v))return v;if(v.status!=='play')return v;
       if(options.monotonic)assert(v.score>=prev.score&&v.rings>=prev.rings);
-      if(options.bonus&&v.bonuses===0){const b=await p.evaluate(()=>{const s=window.__flightQA,e=s.items.find(e=>!e.done&&e.type==='bonus');return e&&e.z-s.z<8?e.id:null;});if(b!==null&&b!==undefined){await aim('bonus');}else await aim();}
-      else await aim();
+      if(v.pt){if(mobile)await p.touchscreen.tap(v.pt.x,v.pt.y);else await p.mouse.click(v.pt.x,v.pt.y);}
       if(v.mode==='practice'&&v.rings===3){if(mobile)await click(id('boost'));else await p.keyboard.down(' ');}
       else if(!mobile)await p.keyboard.up(' ');
-      prev=v;await p.waitForTimeout(mobile?65:95);
+      prev=v;await p.waitForTimeout(mobile?35:50);
      }throw Error('Flight follow timeout '+JSON.stringify(await state()));
     };
     // Help inside the arena and real introductory practice.
