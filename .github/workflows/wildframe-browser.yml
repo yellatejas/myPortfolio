@@ -41,9 +41,18 @@ jobs:
         env:
           QA_ENGINE: ${{ matrix.engine }}
           QA_PROFILE: ${{ matrix.profile }}
-        run: QA_SCREENSHOTS="$RUNNER_TEMP/wildframe-screenshots" NODE_PATH="$RUNNER_TEMP/wildframe-qa/node_modules" node _checks/wildframe-browser.cjs
+        # WebKit's screenshot helper injects an inline animation-sync stylesheet.
+        # Keep the production CSP and strict console/network checks unchanged.
+        # Chromium captures visual evidence; WebKit performs the same gameplay suite without screenshots.
+        run: |
+          if [ "${QA_ENGINE}" = Chromium ]; then
+            export QA_SCREENSHOTS="$RUNNER_TEMP/wildframe-screenshots"
+          else
+            unset QA_SCREENSHOTS
+          fi
+          NODE_PATH="$RUNNER_TEMP/wildframe-qa/node_modules" node _checks/wildframe-browser.cjs
       - name: Save game-only screenshots
-        if: always()
+        if: always() && matrix.engine == 'Chromium'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: wildframe-screenshots-${{ matrix.engine }}-${{ matrix.profile }}
