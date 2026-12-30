@@ -3,6 +3,7 @@
   // file's saves or clear the entire origin (other Pages sites can share it).
   if (!['https:', 'http:'].includes(location.protocol)) return;
   const games = new Map([
+    ['Wildframe: Nature Quest', ['wildframe.v1', 'wildframe.audio.v1']],
     ['Skyline: Jet Trials', ['skyline.v1', 'skyline.audio.v1']],
     ['Prism Break', ['prism-break.v1', 'prism-break.audio.v1']],
     ['Orbital Rescue', ['orbital-rescue.audio.v1']],
