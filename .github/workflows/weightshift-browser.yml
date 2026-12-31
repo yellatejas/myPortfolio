@@ -1,0 +1,61 @@
+name: Weightshift browser checks
+on:
+  pull_request:
+    paths:
+      - 'projects/mini-games/weightshift/**'
+      - 'projects/mini-games/index.html'
+      - 'index.html'
+      - 'home.css'
+      - 'privacy.html'
+      - 'privacy.js'
+      - '_checks/weightshift-browser.cjs'
+      - '.github/workflows/weightshift-browser.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [Chromium, WebKit]
+        profile: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Install and audit pinned test-only Playwright
+        run: |
+          mkdir -p "$RUNNER_TEMP/weightshift-qa"
+          cd "$RUNNER_TEMP/weightshift-qa"
+          npm init -y
+          npm install --save-exact --ignore-scripts --no-audit --no-fund playwright@1.62.1
+          npm audit --audit-level=high
+          ./node_modules/.bin/playwright install --with-deps "$(echo '${{ matrix.engine }}' | tr A-Z a-z)"
+      - name: Validate sculpture tutorial and offline gameplay
+        env:
+          QA_ENGINE: ${{ matrix.engine }}
+          QA_PROFILE: ${{ matrix.profile }}
+        # WebKit's screenshot helper injects an inline animation-sync stylesheet.
+        # Keep the production CSP and strict console/network checks unchanged.
+        # Chromium captures visual evidence; WebKit performs the same gameplay suite without screenshots.
+        run: |
+          if [ "${QA_ENGINE}" = Chromium ]; then
+            export QA_SCREENSHOTS="$RUNNER_TEMP/weightshift-screenshots"
+          else
+            unset QA_SCREENSHOTS
+          fi
+          NODE_PATH="$RUNNER_TEMP/weightshift-qa/node_modules" node _checks/weightshift-browser.cjs
+      - name: Save game-only screenshots
+        if: always() && matrix.engine == 'Chromium'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: weightshift-screenshots-${{ matrix.engine }}-${{ matrix.profile }}
+          path: ${{ runner.temp }}/weightshift-screenshots
+          if-no-files-found: ignore
+          retention-days: 7
