@@ -1,0 +1,9 @@
+# Crossing Lights · Word Arcade
+
+An original, untimed crossword arcade for middle and high school. Twelve authored city districts, progressively increasing from three to six words, each a true connected grid. Tutorial demonstrates the actual shared-letter effect; campaign can be started immediately. Daily Grid rotates the twelve boards by UTC date. Complete clues with the remaining blank letters; stars denote shared letters (not false completion of neighboring clues). Revision has no penalty. Hint reveals one letter; 3 stars without a hint, 2 stars for 1–2 hints, 1 star otherwise. Campaign and daily medals are local personal records; the tutorial does not save a score.
+
+Controls: keyboard letters and Backspace, arrows, touch-friendly A–Z keyboard and clue/tile selection, hint, pause, restart, replay, Help, independent music/SFX and arena-only fullscreen with native/fallback. Audio begins with a user gesture and pauses on visibility change. No timer. Original generated twilight city art and representative title card, no external asset calls or tracking. Original locally synthesized Midnight Windows 36-second loop and light cues. No real locations, personal information or backend.
+
+All clues and answer layouts were authored for this game; the static data is validated by word-core tests (numbering, connectivity, unintended adjacency, no conflicting letters, and completion). Browser checks play the tutorial, campaign, daily, help, fullscreen, actual keyboard and touch in portrait and landscape, audio and visibility, offline and privacy. Device emulation is not a physical iPhone test.
+
+Storage: `crossing.records.v1` (bounded best medal per district and current daily medal/date); `crossing.audio.v1` independent audio preferences. The shared Privacy page removes only these two keys for this game. No incomplete words or player-identifying data are saved.

@@ -6,6 +6,7 @@ Play directly in your browser without a download or installation.
 
 [Privacy and saved games](privacy.html) · [Security checklist for contributors](SECURITY.md)
 
+- **[Crossing Lights: Word Arcade](https://yellatejas.github.io/myPortfolio/projects/mini-games/crossing-lights/)** — Solve interlocking clues, illuminate twelve city districts, play the guided tour and Daily Grid.
 - **[Weightshift: Kinetic Gallery](https://yellatejas.github.io/myPortfolio/projects/mini-games/weightshift/)** — Restore 12 interactive kinetic sculptures, learn leverage and torque with three guided lessons, and practice with Daily Sculpture and Free Studio.
 - **[Wildframe: Nature Quest](https://yellatejas.github.io/myPortfolio/projects/mini-games/wildframe/)** — Original wildlife photography across four habitats, 12 observation assignments, Daily Quest, Free Explore and an educational field journal.
 - **[Skyline: Jet Trials](https://yellatejas.github.io/myPortfolio/projects/mini-games/skyline/)** — Cinematic arcade flight through glowing rings, boost and shield pickups across 12 trials, Daily Flight and an escalating Endless run.
