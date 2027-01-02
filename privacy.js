@@ -3,6 +3,7 @@
   // file's saves or clear the entire origin (other Pages sites can share it).
   if (!['https:', 'http:'].includes(location.protocol)) return;
   const games = new Map([
+    ['Silk Relay: Rooftop Rush', ['silk.records.v1', 'silk.audio.v1']],
     ['Crossing Lights: Word Arcade', ['crossing.records.v1', 'crossing.audio.v1']],
     ['Weightshift: Kinetic Gallery', ['weightshift.records.v1', 'weightshift.audio.v1']],
     ['Wildframe: Nature Quest', ['wildframe.v1', 'wildframe.audio.v1']],
