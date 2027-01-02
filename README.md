@@ -6,6 +6,7 @@ Play directly in your browser without a download or installation.
 
 [Privacy and saved games](privacy.html) · [Security checklist for contributors](SECURITY.md)
 
+- **[Silk Relay: Rooftop Rush](https://yellatejas.github.io/myPortfolio/projects/mini-games/silk-relay/)** — One-button fantasy ribbon timing, twelve lantern routes, guided Flight School, Daily Relay and Endless.
 - **[Crossing Lights: Word Arcade](https://yellatejas.github.io/myPortfolio/projects/mini-games/crossing-lights/)** — Solve interlocking clues, illuminate twelve city districts, play the guided tour and Daily Grid.
 - **[Weightshift: Kinetic Gallery](https://yellatejas.github.io/myPortfolio/projects/mini-games/weightshift/)** — Restore 12 interactive kinetic sculptures, learn leverage and torque with three guided lessons, and practice with Daily Sculpture and Free Studio.
 - **[Wildframe: Nature Quest](https://yellatejas.github.io/myPortfolio/projects/mini-games/wildframe/)** — Original wildlife photography across four habitats, 12 observation assignments, Daily Quest, Free Explore and an educational field journal.
